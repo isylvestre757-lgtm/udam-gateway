@@ -1,0 +1,133 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Liste des personnes </span>
+    <button type="submit" (click)="previousState()" class="btn btn-link float-right jh-create-entity create-personne">
+      <fa-icon [icon]="'arrow-left'"></fa-icon>
+      <span>Page précédente</span>
+    </button>
+    <button
+      id="jh-create-entity"
+      class="btn btn-primary float-right jh-create-entity create-personne"
+      [routerLink]="['/compte-assureur/new']"
+    >
+      <fa-icon [icon]="'plus'"></fa-icon>
+      <span> Ajouter une nouvelle Personne </span>
+    </button>
+  </h2>
+  <jhi-alert></jhi-alert>
+  <div class="container table-responsive">
+    <div class="panel panel-primary coin">
+      <div class="panel-body">
+        <h3 class="text-on-pannel text-primary"><strong class="text-uppercase"> Recherche </strong></h3>
+        <div id="navcontainer" [ngClass]="{ 'list-group-item': true }">
+          <div class="paction">
+            <ul class="uplet">
+              <li class="first col-sm-12">
+                <span class="libR">Mot clés</span>
+                <input type="text" name="motCles" id="field_motCles" [(ngModel)]="motCles" placeholder="CIN, Nom, Prénom, Téléphone" />
+                <span>
+                  <button type="button" class="btn btn-secondary" (click)="recherche()"><fa-icon [icon]="'search'"></fa-icon></button>
+                </span>
+              </li>
+            </ul>
+            <br />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <br />
+  <div class="alert alert-warning" id="no-result" *ngIf="personnes?.length === 0">
+    <span>Aucun utilisateur trouvé</span>
+  </div>
+  <br />
+  <div class="table-responsive" *ngIf="personnes">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th jhiSortBy="prenom"><span>Prénom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="nom"><span>Nom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th><span>Login</span></th>
+          <th><span>Role</span></th>
+          <th><span>Date Création</span></th>
+          <th><span>Date Première Connexion</span></th>
+          <th><span>Date Dernière Connexion</span></th>
+          <th><span> Etat compte</span></th>
+
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let personne of personnes; trackBy: trackId">
+          <td>{{ personne?.prenom }}</td>
+          <td>{{ personne.nom }}</td>
+          <td>{{ personne?.login }}</td>
+          <td>{{ personne.role }}</td>
+          <td>{{ personne.dateCreation | date: 'dd/MM/yy HH:mm' }}</td>
+          <td>{{ personne.dateFirstConnexion | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ personne.last_connexion | date: 'dd/MM/yyyy HH:mm' }}</td>
+
+          <td *ngIf="personne.actif === true">
+            <span>Activé</span>
+          </td>
+          <td *ngIf="personne.actif === false">
+            <span>Désactivé</span>
+          </td>
+
+          <td class="text-right">
+            <div class="btn-group flex-btn-group-container">
+              <!-- <button type="submit"
+                                [routerLink]="['/compte-assureur', personne.personneId, 'addUser' ]"
+                                class="btn btn-warning btn-sm">
+                            <fa-icon [icon]="'user-plus'"></fa-icon>
+                            <span class="d-none d-md-inline">Gérer compte</span>
+                        </button> -->
+              <button
+                type="submit"
+                [routerLink]="['/compte-assureur', personne?.personneId, 'addUser']"
+                class="btn btn-outline-primary btn-sm"
+              >
+                <fa-icon [icon]="'user-plus'"></fa-icon>
+                <span class="d-none d-md-inline">Gérer compte</span>
+              </button>
+              <button type="submit" [routerLink]="['/compte-assureur', personne?.personneId, 'view']" class="btn btn-info btn-sm">
+                <fa-icon [icon]="'eye'"></fa-icon>
+                <span class="d-none d-md-inline">Détail</span>
+              </button>
+              <button type="submit" [routerLink]="['/compte-assureur', personne?.personneId, 'edit']" class="btn btn-primary btn-sm">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                <span class="d-none d-md-inline">Modifier</span>
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/', { outlets: { popup: 'compte-assureur/' + personne?.personneId + '/delete' } }]"
+                (click)="deleteUser(comptes)"
+                queryParamsHandling="merge"
+                class="btn btn-danger btn-sm"
+              >
+                <fa-icon [icon]="'times'"></fa-icon>
+                <span class="d-none d-md-inline">Supprimer</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="personnes && personnes.length">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

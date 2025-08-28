@@ -1,0 +1,26 @@
+{
+  "udamgatewayApp": {
+    "accountCotisation": {
+      "home": {
+        "title": "Account Cotisations",
+        "refreshListLabel": "Rafraichir la liste",
+        "createLabel": "Account Cotisation",
+        "createOrEditLabel": "Ajouter Account Cotisation",
+        "notFound": "pas d'account cotisation trouvé(s)"
+      },
+      "created": "Un nouveau Account Cotisation est creé avec  l'identifiant {{ param }}",
+      "updated": "Un nouveau Account Cotisation est modifié avec  identifiant {{ param }}",
+      "deleted": "Un nouveau Account Cotisation est supprimé avec l'identifiant {{ param }}",
+      "delete": {
+        "question": "Voulez vous supprimé  Account Cotisation {{ id }}?"
+      },
+      "detail": {
+        "title": "Account Cotisation"
+      },
+      "id": "ID",
+      "montant": "Montant",
+      "dateEnregistrement": "Date Enregistrement",
+      "typeCotisation": "Type Cotisation"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+@import '~bootstrap/scss/functions';
+@import '~bootstrap/scss/variables';
+
+/* ==========================================================================
+Footer
+========================================================================== */
+
+.footer {
+  clear: both;
+  border-top: 1px solid #bbb;
+  font-size: 0.9em;
+  color: #aaa;
+  padding: 10px;
+  text-align: center;
+}
+
+a,
+a:link,
+a:visited {
+  color: #6c8766;
+  text-decoration: none;
+}
+.footer-version {
+  //font-size: 0.65em;
+  //color: $navbar-dark-color;
+  font-weight: bold;
+}

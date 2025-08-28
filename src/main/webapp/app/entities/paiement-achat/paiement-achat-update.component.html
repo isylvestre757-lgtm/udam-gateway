@@ -1,0 +1,62 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+      <h2 id="jhi-paiement-achat-heading">Create or edit a Paiement Achat</h2>
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+        <div class="form-group" [hidden]="!paiementAchat.id">
+          <label for="id">ID</label>
+          <input type="text" class="form-control" id="id" name="id" [(ngModel)]="paiementAchat.id" readonly />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_datePaiement">Date Paiement</label>
+          <div class="d-flex">
+            <input
+              id="field_datePaiement"
+              type="datetime-local"
+              class="form-control"
+              name="datePaiement"
+              [(ngModel)]="datePaiement"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_referencePaiement">Reference Paiement</label>
+          <input
+            type="text"
+            class="form-control"
+            name="referencePaiement"
+            id="field_referencePaiement"
+            [(ngModel)]="paiementAchat.referencePaiement"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_montant">Montant</label>
+          <input type="number" class="form-control" name="montant" id="field_montant" [(ngModel)]="paiementAchat.montant" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" for="field_registreAchat">Registre Achat</label>
+          <select class="form-control" id="field_registreAchat" name="registreAchat" [(ngModel)]="paiementAchat.registreAchat">
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="registreAchatOption.id === paiementAchat.registreAchat?.id ? paiementAchat.registreAchat : registreAchatOption"
+              *ngFor="let registreAchatOption of registreachats; trackBy: trackRegistreAchatById"
+            >
+              {{ registreAchatOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+        </button>
+        <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+          <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

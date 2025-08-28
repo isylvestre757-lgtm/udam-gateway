@@ -1,0 +1,100 @@
+{
+  "name": "Beneficiaire",
+  "fields": [
+    {
+      "fieldName": "code",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "nom",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "prenom",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "adresse",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "dateNaissance",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lieuNaissance",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "telephone",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "sexe",
+      "fieldType": "Sexe",
+      "fieldValues": "MASCULIN,FEMININ"
+    },
+    {
+      "fieldName": "photo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "numeroPiece",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "activitePrincipal",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "structureId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "userInsertId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "userUpdateId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "dateInsert",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "dateUpdate",
+      "fieldType": "Instant"
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipType": "many-to-one",
+      "otherEntityName": "typeBeneficiaire",
+      "otherEntityRelationshipName": "beneficiaire",
+      "relationshipName": "typeBeneficiaire"
+    },
+    {
+      "relationshipType": "many-to-one",
+      "otherEntityName": "typePiece",
+      "otherEntityRelationshipName": "beneficiaire",
+      "relationshipName": "typePiece"
+    }
+  ],
+  "entityTableName": "beneficiaire",
+  "dto": "no",
+  "pagination": "pagination",
+  "service": "no",
+  "jpaMetamodelFiltering": false,
+  "fluentMethods": true,
+  "readOnly": false,
+  "embedded": false,
+  "applications": ["udamgateway"],
+  "skipServer": true,
+  "databaseType": "sql",
+  "changelogDate": "20211018094805"
+}

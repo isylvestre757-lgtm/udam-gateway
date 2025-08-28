@@ -1,0 +1,134 @@
+@import '~bootstrap/scss/functions';
+@import '~bootstrap/scss/variables';
+
+/* ==========================================================================
+Main
+========================================================================== */
+
+@font-face {
+  font-family: 'Hitther';
+  src: url('../../../content/images/font.ttf');
+}
+
+.headerMenu {
+  //position: fixed !important;
+  //z-index: 9999 !important;
+}
+
+#header {
+  background-color: white;
+  padding-left: 15px;
+  margin-left: auto;
+  padding-right: 15px;
+  margin-right: auto;
+  margin-bottom: -10px;
+  color: #cf2d20;
+  background-image: url(../../../content/images/bande.png);
+}
+
+#header h1 {
+  font-family: 'Hitther', arial, sans-serif;
+  font-size: 40px;
+  margin: 20px 0px 15px 0px;
+  padding-right: 0px;
+  color: #cf2d20;
+}
+
+.img_logo {
+  height: 80%;
+  width: 80%;
+  display: inline-block;
+  vertical-align: middle;
+  background: url('../../../content/images/cmu-logo.png') no-repeat left center;
+  background-size: contain;
+  margin: 20px auto;
+  margin-top: 5px;
+}
+.img_logo_pers {
+  width: 10%;
+  display: inline-block;
+  vertical-align: middle;
+  background-size: contain;
+  margin: 10px auto;
+  margin-top: 5px;
+}
+
+#header .app-struct {
+  font-family: 'Roboto', sans-serif;
+  font-weight: normal;
+  font-size: 12px;
+  color: #c43c35;
+  text-transform: uppercase;
+  color: green;
+  vertical-align: text-top;
+  margin-bottom: 7px;
+}
+
+/* ==========================================================================
+Main Vertical
+========================================================================== */
+
+// .my-sidebar {
+//     -ms-flex: 0 0 230px;
+//     flex: 0 0 230px;
+// }
+.page-wrapper.toggled .sidebar {
+  left: -300px;
+}
+.main-wrapper {
+  display: flex;
+  align-items: stretch;
+  min-height: 85vh;
+}
+
+.page-wrapper {
+  // height: 100vh;
+
+  // .page-content {
+  //     display: inline-block;
+  //     width: 100%;
+  //     padding-top: 20px;
+  //     transition: padding-left 0.3s ease;
+
+  //     @media screen and (min-width: 768px) {
+  //         padding-left: 300px;
+  //     }
+
+  //     .overlay {
+  //         position: fixed;
+  //         top: 0;
+  //         right: 0;
+  //         bottom: 0;
+  //         left: 0;
+  //         z-index: 998;
+  //         background: #000;
+  //         opacity: 0.5;
+  //         display: none;
+
+  //         &.show {
+  //             @media screen and (max-width: 768px) {
+  //                 display: block;
+  //             }
+  //         }
+  //     }
+  // }
+
+  .sidebar {
+    left: 0px;
+  }
+
+  &.toggled {
+    .page-content {
+      padding-left: 0;
+    }
+  }
+
+  .attribution {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    padding: 5px;
+    margin: 5px;
+    letter-spacing: 1px;
+  }
+}

@@ -1,0 +1,185 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Rechercher d'actes pour une période</span>
+  </h2>
+  <!--  <jhi-alert ></jhi-alert>
+ <jhi-alert-error></jhi-alert-error>  -->
+
+  <br />
+  <div class="row">
+    <div class="col-sm-12 col-lg-6 col-md-6">
+      <div class="input-group mb-4">
+        <div class="input-group-prepend">
+          <span class="input-group-text">Date début</span>
+        </div>
+        <input type="date" class="form-control" name="start" [(ngModel)]="v_dateDebut" />
+
+        <div class="input-group-append">
+          <span class="input-group-text">Date fin</span>
+        </div>
+        <input type="date" class="form-control" name="end" [(ngModel)]="v_dateFin" />
+      </div>
+    </div>
+
+    <div class="col-sm-12 col-lg-6 col-md-6">
+      <button type="submit" class="btn btn-secondary btn-md" (click)="searchPalmares()">
+        <fa-icon [icon]="'search'"></fa-icon>
+        <span class="d-none d-md-inline">Rechercher</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- DEBUT -->
+
+  <br />
+  <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12 col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-1')">
+    Actes des BENEFICIAIRES
+  </button>
+  <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12 col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-2')">
+    Actes des POINTS DE PRESTATION
+  </button>
+  <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12 col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-3')">
+    Actes des PRESTATIONS
+  </button>
+
+  <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12 col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-4')">
+    Actes des TYPES BENEFICIAIRES
+  </button>
+  <!--     <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12  col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-4')">Actes des PHARMACIES</button>
+    <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12  col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-5')">Actes des MEDICAMENTS</button> -->
+  <hr />
+
+  <ngb-accordion #acc="ngbAccordion" class="palmares-tab">
+    <ngb-panel id="toggle-1" title="Actes BENEFICIAIRES">
+      <ng-template ngbPanelContent>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <tbody>
+              <tr style="text-align: center; vertical-align: middle; font-size: 18px; font-weight: bold">
+                <td>Le plus grand consommateur</td>
+                <td>Le consommateur qui revient le plus souvent</td>
+                <td>Le consommateur qui utilise le plus de services</td>
+              </tr>
+              <tr style="text-align: center; vertical-align: middle; font-size: 18px">
+                <td>
+                  <p *ngIf="palmaresUdam">
+                    {{ palmaresUdam?.prenomBen }}
+                    {{ palmaresUdam?.nomBen }}
+                  </p>
+                  <p *ngIf="!palmaresUdam">Pas de données disponibles pour ces dates</p>
+                  <span *ngIf="palmaresUdam">{{ palmaresUdam?.montantTotalFactureBenef?.toLocaleString('fr-FR') }}</span>
+                </td>
+                <td>
+                  <p *ngIf="palmaresUdam">
+                    {{ palmaresUdam?.prenomBen }}
+                    {{ palmaresUdam?.nomBen }}
+                  </p>
+                  <p *ngIf="!palmaresUdam">Pas de données disponibles pour ces dates</p>
+                  <span *ngIf="palmaresUdam">{{ palmaresUdam?.nbFacture?.toLocaleString('fr-FR') }}</span>
+                </td>
+                <td>
+                  <p *ngIf="palmaresUdam">{{ palmaresUdam?.prenomBenP }} {{ palmaresUdam?.nomBenP }}</p>
+                  <p *ngIf="!palmaresUdam">Pas de données disponibles pour ces dates</p>
+                  <span *ngIf="palmaresUdam">{{ palmaresUdam?.nbrPrestation?.toLocaleString('fr-FR') }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ng-template>
+    </ngb-panel>
+    <ngb-panel id="toggle-2" title="Actes POINT DE PRESTATION">
+      <ng-template ngbPanelContent>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <tbody>
+              <tr style="text-align: center; vertical-align: middle; font-size: 18px; font-weight: bold">
+                <td>Structure la plus fréquentée</td>
+                <td>Structure qui fournit le plus grand nombres d’actes</td>
+                <td>Structure qui a la facture la plus élevée</td>
+              </tr>
+              <tr style="text-align: center; vertical-align: middle; font-size: 18px">
+                <td>
+                  <p *ngIf="palmaresPrestataire">
+                    {{ palmaresPrestataire?.prestataire?.pyramideSanitaire?.libelle }}
+                  </p>
+                  <p *ngIf="!palmaresPrestataire">Pas de données disponibles pour ces dates</p>
+                  <span *ngIf="palmaresPrestataire">{{ palmaresPrestataire?.nbrFacture?.toLocaleString('fr-FR') }}</span>
+                </td>
+                <td>
+                  <p *ngIf="palmaresUdam">
+                    {{ palmaresUdam?.structureLib }}
+                  </p>
+                  <p *ngIf="!palmaresUdam">Pas de données disponibles pour ces dates</p>
+                  <span *ngIf="palmaresUdam">{{ palmaresUdam?.nbPrestationStructure?.toLocaleString('fr-FR') }}</span>
+                </td>
+                <td>
+                  <p *ngIf="palmaresPrestataire">
+                    {{ palmaresPrestataire?.prestataire?.pyramideSanitaire?.libelle }}
+                  </p>
+                  <p *ngIf="!palmaresUdam">Pas de données disponibles pour ces dates</p>
+                  <span *ngIf="palmaresPrestataire">{{ palmaresPrestataire?.montantTotalFacture?.toLocaleString('fr-FR') }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ng-template>
+    </ngb-panel>
+    <ngb-panel id="toggle-3" title="Actes PRESTATIONS">
+      <ng-template ngbPanelContent>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <tbody>
+              <tr style="text-align: center; vertical-align: middle; font-size: 18px; font-weight: bold">
+                <td>L’acte le plus prescrit</td>
+                <td>L’acte le plus cher</td>
+              </tr>
+              <tr style="text-align: center; vertical-align: middle; font-size: 18px">
+                <td>
+                  <p *ngIf="palmaresUdam">
+                    {{ palmaresUdam?.actePlusPrescritLib }}
+                  </p>
+                  <p *ngIf="!palmaresUdam">Pas de données disponibles pour ces dates</p>
+                  <span *ngIf="palmaresUdam">{{ palmaresUdam?.nbrPrestation?.toLocaleString('fr-FR') }}</span>
+                </td>
+                <td>
+                  <p *ngIf="palmaresUdam">
+                    {{ palmaresUdam?.actePlusCherLib }}
+                  </p>
+                  <p *ngIf="!palmaresUdam">Pas de données disponibles pour ces dates</p>
+                  <span *ngIf="palmaresUdam">{{ palmaresUdam?.actePlusCherMontant?.toLocaleString('fr-FR') }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ng-template>
+    </ngb-panel>
+    <ngb-panel id="toggle-4" title="Actes TYPES BENEFICIAIRES">
+      <ng-template ngbPanelContent>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr style="font-size: 18px; font-weight: bold">
+                <th>Libellé Type Bénéficiaire</th>
+                <th>Nombre de Prestations</th>
+              </tr>
+            </thead>
+            <tbody *ngFor="let typeBenef of palmaresBenef?.prestaBenef" data-cy="entityTable">
+              <tr>
+                <td style="font-size: 16px; font-weight: bold">{{ typeBenef.typeBeneficiaire?.libelle }}</td>
+                <td>
+                  <p *ngIf="typeBenef.nombrePresta === undefined">Pas de données disponibles pour ces dates</p>
+                  <span *ngIf="typeBenef.nombrePresta !== undefined">{{ typeBenef?.nombrePresta }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+
+  <!-- FIN -->
+</div>

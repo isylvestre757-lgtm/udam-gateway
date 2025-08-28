@@ -1,0 +1,177 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Factures</span>
+    <button
+      id="jh-create-entity"
+      class="btn btn-primary float-right jh-create-entity create-registre-achat"
+      [routerLink]="['/registre-achats/new']"
+    >
+      <fa-icon [icon]="'plus'"></fa-icon>
+      <span>Nouvelle </span>
+    </button>
+  </h2>
+  <br />
+  <div class="row" style="border: 1px solid #dad3d1; border-radius: 2%; padding-top: 1.5%">
+    <div class="col-md-4">
+      <span>Catégorie Dépense</span>
+      <div class="input-group mb-6">
+        <div class="input-group-prepend">
+          <span class="input-group-text">Filtrer</span>
+        </div>
+        <select
+          id="field_categorieDepense"
+          name="categorieDepense"
+          class="form-control"
+          [(ngModel)]="categorieDepense"
+          (change)="getFacturesCategorieDepense(categorieDepense?.id!)"
+        >
+          <option [ngValue]="null"></option>
+          <option
+            [ngValue]="categorieDepenseOption.id === categorieDepense?.id ? categorieDepense : categorieDepenseOption"
+            *ngFor="let categorieDepenseOption of categoriedepenses; trackBy: trackCategorieDepenseById"
+          >
+            {{ categorieDepenseOption.libelle }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <span>Réglement Facture</span>
+      <div class="input-group mb-4">
+        <div class="input-group-prepend">
+          <span class="input-group-text">Numéro</span>
+        </div>
+        <input type="text" class="form-control" name="numberSearched" [(ngModel)]="numberSearched" required />
+      </div>
+    </div>
+
+    <div class="col-md-4" style="margin-top: 2%">
+      <button title="Rechercher" type="submit" class="btn btn-danger btn-md" (click)="clear()">
+        <fa-icon [icon]="'times'"></fa-icon>
+        <span class="d-none d-md-inline">Rechercher</span>
+      </button>
+      <button title="Rechercher" type="submit" class="btn btn-info btn-md" (click)="searchFactureGlobale()">
+        <fa-icon [icon]="'search'"></fa-icon>
+        <span class="d-none d-md-inline">Rechercher</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert></jhi-alert>
+  <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''">{{
+    successMessage
+  }}</ngb-alert>
+
+  <div *ngIf="registreAchats!.length === 0">
+    <p style="font-size: 18px; color: #007bff; text-align: center; margin-top: 20px; font-weight: bold">Veuillez faire une recherche</p>
+  </div>
+
+  <div class="table-responsive" *ngIf="registreAchats && registreAchats.length !== 0">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <th jhiSortBy="referenceFacture"><span>Numéro Facture</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="dateEnregistrement"><span>Date Facture</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="dateReception"><span>Date Réception</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="montant"><span>Montant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="montant"><span>Montant Restant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="fournisseur"><span>Fournisseurs</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="etat"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="categorieDepense.id"><span>Catégorie Dépense</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th width="15%"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let registreAchat of factureCategorieDepense; trackBy: trackId">
+          <!-- <td><a [routerLink]="['/registre-achat', registreAchat.id, 'view' ]">{{registreAchat.id}}</a></td> -->
+          <td>{{ registreAchat.referenceFacture }}</td>
+          <td>{{ datePipe.transform(registreAchat?.dateEnregistrement?.toString(), 'dd-MM-yyyy') }}</td>
+          <td>{{ datePipe.transform(registreAchat?.dateReception?.toString(), 'dd-MM-yyyy') }}</td>
+          <td class="text-right" style="border-right-width: 0px; padding-right: 70px">
+            {{ registreAchat.montant?.toLocaleString('fr-FR') }}
+          </td>
+          <!-- | number:'':'fr-FR' -->
+          <td class="text-right" class="text-right" style="border-right-width: 0px; padding-right: 70px">
+            {{ registreAchat.montantRestant?.toLocaleString('fr-FR') }}
+          </td>
+          <!-- | number:'':'fr-FR' -->
+          <td>{{ registreAchat.fournisseur }}</td>
+          <td>
+            <div *ngIf="registreAchat.etat === 'IMPAYE'">
+              <span class="badge badge-secondary">{{ registreAchat.etat }} </span>
+            </div>
+            <div *ngIf="registreAchat.etat === 'PAYE'">
+              <span class="badge badge-info">{{ registreAchat.etat }} </span>
+            </div>
+          </td>
+          <td width="17%">
+            <div *ngIf="registreAchat.categorieDepense">
+              <a [routerLink]="['../categorie-depense', registreAchat.categorieDepense?.id, 'view']">{{
+                registreAchat.categorieDepense?.libelle
+              }}</a>
+            </div>
+          </td>
+          <td class="text-right" width="15%">
+            <div class="btn-group flex-btn-group-container">
+              <!-- <button type="submit"
+                                [routerLink]="['/paiement-achats', 'registre-achat', registreAchat.id]"
+                                class="btn btn-warning btn-sm fa fa-money">
+                            <span class="d-none d-md-inline">Paiements</span>
+                        </button> -->
+              <button
+                type="button"
+                (click)="paiementRegistreAchat(registreAchat)"
+                class="btn btn-primary btn-sm fa fa-money"
+                [disabled]="registreAchat.etat === 'PAYE'"
+              >
+                <span class="d-none d-md-inline">Paiements</span>
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/registre-achats', registreAchat.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                title="Details"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <!-- <button type="submit"
+                                [routerLink]="['/registre-achat', registreAchat.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Modifier</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', { outlets: { popup: 'registre-achats/'+ registreAchat.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Supprimer</span>
+                        </button>-->
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="registreAchats && registreAchats.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

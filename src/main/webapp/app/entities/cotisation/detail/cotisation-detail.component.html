@@ -1,0 +1,67 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="cotisation">
+      <h2 data-cy="cotisationDetailsHeading"><span jhiTranslate="udamgatewayApp.cotisation.detail.title">Cotisation</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ cotisation.id }}</span>
+        </dd>
+        <!-- <dt><span jhiTranslate="udamgatewayApp.cotisation.nbrMembre">Nbr Membre</span></dt>
+        <dd>
+          <span>{{ cotisation.nbrMembre }}</span>
+        </dd>
+        <dt><span>Montant Unitaire</span></dt>
+        <dd>
+          <span>{{ cotisation.montant }}</span>
+        </dd>
+        <dt><span>Total A Payer</span></dt>
+        <dd>
+          <span>{{ cotisation.totalAPayer }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.cotisation.dateDebut">Date Debut</span></dt>
+        <dd>
+          <span>{{ cotisation.dateDebut | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.cotisation.dateFin">Date Fin</span></dt>
+        <dd>
+          <span>{{ cotisation.dateFin | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.cotisation.structureId">Structure Id</span></dt>
+        <dd>
+          <span>{{ cotisation.structureId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.cotisation.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ cotisation.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.cotisation.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ cotisation.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.cotisation.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ cotisation.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.cotisation.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ cotisation.dateUpdate | formatMediumDatetime }}</span>
+        </dd> -->
+        <dt><span jhiTranslate="udamgatewayApp.cotisation.typeCotisation">Type Cotisation</span></dt>
+      </dl>
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+      <button type="button" [routerLink]="['/cotisation', cotisation.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

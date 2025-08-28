@@ -1,0 +1,208 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Gestion des assureurs</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="reload()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Raffraîchir </span></button
+      >&nbsp;
+      <button id="jh-create-entity" data-cy="entityCreateButton" class="btn btn-primary bouton" [routerLink]="['/assureur/new']">
+        <fa-icon icon="plus"></fa-icon>
+        <span> Ajouter un nouvel assureur </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+  <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''"
+    >{{ successMessage }}
+  </ngb-alert>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-block">
+          <div class="row justify-content-center">
+            <div class="col-11">
+              <br />
+
+              <div class="row mb-2">
+                <div class="col mb-1 row">
+                  <label>Région</label>
+                  <div class="col-sm-4">
+                    <select
+                      class="w-150"
+                      id="field_region"
+                      name="region"
+                      [(ngModel)]="regionId"
+                      (change)="getDepartementByRegion(regionId)"
+                      style="width: 190px"
+                    >
+                      <option [ngValue]="null"></option>
+                      <option [ngValue]="regionOption.id" *ngFor="let regionOption of regions; trackBy: trackRegionById">
+                        {{ regionOption.libelle }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col mb-1 row">
+                  <label>Département</label>
+                  <div class="col-sm-4">
+                    <select
+                      id="field_departement"
+                      name="departement"
+                      [(ngModel)]="departementId"
+                      (change)="getCommunesByDepartement(regionId, departementId)"
+                      style="width: 180px"
+                    >
+                      <option [ngValue]="null"></option>
+                      <option [ngValue]="departementOption.id" *ngFor="let departementOption of departements">
+                        {{ departementOption.libelle }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col mb-1 row">
+                  <label style="size: auto">Commune</label>
+                  <div class="col-sm-4">
+                    <select
+                      id="field_commune"
+                      name="commune"
+                      [(ngModel)]="communeId"
+                      (change)="getStructuresByCommune(regionId, departementId, communeId)"
+                    >
+                      <option [ngValue]="null"></option>
+                      <option [ngValue]="communeOption.id" *ngFor="let communeOption of communes; trackBy: trackCommuneById">
+                        {{ communeOption.libelle }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-11">
+              <br />
+              <div id="navcontainer">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="input-group" id="adv-search">
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="motCles"
+                        id="field_motCles"
+                        [(ngModel)]="motCles"
+                        placeholder="Nom de l'udam, adresse, email, téléphone, …"
+                      />
+                      <div class="input-group-btn">
+                        <div class="btn-group" role="group">
+                          <button type="button" class="btn btn-secondary" (click)="getStructuresByMotsCles()">
+                            <fa-icon [icon]="'search'"></fa-icon>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <br />
+
+              <!--<div class="row mb-4">
+                  <div class="col mb-1 row"></div>
+                  <div class="col mb-1 row"></div>
+                  <div class="col mb-1 row"></div>
+
+                  <div class="col mb-1">
+                    <div class="float-right">
+                      <button type="button" class="btn btn-primary btn-sm" (click)="getStructuresByMotsCles()">
+                        <fa-icon icon="search"></fa-icon>
+                        <span class="d-none d-md-inline">Recherche</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>-->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- <br/> -->
+  <br />
+  <div class="alert alert-warning" id="no-result" *ngIf="structures?.length === 0">
+    <span>Aucun assureur trouvé</span>
+  </div>
+  <br />
+  <button class="btn btn-link btn-sm" (click)="reload()">
+    <fa-icon [icon]="'sync'" style="padding-right: 5px"></fa-icon>Actualiser la liste
+  </button>
+  <div class="table-responsive" *ngIf="structures">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+          <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="type.id"><span>Régime</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="region.id"><span>Région</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="departement.id"><span>Département</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="commune.id"><span>Commune</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="champIntervention.id"><span>Champ intervention</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th class="text-center">
+            <span>Action</span>
+            <!-- <button class="btn btn-alert" (click)="reload()"><fa-icon [icon]="'sync'"></fa-icon></button> -->
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let structure of structures; trackBy: trackId">
+          <!-- <td><a [routerLink]="['/structure', structure.id, 'view' ]">{{structure.id}}</a></td> -->
+          <td>{{ structure.code }}</td>
+          <td>{{ structure.libelle }}</td>
+          <td>{{ structure.type?.libelle }}</td>
+          <td>{{ structure.region?.libelle }}</td>
+          <td>{{ structure.departement?.libelle }}</td>
+          <td>{{ structure.commune?.libelle }}</td>
+          <td>{{ structure.champIntervention?.libelle }}</td>
+          <td class="text-center">
+            <div class="btn-group flex-btn-group-container">
+              <button
+                type="submit"
+                [routerLink]="['/assureur', structure.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Details"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="structures && structures.length">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="itemsPerPage"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

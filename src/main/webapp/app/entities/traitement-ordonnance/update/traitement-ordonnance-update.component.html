@@ -1,0 +1,148 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-traitement-ordonnance-heading"
+        data-cy="TraitementOrdonnanceCreateUpdateHeading"
+        jhiTranslate="udamgatewayApp.traitementOrdonnance.home.createOrEditLabel"
+      >
+        Create or edit a Traitement Ordonnance
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="form-group" [hidden]="editForm.get('id')!.value == null">
+          <label class="form-control-label" jhiTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.traitementOrdonnance.structureId" for="field_structureId"
+            >Structure Id</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="structureId"
+            id="field_structureId"
+            data-cy="structureId"
+            formControlName="structureId"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.traitementOrdonnance.userInsertId" for="field_userInsertId"
+            >User Insert Id</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="userInsertId"
+            id="field_userInsertId"
+            data-cy="userInsertId"
+            formControlName="userInsertId"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.traitementOrdonnance.userUpdateId" for="field_userUpdateId"
+            >User Update Id</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="userUpdateId"
+            id="field_userUpdateId"
+            data-cy="userUpdateId"
+            formControlName="userUpdateId"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.traitementOrdonnance.dateInsert" for="field_dateInsert"
+            >Date Insert</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_dateInsert"
+              data-cy="dateInsert"
+              type="datetime-local"
+              class="form-control"
+              name="dateInsert"
+              formControlName="dateInsert"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.traitementOrdonnance.dateUpdate" for="field_dateUpdate"
+            >Date Update</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_dateUpdate"
+              data-cy="dateUpdate"
+              type="datetime-local"
+              class="form-control"
+              name="dateUpdate"
+              formControlName="dateUpdate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.traitementOrdonnance.traitement" for="field_traitement"
+            >Traitement</label
+          >
+          <select class="form-control" id="field_traitement" data-cy="traitement" name="traitement" formControlName="traitement">
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="
+                traitementOption.id === editForm.get('traitement')!.value?.id ? editForm.get('traitement')!.value : traitementOption
+              "
+              *ngFor="let traitementOption of traitementsSharedCollection; trackBy: trackTraitementById"
+            >
+              {{ traitementOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.traitementOrdonnance.ordonnance" for="field_ordonnance"
+            >Ordonnance</label
+          >
+          <select class="form-control" id="field_ordonnance" data-cy="ordonnance" name="ordonnance" formControlName="ordonnance">
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="
+                ordonnanceOption.id === editForm.get('ordonnance')!.value?.id ? editForm.get('ordonnance')!.value : ordonnanceOption
+              "
+              *ngFor="let ordonnanceOption of ordonnancesSharedCollection; trackBy: trackOrdonnanceById"
+            >
+              {{ ordonnanceOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

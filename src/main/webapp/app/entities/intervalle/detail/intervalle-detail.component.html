@@ -1,0 +1,44 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="intervalle">
+      <h2 data-cy="intervalleDetailsHeading"><span jhiTranslate="udamgatewayApp.intervalle.detail.title">Intervalle</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>Type Cotisation</span></dt>
+        <dd>
+          <span>{{ intervalle.typeCotisation?.code }}</span>
+        </dd>
+        <dt><span>Libellé</span></dt>
+        <dd>
+          <span>{{ intervalle.libelle }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.intervalle.nbrMembreMin">Nbr Membre Min</span></dt>
+        <dd>
+          <span>{{ intervalle.nbrMembreMin }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.intervalle.nbrMembreMax">Nbr Membre Max</span></dt>
+        <dd>
+          <span>{{ intervalle.nbrMembreMax }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.intervalle.prixUnitraire">Prix Unitraire</span></dt>
+        <dd>
+          <span>{{ intervalle.prixUnitraire }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+
+      <button type="button" [routerLink]="['/intervalle', intervalle.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+      </button>
+    </div>
+  </div>
+</div>

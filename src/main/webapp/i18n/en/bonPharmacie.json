@@ -1,0 +1,30 @@
+{
+  "udamgatewayApp": {
+    "bonPharmacie": {
+      "home": {
+        "title": "Bon Pharmacies",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Bon Pharmacie",
+        "createOrEditLabel": "Create or edit a Bon Pharmacie",
+        "notFound": "No Bon Pharmacies found"
+      },
+      "created": "A new Bon Pharmacie is created with identifier {{ param }}",
+      "updated": "A Bon Pharmacie is updated with identifier {{ param }}",
+      "deleted": "A Bon Pharmacie is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Bon Pharmacie {{ id }}?"
+      },
+      "detail": {
+        "title": "Bon Pharmacie"
+      },
+      "id": "ID",
+      "numeroBon": "Numero Bon",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update",
+      "pharmacie": "Pharmacie",
+      "beneficiaire": "Beneficiaire"
+    }
+  }
+}

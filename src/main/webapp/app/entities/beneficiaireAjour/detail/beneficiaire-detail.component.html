@@ -1,0 +1,190 @@
+<div class="row justify-content-center">
+  <div class="col-8 card">
+    <div *ngIf="beneficiaire">
+      <div>
+        <strong
+          ><span> Details du beneficiaire [ {{ beneficiaire.prenom }} {{ beneficiaire.nom }} ]</span>
+        </strong>
+        <button
+          type="submit"
+          class="btn btn-outline-primary"
+          data-cy="entityDetailsBackButton"
+          [disabled]="beneficiaire?.cotisation?.estPaye === false"
+          [routerLink]="['/beneficiaire', beneficiaire.id, 'carteBeneficiaire', 'view']"
+        >
+          Carte Beneficiaire
+        </button>
+        <!-- <button
+          type="submit"
+          class="btn btn-outline-primary"
+          data-cy="entityDetailsBackButton"
+          [routerLink]="['/beneficiaire', beneficiaire.id, 'couponGarantie', 'view']"
+        >
+          Coupon de garantie
+        </button>-->
+
+        <button
+          type="submit"
+          (click)="previousState()"
+          class="btn btn-info"
+          data-cy="entityDetailsBackButton"
+          style="background-color: #fc856c; float: right"
+        >
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+        </button>
+      </div>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <jhi-alert></jhi-alert>
+      <div class="card-block">
+        <div class="card-block" id="content" #content>
+          <div class="row">
+            <div class="col row" *ngIf="beneficiaire?.numeroCsu == null">
+              <dt><span class="col-sm-6"></span></dt>
+              <dd>
+                <img
+                  src="data:{{ beneficiaire?.photoContentType }};base64,{{ beneficiaire?.photo }}"
+                  style="width: 100px; height: 100px; border-radius: 35px"
+                />
+              </dd>
+            </div>
+
+            <div class="col row" *ngIf="beneficiaire?.numeroCsu != null">
+              <dt><span class="col-sm-6"></span></dt>
+              <dd>
+                <img
+                  src="https://www.dgas-sn.org:9130/photo/{{ beneficiaire?.photo }}"
+                  alt="Photo du bénéficiaire"
+                  style="width: 100px; height: 100px; border-radius: 35px"
+                />
+              </dd>
+            </div>
+
+            <br />
+            <hr />
+          </div>
+          <hr />
+          <div class="w-100"></div>
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Prenom :</span></dt>
+              <dd>
+                <span>{{ beneficiaire.prenom }}</span>
+              </dd>
+            </div>
+            <div class="col row">
+              <dt><span class="col-sm-6">Nom :</span></dt>
+              <dd>
+                <span>{{ beneficiaire.nom }}</span>
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Date Naissance :</span></dt>
+              <dd>
+                <span>{{ beneficiaire.dateNaissance | date: 'dd/MM/yyyy' }}</span>
+              </dd>
+            </div>
+            <div class="col row">
+              <dt><span class="col-sm-6">Lieu Naissance :</span></dt>
+              <dd>
+                <span>{{ beneficiaire.lieuNaissance }}</span>
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="w-100"></div>
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Telephone :</span></dt>
+              <dd>
+                <span>{{ beneficiaire.telephone }}</span>
+              </dd>
+            </div>
+            <div class="col row">
+              <dt><span class="col-sm-6">Email :</span></dt>
+              <dd>
+                <span>{{ beneficiaire.email }}</span>
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="w-100"></div>
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Sexe :</span></dt>
+              <dd>
+                <span>{{ beneficiaire.sexe }}</span>
+              </dd>
+            </div>
+
+            <div class="col row">
+              <dt><span class="col-sm-6">Adresse :</span></dt>
+              <dd>
+                <span>{{ beneficiaire.adresse }}</span>
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="w-100"></div>
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Numero Piece :</span></dt>
+              <dd>
+                <span>{{ beneficiaire.numeroPiece }}</span>
+              </dd>
+            </div>
+            <div class="col row">
+              <dt><span class="col-sm-6">Type Piece :</span></dt>
+              <dd>
+                <div *ngIf="beneficiaire.typePiece">
+                  <a [routerLink]="['/type-piece', beneficiaire.typePiece, 'view']">{{ beneficiaire.typePiece }}</a>
+                </div>
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Activite Principal :</span></dt>
+              <dd>
+                <span>{{ beneficiaire.activitePrincipal }}</span>
+              </dd>
+            </div>
+            <div class="col row">
+              <dt><span class="col-sm-6">Type Beneficiaire :</span></dt>
+              <dd>
+                <div *ngIf="beneficiaire.typeBeneficiaire">
+                  <a [routerLink]="['/type-beneficiaire', beneficiaire.typeBeneficiaire?.id, 'view']">{{
+                    beneficiaire.typeBeneficiaire?.libelle
+                  }}</a>
+                </div>
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Code Bénéficiaire:</span></dt>
+              <dd>
+                <span>{{ beneficiaire.code }}</span>
+              </dd>
+            </div>
+            <div class="col row">
+              <dt><span class="col-sm-6">Code Mutuelle:</span></dt>
+              <dd>
+                <span>{{ beneficiaire.codeMutuelle }}</span>
+              </dd>
+            </div>
+          </div>
+        </div>
+        <hr />
+        <!-- <button type="button" [routerLink]="['/beneficiaire', beneficiaire.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+      </button>-->
+      </div>
+    </div>
+  </div>
+</div>

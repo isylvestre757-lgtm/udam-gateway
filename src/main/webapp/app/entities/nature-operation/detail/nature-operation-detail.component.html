@@ -1,0 +1,50 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="natureOperation">
+      <h2>
+        <span>Visualisation de la Nature d'Opération</span> [<b>{{ natureOperation.libelle }}</b
+        >]
+      </h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <dl class="row-md jh-entity-details">
+        <dt><span>Code</span></dt>
+        <dd>
+          <span>{{ natureOperation.code }}</span>
+        </dd>
+        <dt><span>Libellé</span></dt>
+        <dd>
+          <span>{{ natureOperation.libelle }}</span>
+        </dd>
+        <dt><span>Sens</span></dt>
+        <dd>
+          <span>{{ natureOperation.sens }}</span>
+        </dd>
+        <dt><span>Compte Principal</span></dt>
+        <dd>
+          <!-- <div *ngIf="natureOperation.comptePrincipal">
+                        <a [routerLink]="['/compte', natureOperation.comptePrincipal?.id, 'view']">{{natureOperation.comptePrincipal?.numero}}</a>
+                    </div> -->
+          {{ natureOperation.comptePrincipal?.numero }}
+        </dd>
+        <dt><span>Compte Secondaire</span></dt>
+        <dd>
+          <!-- <div *ngIf="natureOperation.compteSecondaire">
+                        <a [routerLink]="['/compte', natureOperation.compteSecondaire?.id, 'view']">{{natureOperation.compteSecondaire?.numero}}</a>
+                    </div> -->
+          {{ natureOperation.compteSecondaire?.numero }}
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+
+      <!-- <button type="button"
+                    [routerLink]="['/nature-operation', natureOperation.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button> -->
+    </div>
+  </div>
+</div>

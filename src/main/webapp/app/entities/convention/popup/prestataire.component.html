@@ -1,0 +1,22 @@
+<div class="table-responsive" id="entities" *ngIf="structuresSoins && structuresSoins.length > 0">
+  <table class="table table-striped" aria-describedby="page-heading">
+    <thead>
+      <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+        <th scope="col"><span>Prestataire</span></th>
+        <th scope="col"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let structuresSoin of structuresSoins; trackBy: trackId" data-cy="entityTable">
+        <td>{{ structuresSoin?.libelleStructure }}</td>
+        <td class="text-right">
+          <div class="btn-group">
+            <button type="submit" (click)="ChoisirPrestataire(structuresSoin)" class="btn btn-outline-dark" data-cy="entityDetailsButton">
+              <span class="d-none d-md-inline">Sélectionner</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

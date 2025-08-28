@@ -1,0 +1,61 @@
+{
+  "name": "Groupe",
+  "fields": [
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "denomination",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "montantAcompte",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "etat",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "nbrMembre",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "userInsertId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "userUpdateId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "dateInsert",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "dateUpdate",
+      "fieldType": "Instant"
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipType": "many-to-one",
+      "otherEntityName": "typeGroupe",
+      "otherEntityRelationshipName": "groupe",
+      "relationshipName": "typeGroupe"
+    }
+  ],
+  "entityTableName": "groupe",
+  "dto": "no",
+  "pagination": "pagination",
+  "service": "no",
+  "jpaMetamodelFiltering": false,
+  "fluentMethods": true,
+  "readOnly": false,
+  "embedded": false,
+  "applications": ["udamgateway"],
+  "skipServer": true,
+  "databaseType": "sql",
+  "changelogDate": "20211018095105"
+}

@@ -1,0 +1,103 @@
+<div>
+  <div>
+    <h2 id="page-heading">
+      <span class="title-page">Liste des utilisateurs de l'assureur: {{ structure?.libelle }} </span>
+      <br />
+      <div class="float-right">
+        <button class="btn btn-secondary" (click)="previousState()"><fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span></button>
+        &nbsp;
+        <button id="jh-create-entity" class="btn btn-primary bouton" [routerLink]="['/compte-assureur', structure?.id, 'new']">
+          <fa-icon [icon]="'plus'"></fa-icon>
+          <span> Ajouter une nouvelle Personne </span>
+        </button>
+      </div>
+    </h2>
+  </div>
+  <br />
+  <jhi-alert></jhi-alert>
+  <br />
+  <div class="alert alert-warning" id="no-result" *ngIf="personnes?.length === 0">
+    <span>Aucun utilisateur trouvé</span>
+  </div>
+  <div class="table-responsive" *ngIf="personnes">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse">
+          <th jhiSortBy="nom"><span>Prénom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="prenom"><span>Nom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="login"><span>Login</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="role"><span>Role</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="dateCreation"><span>Date Création</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="dateFirstConnexion"><span>Date Première Connexion</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="last_connexion"><span>Date Dernière Connexion</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="actif"><span> Etat compte</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let personne of personnes; trackBy: trackId">
+          <td>{{ personne?.prenom }}</td>
+          <td>{{ personne?.nom }}</td>
+          <td>{{ personne?.login }}</td>
+          <td>{{ personne.role }}</td>
+          <td>{{ personne.dateCreation | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ personne.dateFirstConnexion | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ personne.last_connexion | date: 'dd/MM/yyyy HH:mm' }}</td>
+
+          <td *ngIf="personne.actif === true">
+            <span>Activé</span>
+          </td>
+          <td *ngIf="personne.actif === false">
+            <span>Désactivé</span>
+          </td>
+
+          <td class="text-right">
+            <div class="btn-group flex-btn-group-container">
+              <button
+                type="submit"
+                [routerLink]="['/compte-assureur', personne.idUser, 'addUser']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Gerer Compte"
+              >
+                <fa-icon [icon]="'user-plus'"></fa-icon>
+                <span class="d-none d-md-inline">Gérer compte</span>
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/compte-assureur', personne.idUser, structure?.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Afficher detail"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/compte-assureur', personne.idUser, structure?.id, 'edit']"
+                class="btn btn-outline-primary btn-sm"
+                data-cy="entityEditButton"
+                title="Modifier"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button
+                type="submit"
+                (click)="deletePersonne(personne)"
+                class="btn btn-outline-danger btn-sm"
+                data-cy="entityDeleteButton"
+                title="Supprimer"
+              >
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

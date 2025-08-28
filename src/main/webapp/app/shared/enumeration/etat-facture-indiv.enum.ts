@@ -1,0 +1,11 @@
+export const enum EtatFactureIndiv {
+  SAISIE = 'SAISIE',
+  GENERE = 'GENERE',
+  TRAITE = 'TRAITE',
+  ENVOYE = 'ENVOYE',
+  RECEPTIONNE = 'RECEPTIONNE',
+  ACCEPTE = 'ACCEPTE',
+  REGLE = 'REGLE',
+  REJETE = 'REJETE',
+  ANNULE = 'ANNULE',
+}

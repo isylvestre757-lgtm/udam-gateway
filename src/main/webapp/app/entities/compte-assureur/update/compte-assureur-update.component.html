@@ -1,0 +1,324 @@
+<div class="animated fadeIn">
+  <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+    <div class="form-group" [hidden]="personne?.id">
+      <h2 id="jhi-personne-heading" class="title-page">Enregistrer une nouvelle Personne</h2>
+    </div>
+    <div class="form-group" [hidden]="!personne?.id">
+      <h2 id="jhi-personne-heading" class="title-page">Modifier les infos de la Personne</h2>
+    </div>
+    <br />
+
+    <jhi-alert></jhi-alert>
+    <jhi-alert-error></jhi-alert-error>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header header-list"><strong>Informations</strong> Personnelle</div>
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-8">
+                <div class="form-group">
+                  <label class="form-control-label" for="field_prenom"
+                    >Prénom
+                    <span style="color: red">*</span>
+                  </label>
+                  <input type="text" class="form-control" name="prenom" id="field_prenom" [(ngModel)]="personne!.prenom" required />
+                  <div [hidden]="!(editForm.controls.prenom?.dirty && editForm.controls.prenom?.invalid)">
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.prenom?.errors?.required"> Champ obligatoire. </small>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-control-label" for="field_nom">Nom <span style="color: red">*</span></label>
+                  <input type="text" class="form-control" name="nom" id="field_nom" [(ngModel)]="personne!.nom" required />
+                  <div [hidden]="!(editForm.controls.nom?.dirty && editForm.controls.nom?.invalid)">
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.nom?.errors?.required"> Champ obligatoire. </small>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-control-label" for="field_sexe">Sexe <span style="color: red">*</span></label>
+                  <select class="form-control" name="sexe" [(ngModel)]="personne!.sexe" id="field_sexe" required>
+                    <option value="MASCULIN">MASCULIN</option>
+                    <option value="FEMININ">FEMININ</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-control-label" for="field_dateNaissance">Date Naissance</label>
+                  <div class="input-group">
+                    <input
+                      id="field_dateNaissance"
+                      type="text"
+                      class="form-control"
+                      name="dateNaissance"
+                      ngbDatepicker
+                      #dateNaissanceDp="ngbDatepicker"
+                      [(ngModel)]="personne!.dateNaissance"
+                      [readonly]="true"
+                    />
+                    <span class="input-group-append">
+                      <button type="button" class="btn btn-secondary" (click)="dateNaissanceDp.toggle()">
+                        <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                      </button>
+                    </span>
+                  </div>
+                  <small id="field_dateNaissanceHelpBlock" class="form-text text-muted mb-4"> Format - jj/mm/aaaa </small>
+                </div>
+                <div class="form-group">
+                  <div class="form-group">
+                    <label class="form-control-label" for="field_lieuNaissance">Lieu Naissance</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="lieuNaissance"
+                      id="field_lieuNaissance"
+                      [(ngModel)]="personne!.lieuNaissance"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header header-list"><strong>Informations</strong> Identification</div>
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-8">
+                <div class="form-group">
+                  <!-- Type de pièce -->
+                  <label class="form-control-label" for="field_typepiece">Type de pièce<span style="color: red">*</span></label>
+                  <select class="form-control" name="sexe" id="field_typepiece">
+                    <option value="CNI">CNI</option>
+                    <option value="PASSPORT">PASSPORT</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <!-- Numéro de pièce -->
+                  <label class="form-control-label" for="field_numeropiece">Numéro de pièce <span style="color: red">*</span></label>
+                  <input type="text" class="form-control" name="cin" id="field_cin" [(ngModel)]="personne!.cin" maxlength="14" required />
+                  <div [hidden]="!(editForm.controls.cin?.dirty && editForm.controls.cin?.invalid)">
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.cin?.errors?.required">
+                      Ce champ est obligatoire.
+                    </small>
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.cin?.errors?.minlength">
+                      Le NIN doit contenir au moins 13 caractères.
+                    </small>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-control-label" for="field_telephone">Téléphone <span style="color: red">*</span></label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="telephone"
+                    id="field_telephone"
+                    pattern="^(78|77|76|75|70)[0-9]{7}"
+                    required
+                    [(ngModel)]="personne!.telephone"
+                  />
+                  <div [hidden]="!(editForm.controls.telephone?.dirty && editForm.controls.telephone?.invalid)">
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.telephone?.errors?.required">
+                      Ce champ est obligatoire.
+                    </small>
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.telephone?.errors?.pattern">
+                      Le numéro de téléphone doit comporter 9 chiffres en commençant par 77 , 76 ,75 ou 70.
+                    </small>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-control-label" for="field_matricule">Matricule</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="matricule"
+                    id="field_matricule"
+                    [(ngModel)]="personne!.matricule"
+                    maxlength="10"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-control-label" for="field_fonction">Fonction</label>
+                  <input type="text" class="form-control" name="fonction" id="field_fonction" [(ngModel)]="personne!.fonction" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card cadre">
+          <div class="card-header header-list"><strong>Informations</strong> Compte</div>
+
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-8">
+                <div class="form-group">
+                  <label class="form-control-label" for="field_login">Login<span style="color: red">*</span></label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="login"
+                    id="field_login"
+                    [(ngModel)]="v_login"
+                    required
+                    minlength="3"
+                    maxlength="20"
+                    pattern="^[_.@A-Za-z0-9-]*$"
+                    [disabled]="personne!.id !== undefined"
+                  />
+
+                  <div [hidden]="!(editForm.controls.login?.dirty && editForm.controls.login?.invalid)">
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.login?.errors?.required">
+                      Ce champ est obligatoire.
+                    </small>
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.login?.errors?.minlength">
+                      Ce champ doit contenir au moins 3 caractères.
+                    </small>
+
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.login?.errors?.pattern">
+                      Ce champ ne peut contenir que des lettres et des chiffres.
+                    </small>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <!-- Email -->
+                  <label class="form-control-label" for="field_email">Email<span style="color: red">*</span></label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="email"
+                    id="field_email"
+                    [(ngModel)]="v_email"
+                    required
+                    pattern="^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$"
+                    [disabled]="personne!.id !== undefined"
+                  />
+
+                  <div [hidden]="!(editForm.controls.email?.dirty && editForm.controls.email?.invalid)">
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.email?.errors?.required">
+                      Ce champ est obligatoire.
+                    </small>
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.email?.errors?.pattern">
+                      Le format du e-mail est incorrect.
+                    </small>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-control-label" for="field_categorie">Catégorie</label>
+                  <input type="text" class="form-control" name="categorie" id="field_categorie" value="{{ categorie?.libelle }}" disabled />
+                  <!-- <select
+                    class="form-control"
+                    name="categorie"
+                    id="field_categorie"
+                    [(ngModel)]="categorie"
+                    required
+                    (change)="getTypestructuresCategorie(categorie?.id)"
+                    [disabled]="personne!.id !== undefined"
+                  >
+                    <option [ngValue]="null"></option>
+                    <option
+                      [ngValue]="categorieOption.id === categorie?.id ? categorie : categorieOption"
+                      *ngFor="let categorieOption of categories; trackBy: trackCategorieById"
+                    >
+                      {{ categorieOption.libelle }}
+                    </option>
+                  </select> -->
+                </div>
+
+                <div class="form-group">
+                  <label class="form-control-label" for="field_typeStructure">Type Structure</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="typeStructure"
+                    id="field_typeStructure"
+                    value="{{ typeStructure?.libelle }}"
+                    disabled
+                  />
+                  <!-- <select
+                    class="form-control"
+                    name="typeStructure"
+                    id="field_typeStructure"
+                    [(ngModel)]="typeStructure"
+                    required
+                    (change)="getStructuresTypestructure(typeStructure?.id)"
+                    [disabled]="personne!.id !== undefined"
+                  >
+                    <option [ngValue]="null"></option>
+                    <option
+                      [ngValue]="typeStructureOption.id === typeStructure?.id ? typeStructure : typeStructureOption"
+                      *ngFor="let typeStructureOption of typeStructureOptions; trackBy: trackStructureById"
+                    >
+                      {{ typeStructureOption.libelle }}
+                    </option>
+                  </select> -->
+                </div>
+
+                <div class="form-group">
+                  <label class="form-control-label" for="field_structure">Structure</label>
+                  <input type="text" class="form-control" name="structure" id="field_structure" value="{{ structure?.libelle }}" disabled />
+                  <!-- <select
+                    class="form-control"
+                    name="structure"
+                    id="field_structure"
+                    [(ngModel)]="structure"
+                    required
+                    [disabled]="personne!.id !== undefined"
+                  >
+                    <option [ngValue]="null"></option>
+                    <option
+                      [ngValue]="structureOption.id === structure?.id ? structure : structureOption"
+                      *ngFor="let structureOption of structureOptions; trackBy: trackTypeStructureById"
+                    >
+                      {{ structureOption.libelle }}
+                    </option>
+                  </select> -->
+                </div>
+
+                <div class="form-group">
+                  <label class="form-control-label" for="field_role">Role<span style="color: red">*</span></label>
+                  <select
+                    class="form-control"
+                    id="field_role"
+                    name="role"
+                    [(ngModel)]="role"
+                    required
+                    [disabled]="personne!.id !== undefined"
+                  >
+                    <option [ngValue]="null"></option>
+                    <option
+                      [ngValue]="roleOption.id === role?.id ? role : roleOption"
+                      *ngFor="let roleOption of roles; trackBy: trackRoleById"
+                    >
+                      {{ roleOption.libelle }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <br />
+    <hr />
+    <!-- Bouton -->
+    <div style="text-align: center">
+      <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+        <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+      </button>
+      <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+        <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+      </button>
+    </div>
+  </form>
+</div>

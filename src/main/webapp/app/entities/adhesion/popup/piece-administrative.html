@@ -1,0 +1,91 @@
+<div class="modal-header">
+  <h4 class="modal-title">Pièce Administrative</h4>
+  <button type="button" class="close" aria-label="Close" (click)="activeModal.dismiss('Cross click')">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+<form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-10">
+                <br />
+                <div class="form-group row">
+                  <label for="field_typePiece" class="col-sm-3 col-form-label">Type Pièce</label>
+                  <div class="col-sm-9">
+                    <select class="form-control" name="typePiece" id="field_typePiece" data-cy="typePiece" formControlName="typePiece">
+                      <option [ngValue]="null"></option>
+                      <option value="NINEA">NINEA</option>
+                      <option value="REGISTRECOMMERCE">REGISTRE COMMERCE</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="field_nomPiece" class="col-sm-3 col-form-label">Nom Pièce</label>
+                  <div class="col-sm-9">
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="nomPiece"
+                      id="field_nomPiece"
+                      data-cy="nomPiece"
+                      formControlName="nomPiece"
+                    />
+                  </div>
+                </div>
+                <!-- <div class="form-group row">
+                        <label for="field_fichier" class="col-sm-3 col-form-label">Fichier</label>
+                        <div class="col-sm-9">
+                          <input class="btn btn-primary float-left jh-create-entity create-nomenclature" type="file" style="display: inline-block;" (change)="incomingfile($event)" placeholder="Charger fichier pdf" accept=".pdf">
+                        </div>
+                      </div> -->
+                <div class="form-group">
+                  <label class="form-control-label" for="field_fichier">fichier</label>
+                  <div>
+                    <div *ngIf="editForm.get('fichier')!.value" class="form-text text-danger clearfix">
+                      <a class="pull-left" (click)="openFile(editForm.get('fichier')!.value, editForm.get('fichierContentType')!.value)"
+                        >open</a
+                      ><br />
+                      <span class="pull-left"
+                        >{{ editForm.get('fichierContentType')!.value }}, {{ byteSize(editForm.get('fichier')!.value) }}</span
+                      >
+                      <button
+                        type="button"
+                        (click)="editForm.patchValue({ fichier: null }); editForm.patchValue({ fichierContentType: null })"
+                        class="btn btn-secondary btn-xs pull-right"
+                      >
+                        <fa-icon icon="times"></fa-icon>
+                      </button>
+                    </div>
+                    <input
+                      type="file"
+                      id="file_fichier"
+                      name="file_fichier"
+                      data-cy="fichier"
+                      (change)="setFileData($event, 'fichier', false)"
+                    />
+                  </div>
+                  <input type="hidden" class="form-control" name="fichier" id="field_fichier" data-cy="fichier" formControlName="fichier" />
+                  <input
+                    type="hidden"
+                    class="form-control"
+                    name="fichierContentType"
+                    id="field_fichierContentType"
+                    formControlName="fichierContentType"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="activeModal.close('Close click')">Annuler</button>
+    <button type="submit" class="btn btn-outline-dark" [disabled]="editForm.invalid || isSaving">Enregistrer</button>
+  </div>
+</form>

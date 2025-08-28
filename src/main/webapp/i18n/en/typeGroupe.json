@@ -1,0 +1,30 @@
+{
+  "udamgatewayApp": {
+    "typeGroupe": {
+      "home": {
+        "title": "Type Groupes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Type Groupe",
+        "createOrEditLabel": "Create or edit a Type Groupe",
+        "notFound": "No Type Groupes found"
+      },
+      "created": "A new Type Groupe is created with identifier {{ param }}",
+      "updated": "A Type Groupe is updated with identifier {{ param }}",
+      "deleted": "A Type Groupe is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Type Groupe {{ id }}?"
+      },
+      "detail": {
+        "title": "Type Groupe"
+      },
+      "id": "ID",
+      "code": "Code",
+      "libelle": "Libelle",
+      "droitAdhesion": "Droit Adhesion",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update"
+    }
+  }
+}

@@ -1,0 +1,130 @@
+<div>
+  <h2 id="page-heading" data-cy="TraitementOrdonnanceHeading">
+    <span class="title-page" jhiTranslate="udamgatewayApp.traitementOrdonnance.home.title">Traitement Ordonnances</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadPage()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="udamgatewayApp.traitementOrdonnance.home.refreshListLabel">Refresh List</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-traitement-ordonnance"
+        [routerLink]="['/traitement-ordonnance/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="udamgatewayApp.traitementOrdonnance.home.createLabel"> Create a new Traitement Ordonnance </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="traitementOrdonnances?.length === 0">
+    <span jhiTranslate="udamgatewayApp.traitementOrdonnance.home.notFound">No traitementOrdonnances found</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="traitementOrdonnances && traitementOrdonnances.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="structureId">
+            <span jhiTranslate="udamgatewayApp.traitementOrdonnance.structureId">Structure Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="userInsertId">
+            <span jhiTranslate="udamgatewayApp.traitementOrdonnance.userInsertId">User Insert Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="userUpdateId">
+            <span jhiTranslate="udamgatewayApp.traitementOrdonnance.userUpdateId">User Update Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateInsert">
+            <span jhiTranslate="udamgatewayApp.traitementOrdonnance.dateInsert">Date Insert</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateUpdate">
+            <span jhiTranslate="udamgatewayApp.traitementOrdonnance.dateUpdate">Date Update</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="traitement.id">
+            <span jhiTranslate="udamgatewayApp.traitementOrdonnance.traitement">Traitement</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="ordonnance.id">
+            <span jhiTranslate="udamgatewayApp.traitementOrdonnance.ordonnance">Ordonnance</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let traitementOrdonnance of traitementOrdonnances; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/traitement-ordonnance', traitementOrdonnance.id, 'view']">{{ traitementOrdonnance.id }}</a>
+          </td>
+          <td>{{ traitementOrdonnance.structureId }}</td>
+          <td>{{ traitementOrdonnance.userInsertId }}</td>
+          <td>{{ traitementOrdonnance.userUpdateId }}</td>
+          <td>{{ traitementOrdonnance.dateInsert | formatMediumDatetime }}</td>
+          <td>{{ traitementOrdonnance.dateUpdate | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="traitementOrdonnance.traitement">
+              <a [routerLink]="['/traitement', traitementOrdonnance.traitement?.id, 'view']">{{ traitementOrdonnance.traitement?.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="traitementOrdonnance.ordonnance">
+              <a [routerLink]="['/ordonnance', traitementOrdonnance.ordonnance?.id, 'view']">{{ traitementOrdonnance.ordonnance?.id }}</a>
+            </div>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/traitement-ordonnance', traitementOrdonnance.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/traitement-ordonnance', traitementOrdonnance.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(traitementOrdonnance)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="traitementOrdonnances && traitementOrdonnances.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

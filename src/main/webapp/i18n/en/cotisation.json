@@ -1,0 +1,34 @@
+{
+  "udamgatewayApp": {
+    "cotisation": {
+      "home": {
+        "title": "Cotisations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Cotisation",
+        "createOrEditLabel": "Create or edit a Cotisation",
+        "notFound": "No Cotisations found"
+      },
+      "created": "A new Cotisation is created with identifier {{ param }}",
+      "updated": "A Cotisation is updated with identifier {{ param }}",
+      "deleted": "A Cotisation is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Cotisation {{ id }}?"
+      },
+      "detail": {
+        "title": "Cotisation"
+      },
+      "id": "ID",
+      "nbrMembre": "Nbr Membre",
+      "montantUnitaire": "Montant Unitaire",
+      "totalAPayer": "Total A Payer",
+      "dateDebut": "Date Debut",
+      "dateFin": "Date Fin",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update",
+      "typeCotisation": "Type Cotisation"
+    }
+  }
+}

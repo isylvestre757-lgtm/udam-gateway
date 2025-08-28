@@ -1,0 +1,38 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute } from '@angular/router';
+import { of } from 'rxjs';
+
+import { JournalDetailComponent } from './journal-detail.component';
+
+describe('Component Tests', () => {
+  describe('Journal Management Detail Component', () => {
+    let comp: JournalDetailComponent;
+    let fixture: ComponentFixture<JournalDetailComponent>;
+
+    beforeEach(() => {
+      TestBed.configureTestingModule({
+        declarations: [JournalDetailComponent],
+        providers: [
+          {
+            provide: ActivatedRoute,
+            useValue: { data: of({ journal: { id: 123 } }) },
+          },
+        ],
+      })
+        .overrideTemplate(JournalDetailComponent, '')
+        .compileComponents();
+      fixture = TestBed.createComponent(JournalDetailComponent);
+      comp = fixture.componentInstance;
+    });
+
+    describe('OnInit', () => {
+      it('Should load journal on init', () => {
+        // WHEN
+        comp.ngOnInit();
+
+        // THEN
+        expect(comp.journal).toEqual(jasmine.objectContaining({ id: 123 }));
+      });
+    });
+  });
+});

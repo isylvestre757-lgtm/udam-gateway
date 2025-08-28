@@ -1,0 +1,72 @@
+{
+  "name": "Convention",
+  "fields": [
+    {
+      "fieldName": "etat",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "userInsertId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "userUpdateId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "dateInsert",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "dateUpdate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "denomination",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "structureId",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "prestataireId",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "libellePrestataire",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "caution",
+      "fieldType": "Integer"
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipName": "prestataireSoin",
+      "otherEntityName": "prestataireSoin",
+      "relationshipType": "many-to-one",
+      "otherEntityField": "id"
+    },
+    {
+      "relationshipName": "profilPrestataire",
+      "otherEntityName": "profilPrestataire",
+      "relationshipType": "many-to-one",
+      "otherEntityField": "libelle"
+    }
+  ],
+  "entityTableName": "convention",
+  "dto": "no",
+  "pagination": "pagination",
+  "service": "no",
+  "jpaMetamodelFiltering": false,
+  "fluentMethods": true,
+  "readOnly": false,
+  "embedded": false,
+  "applications": ["udamgateway"],
+  "skipServer": true,
+  "databaseType": "sql",
+  "changelogDate": "20211018100605"
+}

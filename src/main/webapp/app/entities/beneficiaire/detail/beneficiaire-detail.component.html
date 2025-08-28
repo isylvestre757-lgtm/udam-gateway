@@ -1,0 +1,378 @@
+<div class="row justify-content-center">
+  <div class="col-11" [hidden]="listBeneficiaire !== undefined">
+    <div *ngIf="beneficiaire">
+      <h2 data-cy="conventionDetailsHeading">
+        <span class="title-page"> Détails du bénéficiaire [ {{ beneficiaire.prenom }} {{ beneficiaire.nom }} ]</span>
+        <button type="submit" (click)="previousState()" class="btn btn-secondary" data-cy="entityDetailsBackButton" style="float: right">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+        </button>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+      <jhi-alert></jhi-alert>
+      <div class="row justify-content-center">
+        <div class="col-10">
+          <div class="card-block">
+            <div class="card-block" id="content" #content>
+              <div class="row">
+                <div class="col row" *ngIf="beneficiaire?.numeroCsu != null">
+                  <dt><span class="col-sm-6"></span></dt>
+                  <dd>
+                    <!-- <img
+                      src="data:{{ beneficiaire?.photoContentType }};base64,{{ beneficiaire?.photo }}"
+                      style="width: 150px; height: 150px; border-radius: 35px"
+                    />-->
+                    <img
+                      src="https://www.dgas-sn.org:9130/photo/{{ beneficiaire?.photo }}"
+                      alt="Photo du bénéficiaire"
+                      style="width: 150px; height: 150px; border-radius: 50%"
+                    />
+                  </dd>
+                </div>
+                <div class="col row" *ngIf="beneficiaire?.numeroCsu == null">
+                  <dt><span class="col-sm-6"></span></dt>
+                  <dd>
+                    <img
+                      src="data:{{ beneficiaire?.photoContentType }};base64,{{ beneficiaire?.photo }}"
+                      style="width: 150px; height: 150px; border-radius: 35px"
+                    />
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dl style="display: grid; grid-template-columns: max-content auto">
+                    <dt style="grid-column-start: 1"><span class="col-sm-6">Etat :</span></dt>
+                    <dd style="grid-column-start: 2">
+                      <span class="badge badge-success" *ngIf="beneficiaire?.etat?.toUpperCase() == 'ACTIVE'">Active</span>
+                      <span class="badge badge-warning" *ngIf="beneficiaire?.etat?.toUpperCase() == 'SUSPENDRE'">Suspendu(e)</span>
+                      <span class="badge badge-danger" *ngIf="beneficiaire?.etat?.toUpperCase() == 'BLOQUER'">Bloqué(e)</span>
+                      <span class="badge badge-danger" *ngIf="beneficiaire?.etat?.toUpperCase() == 'EXCLUS'">Exclu(e)</span>
+                      <span class="badge badge-warning" *ngIf="beneficiaire?.etat?.toUpperCase() == 'RADIATION'">Radié(e)</span>
+                    </dd>
+
+                    <dt style="grid-column-start: 1"><span class="col-sm-6">Type Bénéficiaire :</span></dt>
+                    <dd style="grid-column-start: 2">
+                      <div *ngIf="beneficiaire.typeBeneficiaire">
+                        <a [routerLink]="['/type-beneficiaire', beneficiaire.typeBeneficiaire?.id, 'view']">{{
+                          beneficiaire.typeBeneficiaire?.libelle
+                        }}</a>
+                      </div>
+                    </dd>
+
+                    <dt style="grid-column-start: 1"><span class="col-sm-6" *ngIf="beneficiaire?.numeroCsu != null">Numéro CSU :</span></dt>
+                    <dd style="grid-column-start: 2" *ngIf="beneficiaire?.numeroCsu != null">
+                      {{ beneficiaire?.numeroCsu }}
+                    </dd>
+                  </dl>
+                </div>
+                <br />
+                <hr />
+              </div>
+              <hr />
+              <div class="w-100"></div>
+              <div class="row" style="margin-left: 5%">
+                <div class="col row">
+                  <dt><span class="col-sm-6">Code Bénéficiaire:</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.code }}</span>
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dt><span class="col-sm-6">Prénom :</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.prenom }}</span>
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dt><span class="col-sm-6">Nom :</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.nom }}</span>
+                  </dd>
+                </div>
+              </div>
+              <hr />
+              <div class="row" style="margin-left: 5%">
+                <div class="col row">
+                  <dt><span class="col-sm-6">Sexe :</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.sexe }}</span>
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dt><span class="col-sm-6">Date de naissance :</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.dateNaissance | date: 'dd/MM/yyyy' }}</span>
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dt><span class="col-sm-6">Lieu de naissance :</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.lieuNaissance }}</span>
+                  </dd>
+                </div>
+              </div>
+              <hr />
+              <div class="row" style="margin-left: 5%">
+                <div class="col row">
+                  <dt><span class="col-sm-6">Type Pièce :</span></dt>
+                  <dd>
+                    <div *ngIf="beneficiaire.typePiece">
+                      <a [routerLink]="['/type-piece', beneficiaire.typePiece, 'view']">{{ beneficiaire.typePiece }}</a>
+                    </div>
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dt><span class="col-sm-6">Numero Pièce :</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.numeroPiece }}</span>
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dt><span class="col-sm-6">Lien avec l'adhérent:</span></dt>
+                  <dd *ngIf="beneficiaire.relation?.code == 'AUTRE'">
+                    <span>{{ beneficiaire.autreRelation }}</span>
+                  </dd>
+                  <dd *ngIf="beneficiaire.relation?.code !== 'AUTRE'">
+                    <span>{{ beneficiaire.relation?.libelle }}</span>
+                  </dd>
+                </div>
+              </div>
+              <hr />
+              <div class="w-100"></div>
+              <div class="row" style="margin-left: 5%">
+                <div class="col row">
+                  <dt><span class="col-sm-6">Adresse :</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.adresse }}</span>
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dt><span class="col-sm-6">Téléphone :</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.telephone }}</span>
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dt><span class="col-sm-6">Email :</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.email }}</span>
+                  </dd>
+                </div>
+              </div>
+              <hr />
+
+              <div class="row" style="margin-left: 5%">
+                <div class="col row">
+                  <dt><span class="col-sm-6">Région :</span></dt>
+                  <dd>
+                    <span>{{ region }}</span>
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dt><span class="col-sm-6">Département :</span></dt>
+                  <dd>
+                    <span>{{ departement }}</span>
+                  </dd>
+                </div>
+                <div class="col row">
+                  <dt><span class="col-sm-6">Commune :</span></dt>
+                  <dd>
+                    <span>{{ beneficiaire.commune }}</span>
+                  </dd>
+                </div>
+              </div>
+              <hr />
+
+              <div class="btn-group" style="margin-left: 5%">
+                <!-- <button
+                  type="submit"
+                  class="btn btn-outline-primary"
+                  data-cy="entityDetailsBackButton"
+                  [disabled]="beneficiaire?.dateDebutc === null || beneficiaire?.dateFinc === null"
+                  [routerLink]="['/beneficiaire', beneficiaire.id, 'carteBeneficiaire', 'view']"
+                >
+                  Carte Bénéficiaire
+                </button>-->
+                <button
+                  type="submit"
+                  class="btn btn-outline-primary"
+                  data-cy="entityDetailsBackButton"
+                  [disabled]="beneficiaire?.dateDebutc === null || beneficiaire?.dateFinc === null || beneficiaire?.adherent === false"
+                  (click)="
+                    findListeBeneficiaire(beneficiaire.structureId!, beneficiaire?.titulaire?.id!); showHiddenContent = !showHiddenContent
+                  "
+                >
+                  Cartes des Bénéficiaires
+                </button>
+
+                &nbsp;&nbsp;&nbsp;
+                <button
+                  type="submit"
+                  class="btn btn-outline-primary"
+                  data-cy="entityDetailsBackButton"
+                  [disabled]="beneficiaire?.dateDebutc === null || beneficiaire?.dateFinc === null || beneficiaire.photo === null"
+                  (click)="findListeBeneficiaireIndiv(beneficiaire?.id!); showHiddenContent1 = !showHiddenContent1"
+                >
+                  Carte Individuelle
+                </button>
+
+                <!-- <button
+                  type="submit"
+                  class="btn btn-outline-primary"
+                  data-cy="entityDetailsBackButton"
+                  [routerLink]="['/beneficiaire', beneficiaire.id, 'couponGarantie', 'view']"
+                >
+                  Coupon de garantie
+                </button>-->
+              </div>
+            </div>
+            <hr />
+            <div *ngIf="roleMetier === 'ROLE_ASSUREUR_UDAM' && beneficiaire.statut === 'SAISI'">
+              <button type="submit" (click)="previousState()" class="btn btn-info">
+                <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+              </button>
+              <button type="button" (click)="confirmationValidationBeneficiaire(beneficiaire.id!)" class="btn btn-primary">
+                <span>Valider ce bénéficiaire</span>
+              </button>
+              <button type="button" (click)="dialogRejetBeneficiaire(beneficiaire.id)" class="btn btn-danger">
+                <span>Rejeter ce bénéficiaire</span>
+              </button>
+              <!-- <button type="button" [routerLink]="['/beneficiaire', beneficiaire.id, 'edit']" class="btn btn-primary">
+            <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+          </button>-->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  Cartes de tous les Beneficiaires -->
+
+<div *ngIf="showHiddenContent1" class="justify-content-center" style="background-image: url('../../../content/images/bande.png')">
+  <br /><br />
+  <div>
+    <button
+      class="btn btn-danger btn-sm hide-first-page"
+      data-dismiss="modal"
+      type="button"
+      (click)="previousState()"
+      [hidden]="listBeneficiaire === undefined"
+    >
+      <span class="d-none d-md-inline">Fermer</span>
+    </button>
+
+    <div *ngFor="let info of listBeneficiaire; let i = index">
+      <ng-container *ngFor="let tableIndex of getRange(info.page)" #contentPrint>
+        <div
+          class="agent-container container row col-md-12"
+          *ngFor="let agent of info?.carteList?.slice(tableIndex * 4, (tableIndex + 1) * 4); let j = index"
+          style="border-top: 25px solid white; font-size: 15px"
+        >
+          <div class="col-md-6" *ngIf="agent?.dateDebutc !== null || agent?.dateFinc !== null">
+            <div class="row col-md-12">
+              <div class="col-md-3" style="padding-left: 10%">
+                <img src="../../../content/images/cmu-accueil-3.jpg" width="80px" />
+              </div>
+              <div class="col-md-6">
+                <strong
+                  ><b style="font-style: italic; font-weight: bold; font-size: 9px"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REPUBLIQUE DU SENEGAL
+                    <br />COUVERTURTURE MALADIE UNIVERSELLE</b
+                  ></strong
+                ><br />
+                <div>
+                  <strong
+                    ><b style="font-size: 12px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CARTE d'ASSURE</b></strong
+                  >
+                </div>
+              </div>
+              <div class="col-md-3"><img src="../../../content/images/flag.png" width="45px" style="float: right" /></div>
+            </div>
+
+            <div>
+              <strong style="font-style: normal; font-weight: bold; font-size: 12px">Assureur : </strong>
+              <span style="font-style: normal; font-weight: normal; font-size: 13px"> {{ udam }} </span><br />
+              <strong style="font-style: normal; font-weight: bold; font-size: 12px"> Code Assuré : </strong
+              ><span style="font-style: normal; font-weight: normal; font-size: 13px">{{ agent.code }} </span>
+            </div>
+            <div class="row">
+              <div class="col-md-4" *ngIf="beneficiaire?.numeroCsu != null">
+                <img
+                  src="https://www.dgas-sn.org:9130/photo/{{ beneficiaire?.photo }}"
+                  alt="Photo du bénéficiaire"
+                  style="width: 150px; height: 150px; border-radius: 50%"
+                />
+              </div>
+
+              <div class="col-md-4" *ngIf="beneficiaire?.numeroCsu == null">
+                <img
+                  src="data:{{ agent?.photoContentType }};base64,{{ agent?.photo }}"
+                  style="width: 100px; height: 100px; border-radius: 18px"
+                />
+              </div>
+              <div class="col-md-8">
+                <div>
+                  <strong style="font-style: normal; font-weight: bold; font-size: 12px">Prénom(s) et Nom :</strong>
+                  {{ agent.prenom }}
+                  {{ agent.nom }}
+                </div>
+                <div>
+                  <strong style="font-style: normal; font-weight: bold; font-size: 12px">Date de Naissance :</strong>
+                  {{ agent.dateNaissance | date: 'dd/MM/YYYY' }}
+                </div>
+                <div>
+                  <strong style="font-style: normal; font-weight: bold; font-size: 12px">Lieu de Naissance :</strong>
+                  {{ agent.lieuNaissance }}
+                </div>
+                <div><strong style="font-style: normal; font-weight: bold; font-size: 12px">Téléphone :</strong> {{ agent.telephone }}</div>
+              </div>
+
+              <div style="height: 100px"></div>
+            </div>
+          </div>
+          <div class="col-md-6" *ngIf="agent?.dateDebutc !== null || agent?.dateFinc !== null">
+            <div class="row col-md-12">
+              <div class="col-md-3"><img src="../../../content/images/cmu-accueil-3.jpg" width="75px" /></div>
+              <div class="col-md-6">
+                <strong
+                  ><b style="font-size: 10px"
+                    >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REPUBLIQUE DU SENEGAL
+                    <br />
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Un Peuple - Un But - Une foi</b
+                  ></strong
+                >
+              </div>
+              <div class="col-md-3"><img src="../../../content/images/flag.png" width="45px" style="float: right" /></div>
+              <div style="height: 90px"></div>
+              <div>
+                <strong
+                  ><b style="font-size: 9px"
+                    >Cette carte permet d'avoir accés au reseau de prestation de soins dans le cadre du programme de la CMU
+                  </b></strong
+                >
+              </div>
+              <br />
+            </div>
+
+            <div class="row col-md-12">
+              <div class="col-md-4"></div>
+
+              <div class="col-md-4" *ngIf="tableIndex === 0">
+                <img [src]="qrImages[j].url" alt="QR Code" style="width: 100px; height: 100px" />
+              </div>
+              <div class="col-md-4" *ngIf="tableIndex !== 0">
+                <img [src]="qrImages[j + tableIndex * 4].url" alt="QR Code" style="width: 100px; height: 100px" />
+              </div>
+              <div class="col-md-4"></div>
+            </div>
+          </div>
+        </div>
+        <br /><br /><br /><br />
+        <div class="page-break" *ngIf="(i * 4 + tableIndex + 1) % 4 === 0 && i * 4 + tableIndex + 1 !== listBeneficiaire.length"></div>
+      </ng-container>
+    </div>
+  </div>
+</div>

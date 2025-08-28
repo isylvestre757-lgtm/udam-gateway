@@ -1,0 +1,82 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page"> Bilan d'Ouverture</span><br />
+    <button
+      id="jh-create-entity"
+      class="btn btn-primary float-right jh-create-entity create-bilan-ouverture"
+      [routerLink]="['/bilan-ouverture/new']"
+    >
+      <fa-icon [icon]="'plus'"></fa-icon>
+      <span> Nouveau</span></button
+    ><br />
+  </h2>
+  <jhi-alert></jhi-alert>
+  <br />
+  <div class="table-responsive" *ngIf="bilanOuvertures">
+    <table class="table table-bordered table-condensed table-hover">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <th jhiSortBy="exercice.id"><span>Exercice</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="typeResource"><span>Type Resource</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="compte.id"><span>Compte</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="dateOuverture"><span>Date Ouverture</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="montant"><span>Montant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let bilanOuverture of bilanOuvertures">
+          <!-- <td><a [routerLink]="['/bilan-ouverture', bilanOuverture.id, 'view' ]">{{bilanOuverture.id}}</a></td> -->
+          <td>
+            <div *ngIf="bilanOuverture.exercice">
+              <a [routerLink]="['../exercice', bilanOuverture?.exercice?.id, 'view']">{{ bilanOuverture?.exercice?.annee }}</a>
+            </div>
+          </td>
+          <td>{{ bilanOuverture?.typeRessource }}</td>
+          <td>
+            <div *ngIf="bilanOuverture.compte">
+              <a [routerLink]="['../compte', bilanOuverture.compte?.id, 'view']"
+                >{{ bilanOuverture?.compte?.numero }} - {{ bilanOuverture?.compte?.libelle }}</a
+              >
+            </div>
+          </td>
+          <td>{{ bilanOuverture?.dateOuverture | date: 'dd/MM/yyyy' }}</td>
+          <td class="text-center" style="border-right-width: 0px; padding-right: 70px">
+            {{ bilanOuverture?.montant?.toLocaleString('fr-FR') }}
+          </td>
+          <td class="text-justify">
+            <div class="btn-group flex-btn-group-container">
+              <button
+                type="submit"
+                [routerLink]="['/bilan-ouverture', bilanOuverture.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                title="Details"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="bilanOuvertures && bilanOuvertures.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

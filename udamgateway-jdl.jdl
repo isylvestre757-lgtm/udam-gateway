@@ -1,0 +1,382 @@
+application {
+  config {
+    baseName udamgateway,
+    applicationType gateway,
+    packageName sn.cmu.udam,
+    authenticationType jwt,
+    prodDatabaseType mysql,
+    clientFramework angular
+  }
+  entities *
+}
+ 
+entity Beneficiaire {
+     code String
+     nom String,
+     prenom String,
+     adresse String,
+     dateNaissance String
+     lieuNaissance String,
+     telephone String,
+     email String,
+     sexe Sexe,
+     photo String,
+     numeroPiece String,
+     activitePrincipal String,
+     structureId Long,
+     userInsertId Long,
+     userUpdateId Long,
+     dateInsert Instant,
+     dateUpdate Instant
+     
+     
+}
+
+enum Sexe {
+    MASCULIN, FEMININ
+}
+
+entity Adhesion {
+   typeAdhesion String,
+   dateAdhesion Instant,
+   montantAdhesion Double,
+   estPaye Boolean,
+   structureId Long,
+   userInsertId Long,
+   userUpdateId Long,
+   dateInsert Instant,
+   dateUpdate Instant
+}
+
+entity Relation {
+  libelle String,
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant 
+}
+
+entity Groupe {
+  description String,
+  denomination String,
+  montantAcompte Double,
+  etat Boolean,
+  nbrMembre Integer,
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+  
+
+}
+
+entity TypeGroupe {
+  code String
+  libelle String,
+  droitAdhesion Double,
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+
+}
+
+entity Transfert {
+  motif String,
+  statut String,
+  dateTransfert Instant,
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+}
+
+entity CouponGarantie{
+  libelle String,
+  description String,
+  dateDebut LocalDate,
+  dateFin LocalDate,
+  structureId Long,
+  
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+  
+}
+
+entity Carte {
+  statut String,
+  dateCreation Instant,
+  structureId Long
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+}
+
+
+entity ProfilPrestataire {
+  
+  libelle String ,
+  structureId Long
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+  
+  
+  }
+
+ 
+ entity PrestataireSoin {
+   nom String,
+   prenom String,
+   email String,
+   telephone String,
+   adresse String ,
+   structureId Long
+   userInsertId Long,
+   userUpdateId Long,
+   dateInsert Instant,
+   dateUpdate Instant
+ }
+    
+entity Ordonnance {
+   dateOrdonnance Instant,
+   structureId Long
+   userInsertId Long,
+   userUpdateId Long,
+   dateInsert Instant,
+   dateUpdate Instant
+}    
+
+entity DetailOrdonnance {
+  pososlogie String ,
+  nbrMecicament Integer,
+    
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+}
+
+
+entity Pharmacie {
+  denomination String,
+  adresse String,
+  telephone String,
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+}
+
+entity BonPharmacie {
+   numeroBon String ,
+   
+   userInsertId Long,
+   userUpdateId Long,
+   dateInsert Instant,
+   dateUpdate Instant
+}
+
+entity Pharmacie {
+   denomination String,
+   adresse String,
+   telephone String,
+
+   userInsertId Long,
+   userUpdateId Long,
+   dateInsert Instant,
+   dateUpdate Instant
+   
+}
+
+
+entity Cotisation {
+  nbrMembre Integer,
+  montantUnitaire Double,
+  totalAPayer Double,
+  dateDebut Instant,
+  dateFin Instant,
+  structureId Long
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+} 
+
+entity TypeCotisation {
+  code String,
+  structureId Long
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+}
+
+
+entity Intervalle {
+  nbrMembreMin Integer,
+  nbrMembreMax Integer,
+  prixUnitraire Double,
+  structureId Long
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+}
+
+entity Option {
+  libelle String,
+  delaiObservation Integer,
+  structureId Long
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+}
+
+
+ 
+
+entity Convention {
+  etat String,
+  userInsertId Long,
+  userUpdateId Long,
+  dateInsert Instant,
+  dateUpdate Instant
+}
+
+entity DetailConvention {
+
+}
+
+
+entity TypeBeneficiaire {
+    code String,
+    libelle String,
+    structureId Long,
+    userInsertId Long,
+    userUpdateId Long,
+    dateInsert Instant,
+    dateUpdate Instant
+}
+
+
+entity Visite {
+    structureId Long,
+    userInsertId Long,
+    userUpdateId Long,
+    dateInsert Instant,
+    dateUpdate Instant
+}
+
+entity DetailVisite {
+
+}
+ 
+ entity Traitement {
+    structureId Long,
+    userInsertId Long,
+    userUpdateId Long,
+    dateInsert Instant,
+    dateUpdate Instant
+ }
+ 
+ entity TypeTraitement {
+ 
+ }
+ 
+  
+ entity PaquetSoin {
+    structureId Long,
+    userInsertId Long,
+    userUpdateId Long,
+    dateInsert Instant,
+    dateUpdate Instant
+ }
+ 
+ entity TarificationForfaitaire {
+ 
+    structureId Long,
+    userInsertId Long,
+    userUpdateId Long,
+    dateInsert Instant,
+    dateUpdate Instant
+ }
+ 
+ 
+ entity TraitementOrdonnance{
+    structureId Long,
+    userInsertId Long,
+    userUpdateId Long,
+    dateInsert Instant,
+    dateUpdate Instant
+ }
+ 
+ 
+ entity TypePiece {
+    code String,
+    libelle String
+ }
+ 
+relationship ManyToOne {
+  Groupe {typeGroupe} to TypeGroupe,
+  
+  Relation {typeGroupe} to Groupe,
+  
+  Adhesion {groupe} to Groupe,
+  Adhesion {cotisation} to Cotisation,
+  
+  Beneficiaire {typeBeneficiaire} to TypeBeneficiaire ,
+  Beneficiaire {typePiece} to TypePiece 
+                                    
+  Cotisation {typeCotisation} to TypeCotisation,
+  
+  TypeCotisation {intervalle} to Intervalle,
+  TypeCotisation {option} to Option,
+  
+  BonPharmacie {pharmacie} to Pharmacie,
+  BonPharmacie {beneficiaire} to Beneficiaire,
+  
+  
+  
+  Transfert {beneficiaire} to Beneficiaire,
+  Transfert {groupe} to Groupe,
+  
+  Carte {beneficiaire} to Beneficiaire,
+  
+  CouponGarantie {beneficiaire} to Beneficiaire,
+  
+  PrestataireSoin {profilPrestatire} to ProfilPrestataire,
+  
+  
+  Ordonnance {beneficiaire} to Beneficiaire,
+  
+  Ordonnance {prestataireSoin} to PrestataireSoin,
+  Ordonnance {visite} to Visite,
+  
+  DetailOrdonnance {ordonnance} to Ordonnance,
+  
+  
+  Traitement {typeTraitement} to TypeTraitement,
+  
+  DetailConvention {convention} to Convention,
+   
+  
+  DetailVisite {visite} to Visite
+}
+
+
+relationship ManyToOne {
+TraitementOrdonnance {traitement} to Traitement,
+TraitementOrdonnance {ordonnance} to Ordonnance
+}  
+
+skipServer * 
+paginate * with pagination
+
+
+

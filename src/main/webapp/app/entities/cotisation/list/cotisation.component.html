@@ -1,0 +1,112 @@
+<div>
+  <h2 id="page-heading" data-cy="CotisationHeading">
+    <span class="title-page">Cotisations</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadPage()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Rafraichir</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-cotisation"
+        [routerLink]="['/cotisation/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Ajouter Cotisation </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="cotisations?.length === 0">
+    <span>Pas de cotisation(s) trouvées</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="cotisations && cotisations.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="dateDebut">
+            <span jhiTranslate="udamgatewayApp.cotisation.dateDebut">Date Debut</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateFin">
+            <span jhiTranslate="udamgatewayApp.cotisation.dateFin">Date Fin</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="typeCotisation.id">
+            <span jhiTranslate="udamgatewayApp.cotisation.typeCotisation">Type Beneficiaire</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!--   <tr *ngFor="let cotisation of cotisations; trackBy: trackId" data-cy="entityTable">
+          <td>{{ cotisation.nbrMembre }}</td>
+          <td class="text-center">{{ cotisation.montant }}</td>
+          <td class="text-center">{{ cotisation.totalAPayer?.toLocaleString('fr-FR') }}</td>
+          <td>{{ cotisation.dateDebut | formatMediumDatetime }}</td>
+          <td>{{ cotisation.dateFin | formatMediumDatetime }}</td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/cotisation', cotisation.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Details"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/cotisation', cotisation.id, 'edit']"
+                class="btn btn-outline-primary btn-sm"
+                data-cy="entityEditButton"
+                title="Modifier"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <button
+                type="submit"
+                (click)="delete(cotisation)"
+                class="btn btn-outline-danger btn-sm"
+                data-cy="entityDeleteButton"
+                title="Supprimer"
+              >
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr> -->
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="cotisations && cotisations.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="itemsPerPage"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

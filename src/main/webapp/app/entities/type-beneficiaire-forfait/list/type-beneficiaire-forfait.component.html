@@ -1,0 +1,106 @@
+<div>
+  <h2 id="page-heading" data-cy="ForfaitServiceOffertHeading">
+    <span class="title-page">Paquet Soin Service Offerts</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadPage()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Raffraichir</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-forfait-service-offert"
+        [routerLink]="['/forfait-service-offert/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Create a new Paquet Soin Service Offert </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="forfaitServiceOfferts?.length === 0">
+    <span>No forfaitServiceOfferts found</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="forfaitServiceOfferts && forfaitServiceOfferts.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="id"><span>ID</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="dureePlafond"><span>Duree Plafond</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="plafondActe"><span>Plafond Acte</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="plafondParPeriode"><span>Plafond Par Periode</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="forfait.id"><span>Paquet Soin</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let forfaitServiceOffert of forfaitServiceOfferts; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/forfait-service-offert', forfaitServiceOffert.id, 'view']">{{ forfaitServiceOffert.id }}</a>
+          </td>
+          <td>{{ forfaitServiceOffert.dureePlafond }}</td>
+          <td>{{ forfaitServiceOffert.plafondActe }}</td>
+          <td>{{ forfaitServiceOffert.plafondParPeriode }}</td>
+          <td>
+            <div *ngIf="forfaitServiceOffert.forfait">
+              <a [routerLink]="['/forfait', forfaitServiceOffert.forfait?.id, 'view']">{{ forfaitServiceOffert.forfait?.id }}</a>
+            </div>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/forfait-service-offert', forfaitServiceOffert.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/forfait-service-offert', forfaitServiceOffert.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(forfaitServiceOffert)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="forfaitServiceOfferts && forfaitServiceOfferts.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

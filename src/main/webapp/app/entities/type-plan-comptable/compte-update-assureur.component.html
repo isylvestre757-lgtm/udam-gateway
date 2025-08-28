@@ -1,0 +1,113 @@
+<div class="row justify-content-center">
+  <div class="col-6">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+      <div class="form-group">
+        <h2 id="jhi-compte-heading">
+          Modifier ce Compte: <b>{{ compte.libelle }}</b>
+        </h2>
+      </div>
+      <!-- <h2 id="jhi-compte-heading">Create or edit a Compte</h2> -->
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="form-group">
+          <label class="form-control-label" for="field_typeCompte">Système Comptable</label>
+          <select
+            class="form-control"
+            id="field_typePlanComptable"
+            name="typePlanComptable"
+            [(ngModel)]="compte.typePlanComptable"
+            required
+            disabled
+          >
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="typePlanComptableOption.id === compte.typePlanComptable?.id ? compte.typePlanComptable : typePlanComptableOption"
+              *ngFor="let typePlanComptableOption of typeplancomptables; trackBy: trackTypePlanComptableById"
+            >
+              {{ typePlanComptableOption.code }} - {{ typePlanComptableOption.libelle }}
+            </option>
+          </select>
+          <div [hidden]="!(editForm.controls.typePlanComptable?.dirty && editForm.controls.typePlanComptable?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editForm.controls.typePlanComptable?.errors?.required">
+              Ce champ est obligatoire.
+            </small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_classe">Classe</label>
+          <select class="form-control" id="field_classe" name="classe" [(ngModel)]="compte.classe" required disabled>
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="classeOption.id === compte.classe?.id ? compte.classe : classeOption"
+              *ngFor="let classeOption of classes; trackBy: trackClasseById"
+            >
+              <b>{{ classeOption.code }}</b> - {{ classeOption.libelle }}
+            </option>
+          </select>
+          <div [hidden]="!(editForm.controls.classe?.dirty && editForm.controls.classe?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editForm.controls.classe?.errors?.required"> Ce champ est obligatoire. </small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_typeCompte">Type Compte</label>
+          <select class="form-control" id="field_typeCompte" name="typeCompte" [(ngModel)]="compte.typeCompte" required disabled>
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="typeCompteOption.id === compte.typeCompte?.id ? compte.typeCompte : typeCompteOption"
+              *ngFor="let typeCompteOption of typecomptes; trackBy: trackTypeCompteById"
+            >
+              {{ typeCompteOption.libelle }}
+            </option>
+          </select>
+          <div [hidden]="!(editForm.controls.typeCompte?.dirty && editForm.controls.typeCompte?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editForm.controls.typeCompte?.errors?.required">
+              Ce champ est obligatoire.
+            </small>
+          </div>
+        </div>
+        <div class="form-group" *ngIf="compte.compteAffilie">
+          <label class="form-control-label" for="field_compteAffilie">Compte Affilié</label>
+          <input
+            type="text"
+            class="form-control"
+            name="compteAffilie"
+            id="field_compteAffilie"
+            [(ngModel)]="compte.compteAffilie.libelle"
+            disabled
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_numero">Numéro</label>
+          <input type="text" class="form-control" name="numero" id="field_numero" [(ngModel)]="compte.numero" required disabled />
+          <div [hidden]="!(editForm.controls.numero?.dirty && editForm.controls.numero?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editForm.controls.numero?.errors?.required"> Ce champ est obligatoire. </small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_libelle">Libellé</label>
+          <input type="text" class="form-control" name="libelle" id="field_libelle" [(ngModel)]="compte.libelle" required disabled />
+          <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editForm.controls.libelle?.errors?.required"> Ce champ est obligatoire. </small>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="custom-control custom-switch">
+            <input type="checkbox" class="custom-control-input" name="feuille" id="field_feuille" [(ngModel)]="estFeuille" />
+            <label class="custom-control-label" for="field_feuille">Est Feuille</label>
+          </div>
+        </div>
+        <br />
+        <div class="row justify-content-center">
+          <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+            <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+          </button>
+          &nbsp;
+          <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+            <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,128 @@
+<div class="row justify-content-center">
+  <div *ngIf="factureGlobale">
+    <h2>
+      <span class="title-page"
+        >Facture Globale traitée [<b>{{ factureGlobale.numero }}</b
+        >]</span
+      >
+    </h2>
+    <hr />
+    <br />
+    <jhi-alert></jhi-alert>
+    <jhi-alert-error></jhi-alert-error>
+    <dl class="row-md jh-entity-details">
+      <table style="border-bottom: 1px dashed grey; width: 100%; margin-bottom: 20px">
+        <tr>
+          <td>
+            <dt><span>Prestataire</span></dt>
+            <dd>
+              <span>{{ factureGlobale.prestataire?.structure?.libelle }}</span>
+            </dd>
+          </td>
+          <!--  <td>
+            <dt><span>Type Facture</span></dt>
+            <dd>
+              <span>{{ factureGlobale.typeBeneficiaire?.libelle }}</span>
+            </dd>
+          </td> -->
+          <td>
+            <dt><span>Numéro Facture</span></dt>
+            <dd>
+              <span>{{ factureGlobale.numero }}</span>
+            </dd>
+          </td>
+          <td>
+            <dt><span>Période</span></dt>
+            <dd>
+              <span> {{ factureGlobale.dateDebut | date: 'dd/MM/yyyy' }} - {{ factureGlobale.dateFin | date: 'dd/MM/yyyy' }}</span>
+            </dd>
+          </td>
+        </tr>
+      </table>
+
+      <!-- <dl class="row-md jh-entity-details" *ngIf="factureGlobale.etat === 'REJETE'"> -->
+      <table style="border-bottom: 1px dashed grey; width: 100%; margin-bottom: 20px" *ngIf="factureGlobale.etat === 'REJETE'">
+        <tr>
+          <!-- <td>
+                      <dt  *ngIf="factureGlobaleRejet != null && factureGlobaleRejet != undefined" >
+                          <span style="color: brown;">
+                          Cette facture a été rejetée le {{factureGlobaleRejet.dateRejet  | date:'dd/MM/yyyy'}} pour le motif suivant : {{factureGlobaleRejet.motifRejetFacture?.libelle}}
+                          </span>
+                          <span style="font-weight: 300;"> | Commentaire :
+                          <a class="info">
+                              <img class="align-middle" src="../../../content/images/comment.png"/>
+                              <span>{{factureGlobaleRejet.commentaire}}</span>
+                          </a>
+                          </span>
+                      </dt>
+                      <dt  *ngIf="factureGlobaleRejet == null || factureGlobaleRejet == undefined" >
+                          <span style="color: brown;">
+                          Cette facture a été rejetée et le motif n'a pas été renseigné.
+                          </span>
+                      </dt>
+                  </td> -->
+        </tr>
+      </table>
+      <!-- </dl> -->
+    </dl>
+    <div class="paction">
+      <ul class="triplet">
+        <li class="first col-sm-12 col-lg-4 col-md-6 R">
+          <span class="libMnt"
+            >Montant total &raquo;<span id="total_mntTotal" class="mtotal">
+              {{ factureGlobale.montant?.toLocaleString('fr-FR') }} CFA
+            </span></span
+          >
+        </li>
+        <li class="snd col-sm-12 col-lg-4 col-md-6 R">
+          <span class="libMnt"
+            >Montant total ticket modérateur &raquo;<span id="total_mntTotal">
+              {{ factureGlobale.ticketModerateur?.toLocaleString('fr-FR') }} CFA
+            </span></span
+          >
+        </li>
+        <li class="last col-sm-12 col-lg-4 col-md-6 R">
+          <span class="libMnt"
+            >Montant total tiers payant &raquo;<span id="total_mntTotal">
+              {{ factureGlobale.tiersPayant?.toLocaleString('fr-FR') }} CFA</span
+            ></span
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div class="table-responsive" *ngIf="factureIndividuels">
+      <table class="table table-striped" style="width: 100%">
+        <thead>
+          <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            <th><span>Bénéficiaire</span></th>
+            <th><span>Code</span></th>
+            <th><span>Type assuré</span></th>
+            <th><span>Date PEC</span></th>
+            <!--  <th><span>Code Bénéficiaire</span></th>-->
+            <th><span>Nature prestations</span></th>
+            <th><span>Ticket Moderateur</span></th>
+            <th><span>Tiers payant</span></th>
+            <th><span>Montant prestation</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let fd of factureIndividuels">
+            <td class="text-right">{{ fd.personnePhysique?.nom }} {{ fd.personnePhysique?.prenom }}</td>
+            <td class="text-right">{{ fd.personnePhysique?.code }}</td>
+            <td class="text-right">{{ fd.personnePhysique?.typeBeneficiaire }}</td>
+            <td>{{ fd?.datePrestation }}</td>
+            <td>{{ fd.natureFacture }}</td>
+            <td>{{ fd.ticketModerateur?.toLocaleString('fr-FR') }}</td>
+
+            <td>{{ fd.tiersPayant?.toLocaleString('fr-FR') }}</td>
+            <td>{{ fd.montant }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button type="submit" (click)="previousState()" class="btn btn-info">
+      <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="registreAchat">
+      <h2>
+        <span>Détail paiement Facture :</span> [<b>{{ registreAchat.referenceFacture }}</b
+        >]
+      </h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <div class="gauche">
+        <dl class="row-md jh-entity-details">
+          <dt><span>Référence Facture</span></dt>
+          <dd>
+            <span>{{ registreAchat.referenceFacture }}</span>
+          </dd>
+          <dt><span>Date Facture</span></dt>
+          <dd>
+            <span>{{ datePipe.transform(registreAchat?.dateEnregistrement?.toString(), 'dd-MM-yyyy') }}</span>
+          </dd>
+          <dt><span>Date Réception Facture</span></dt>
+          <dd>
+            <span>{{ datePipe.transform(registreAchat?.dateReception?.toString(), 'dd-MM-yyyy') }}</span>
+          </dd>
+          <dt><span>Montant</span></dt>
+          <dd>
+            <span>{{ registreAchat.montant?.toLocaleString('fr-FR') }}</span>
+          </dd>
+          <dt><span>Libellé</span></dt>
+          <dd>
+            <span>{{ registreAchat.libelle }}</span>
+          </dd>
+          <dt><span>Fournisseur</span></dt>
+          <dd>
+            <span>{{ registreAchat.fournisseur }}</span>
+          </dd>
+          <dt><span>Description</span></dt>
+          <dd>
+            <span>{{ registreAchat.description }}</span>
+          </dd>
+          <dt><span>Etat</span></dt>
+          <dd>
+            <span>{{ registreAchat.etat }}</span>
+          </dd>
+          <dt><span>Catégorie Dépense</span></dt>
+          <dd>
+            <div *ngIf="registreAchat.categorieDepense">
+              <a [routerLink]="['/categorie-depense', registreAchat.categorieDepense?.id, 'view']">{{
+                registreAchat.categorieDepense?.libelle
+              }}</a>
+            </div>
+          </dd>
+        </dl>
+      </div>
+
+      <div class="droite">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th style="text-align: center"><span>Montant payé</span></th>
+              <th style="text-align: center"><span>Montant restant</span></th>
+              <th style="text-align: center"><span>Date paiement</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let paiementAchat of paiementAchats">
+              <td style="text-align: center">{{ paiementAchat.montant?.toLocaleString('fr-FR') }}</td>
+              <td style="text-align: center">{{ paiementAchat.montantRestant?.toLocaleString('fr-FR') }}</td>
+              <td style="text-align: center">{{ datePipe.transform(paiementAchat?.dateInsert?.toString(), 'dd-MM-yyyy') }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- <button type="button"
+                    [routerLink]="['/registre-achat', registreAchat.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span>Modifier</span>
+            </button> -->
+    </div>
+  </div>
+
+  <div>
+    <button type="submit" (click)="previousState()" class="btn btn-info">
+      <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span>Retour</span>
+    </button>
+  </div>
+</div>

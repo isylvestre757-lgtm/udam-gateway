@@ -1,0 +1,24 @@
+{
+  "udamgatewayApp": {
+    "detailConvention": {
+      "home": {
+        "title": "Detail Conventions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Detail Convention",
+        "createOrEditLabel": "Create or edit a Detail Convention",
+        "notFound": "No Detail Conventions found"
+      },
+      "created": "A new Detail Convention is created with identifier {{ param }}",
+      "updated": "A Detail Convention is updated with identifier {{ param }}",
+      "deleted": "A Detail Convention is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Detail Convention {{ id }}?"
+      },
+      "detail": {
+        "title": "Detail Convention"
+      },
+      "id": "ID",
+      "convention": "Convention"
+    }
+  }
+}

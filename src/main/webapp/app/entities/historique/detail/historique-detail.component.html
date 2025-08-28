@@ -1,0 +1,44 @@
+<div class="row justify-content-center">
+  <div class="col-8 custom-card">
+    <div *ngIf="historique">
+      <h2 data-cy="historiqueDetailsHeading"><span>Historique</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details detail-card">
+        <dt><span>Beneficiaire</span></dt>
+        <dd>
+          <span>{{ historique.beneficiaire }}</span>
+        </dd>
+        <dt><span>Date Ajout</span></dt>
+        <dd>
+          <span>{{ historique.dateAjout | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span>Groupe Adhesion</span></dt>
+        <dd>
+          <span>{{ historique.groupeAdhesion }}</span>
+        </dd>
+        <dt><span>Date Debut Cotisation</span></dt>
+        <dd>
+          <span>{{ historique.dateDebutC | date: 'dd/MM/yyyy' }}</span>
+        </dd>
+        <dt><span>Date Fin Cotisation</span></dt>
+        <dd>
+          <span>{{ historique.dateFinC | date: 'dd/MM/yyyy' }}</span>
+        </dd>
+        <dt><span>Statut</span></dt>
+        <dd>
+          <span>{{ historique.statut }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+    </div>
+  </div>
+</div>

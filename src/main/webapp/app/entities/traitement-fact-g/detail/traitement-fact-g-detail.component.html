@@ -1,0 +1,224 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <div *ngIf="factureGlobale">
+      <h2>
+        <span class="title-page">Traitement de la Facture Globale</span> [<b>{{ factureGlobale.numero }}</b
+        >]
+      </h2>
+      <hr />
+      <hr />
+      <jhi-alert></jhi-alert>
+      <jhi-alert-error></jhi-alert-error>
+      <div class="alert alert-warning" *ngIf="traitementFactures?.length === 0">
+        <span>Aucune modification n'a été éffectuée sur cette facture.</span>
+      </div>
+
+      <dl class="row-md jh-entity-details">
+        <table style="border-bottom: 1px dashed grey; width: 100%; margin-bottom: 20px">
+          <tr>
+            <td>
+              <dt><span>Prestataire</span></dt>
+              <dd>
+                <span>{{ factureGlobale.prestataire?.structure?.libelle }}</span>
+              </dd>
+            </td>
+
+            <td>
+              <dt><span>Type Bénéficiaire</span></dt>
+              <dd>
+                <span>{{ factureGlobale.typeBeneficiaire?.libelle }}</span>
+              </dd>
+            </td>
+            <td>
+              <dt><span>Numéro Facture</span></dt>
+              <dd>
+                <span>{{ factureGlobale.numero }}</span>
+              </dd>
+            </td>
+
+            <td>
+              <dt><span>Période</span></dt>
+              <dd>
+                <span> {{ factureGlobale.dateDebut | date: 'dd/MM/yyyy' }} - {{ factureGlobale.dateFin | date: 'dd/MM/yyyy' }}</span>
+              </dd>
+            </td>
+          </tr>
+        </table>
+      </dl>
+      <div class="paction" style="padding-bottom: 2%">
+        <ul class="triplet">
+          <li class="first col-sm-12 col-lg-4 col-md-6 R">
+            <span class="libMnt"
+              >Montant total &raquo;<span id="total_mntTotal" class="mtotal">
+                {{ factureGlobale.montant?.toLocaleString('fr-FR') }} CFA
+              </span></span
+            >
+          </li>
+          <li class="snd col-sm-12 col-lg-4 col-md-6 R">
+            <span class="libMnt"
+              >Montant total ticket modérateur &raquo;<span id="total_mntTotal">
+                {{ factureGlobale.ticketModerateur?.toLocaleString('fr-FR') }} CFA
+              </span></span
+            >
+          </li>
+          <li class="last col-sm-12 col-lg-4 col-md-6 R">
+            <span class="libMnt"
+              >Montant total tiers payant &raquo;<span id="total_mntTotal">
+                {{ factureGlobale.tiersPayant?.toLocaleString('fr-FR') }} CFA</span
+              ></span
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div class="table-responsive" *ngIf="factureIndividuels">
+        <table class="table table-striped">
+          <thead>
+            <!-- <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            -->
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse">
+              <!-- <th><span>Accepter</span></th> -->
+              <th><span>Nom</span></th>
+              <th><span>Prénom</span></th>
+              <th><span>Code assuré</span></th>
+              <th><span>Type assuré</span></th>
+              <!-- <th><span>Code Bénéficiaire</span></th> -->
+              <th><span>Date de prise en charge</span></th>
+              <th><span>Nature préstation</span></th>
+              <th><span>Ticket modérateur</span></th>
+              <th><span>Tiers payant</span></th>
+              <th><span>Montant prestation</span></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let fd of factureIndividuels" [ngStyle]="{ color: fd.etat != 'REJETE' ? 'black' : 'red' }">
+              <!--   <td>
+                <input type="checkbox" id="accepted" name="accepted" [(ngModel)]="fd.isAccepted" [checked]="testIsSavingTraitement()" />
+              </td> -->
+              <td>{{ fd.personnePhysique?.nom }}</td>
+              <td class="text-right">{{ fd?.personnePhysique?.prenom }}</td>
+              <td class="text-right">{{ fd?.personnePhysique?.code }}</td>
+              <td class="text-right">{{ fd?.personnePhysique?.typeBeneficiaire }}</td>
+              <!-- <td>{{ beneficiaire?.code }}</td> -->
+              <td>{{ fd?.datePrestation }}</td>
+              <td>{{ fd.natureFacture }}</td>
+              <td>{{ fd.ticketModerateur?.toLocaleString('fr-FR') }} CFA</td>
+              <td>{{ fd.tiersPayant?.toLocaleString('fr-FR') }} CFA</td>
+              <td>{{ fd.montant?.toLocaleString('fr-FR') }} CFA</td>
+              <td class="text-right">
+                <div class="btn-group flex-btn-group-container">
+                  <button
+                    type="submit"
+                    *ngIf="fd.etat === 'REJETE' && !fd.isCorrected"
+                    (click)="updateFactureIndiv(fd)"
+                    class="btn btn-primary btn-sm"
+                    title="Annuler Rejet"
+                    [disabled]="codeRoleMetier?.toUpperCase() === 'ASSUREURCSU'"
+                  >
+                    <fa-icon [icon]="'arrow-left'"></fa-icon>
+                  </button>
+                  <button
+                    [hidden]="
+                      ((codeRoleMetier?.toUpperCase() === 'ASSUREURCSU' && factureGlobale.etat !== 'SAISIE') ||
+                        codeRoleMetier?.toUpperCase() === 'SR') &&
+                      !factureGlobale.estGratuit
+                    "
+                    type="button"
+                    *ngIf="fd.etat !== 'REJETE' && !fd.isCorrected"
+                    (click)="updateFactureIndiv(fd)"
+                    class="btn btn-danger"
+                    title="Rejeter cette facture"
+                  >
+                    <fa-icon [icon]="'times'"></fa-icon>
+                  </button>
+                  <button type="submit" (click)="historiqueFactureIndividuel(fd.id!)" class="btn btn-info btn-sm" title="Historique">
+                    <fa-icon [icon]="'eye'"></fa-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!--  <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+      <button type="button" (click)="confirmationTraitementFactureGlobale(factureGlobale.id)" class="btn btn-primary" [disabled]="isSaving">
+        <span> Valider cette facture</span>
+      </button>
+      <button type="button" (click)="dialogRejetFactureGlobale(factureGlobale.id)" class="btn btn-danger" [disabled]="isRejected">
+        <span> Rejeter cette facture</span>
+      </button> -->
+
+      <!--   <div *ngIf="factureIndividuels && factureIndividuels.length">
+        <div class="row justify-content-center">
+            <jhi-item-count [page]="page" [total]="totalItems" [maxSize]="5" [itemsPerPage]="itemsPerPage"></jhi-item-count>
+        </div>
+        <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage(page)"></ngb-pagination>
+        </div>
+    </div> -->
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+      <button
+        *ngIf="codeRoleMetier?.toUpperCase() === 'ROLE_ASSUREUR_UDAM' && !factureGlobale.estGratuit"
+        type="button"
+        (click)="confirmationTraitementFactureGlobale(factureGlobale.id!)"
+        class="btn btn-primary"
+        [disabled]="isSaving || !(factureIndividuels && factureIndividuels.length)"
+      >
+        <span>Valider cette facture</span>
+      </button>
+      <button
+        *ngIf="codeRoleMetier?.toUpperCase() === 'SR' && factureGlobale.estGratuit"
+        type="button"
+        (click)="confirmationTraitementFactureGlobale(factureGlobale.id!)"
+        class="btn btn-primary"
+        [disabled]="isSaving || !(factureIndividuels && factureIndividuels.length)"
+      >
+        <span>Valider cette facture</span>
+      </button>
+      <button
+        *ngIf="codeRoleMetier?.toUpperCase() === 'ASSUREURCSU' && factureGlobale.estGratuit && factureGlobale.etat === 'SAISIE'"
+        type="button"
+        (click)="confirmationTraitementFactureGlobale(factureGlobale.id!)"
+        class="btn btn-primary"
+        [disabled]="isSaving"
+      >
+        <span>Valider cette facture</span>
+      </button>
+      <button
+        *ngIf="codeRoleMetier?.toUpperCase() === 'SR' && factureGlobale.estGratuit"
+        type="button"
+        (click)="dialogRejetFactureGlobale(factureGlobale.id)"
+        class="btn btn-danger"
+        [disabled]="isRejected || !(factureIndividuels && factureIndividuels.length)"
+      >
+        <span>Rejeter cette facture</span>
+      </button>
+
+      <button
+        *ngIf="codeRoleMetier?.toUpperCase() === 'ASSUREURCSU' && factureGlobale.estGratuit && factureGlobale.etat === 'SAISIE'"
+        type="button"
+        (click)="dialogRejetFactureGlobale(factureGlobale.id)"
+        class="btn btn-danger"
+        [disabled]="isRejected"
+      >
+        <span>Rejeter cette facture</span>
+      </button>
+      <button
+        *ngIf="codeRoleMetier?.toUpperCase() === 'ROLE_ASSUREUR_UDAM' && !factureGlobale.estGratuit"
+        type="button"
+        (click)="dialogRejetFactureGlobale(factureGlobale.id)"
+        class="btn btn-danger"
+        [disabled]="isRejected || !(factureIndividuels && factureIndividuels.length)"
+      >
+        <span>Rejeter cette facture</span>
+      </button>
+    </div>
+  </div>
+</div>

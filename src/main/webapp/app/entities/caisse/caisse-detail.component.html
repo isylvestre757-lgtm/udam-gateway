@@ -1,0 +1,50 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="caisse">
+      <h2>
+        <span>Visualisation de la Caisse</span> [<b>{{ caisse.denomination }}</b
+        >]
+      </h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <dl class="row-md jh-entity-details">
+        <!-- <dt><span>Structure Id</span></dt>
+                <dd>
+                    <span>{{caisse.structureId}}</span>
+                </dd> -->
+        <!-- <dt><span>Numéro</span></dt>
+                <dd>
+                    <span>{{caisse.numero}}</span>
+                </dd> -->
+        <dt><span>Dénomination</span></dt>
+        <dd>
+          <span>{{ caisse.denomination }}</span>
+        </dd>
+        <!--<dt><span>Solde</span></dt>
+                <dd>
+                    <span>{{caisse.solde}}</span>
+                </dd> -->
+        <dt><span>Type Caisse</span></dt>
+        <dd>
+          <div *ngIf="caisse.typeCaisse">
+            <a [routerLink]="['/type-caisse', caisse.typeCaisse?.id, 'view']">{{ caisse.typeCaisse?.libelle }}</a>
+          </div>
+        </dd>
+        <dt><span>Compte</span></dt>
+        <dd>
+          <div *ngIf="caisse.compte">
+            <a [routerLink]="['/compte', caisse.compte?.id, 'view']">{{ caisse.compte?.libelle }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+
+      <button type="button" [routerLink]="['/caisse', caisse.id, 'edit']" class="btn btn-primary">
+        <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+      </button>
+    </div>
+  </div>
+</div>

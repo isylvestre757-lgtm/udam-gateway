@@ -1,0 +1,75 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-service-offert-convention-heading" data-cy="ServiceOffertConventionCreateUpdateHeading">
+        Create or edit a Service Offert Convention
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="form-group" [hidden]="editForm.get('id')!.value == null">
+          <label class="form-control-label" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" for="field_convention">Convention</label>
+          <select class="form-control" id="field_convention" data-cy="convention" name="convention" formControlName="convention">
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="
+                conventionOption.id === editForm.get('convention')!.value?.id ? editForm.get('convention')!.value : conventionOption
+              "
+              *ngFor="let conventionOption of conventionsSharedCollection; trackBy: trackConventionById"
+            >
+              {{ conventionOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" for="field_paquetSoinServiceOffertId">Paquet Soin Service Offert Id</label>
+          <select
+            class="form-control"
+            id="field_paquetSoinServiceOffertId"
+            data-cy="paquetSoinServiceOffertId"
+            name="paquetSoinServiceOffertId"
+            formControlName="paquetSoinServiceOffertId"
+          >
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="
+                paquetSoinServiceOffertOption.id === editForm.get('paquetSoinServiceOffertId')!.value?.id
+                  ? editForm.get('paquetSoinServiceOffertId')!.value
+                  : paquetSoinServiceOffertOption
+              "
+              *ngFor="
+                let paquetSoinServiceOffertOption of paquetSoinServiceOffertsSharedCollection;
+                trackBy: trackPaquetSoinServiceOffertById
+              "
+            >
+              {{ paquetSoinServiceOffertOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

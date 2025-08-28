@@ -1,0 +1,76 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Journaux</span><br />
+    <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-journal" [routerLink]="['/journal/new']">
+      <fa-icon [icon]="'plus'"></fa-icon>
+      <span>Nouveau </span></button
+    ><br />
+  </h2>
+  <jhi-alert></jhi-alert>
+  <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''">{{
+    successMessage
+  }}</ngb-alert>
+  <br />
+  <div class="table-responsive" *ngIf="journals">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <th jhiSortBy="intitule"><span>Intitulé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="compte.id"><span>Compte</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="typeJournal.id"><span>Type Journal</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let journal of journals">
+          <!-- <td><a [routerLink]="['/journal', journal.id, 'view' ]">{{journal.id}}</a></td> -->
+          <td>{{ journal.intitule }}</td>
+          <td>
+            <div *ngIf="journal.compte">
+              <a [routerLink]="['../compte', journal.compte?.id, 'view']">{{ journal.compte?.numero }} - {{ journal.compte?.libelle }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="journal.typeJournal">
+              <a [routerLink]="['../type-journal', journal.typeJournal?.id, 'view']">{{ journal.typeJournal?.libelle }}</a>
+            </div>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button type="submit" [routerLink]="['/journal', journal.id, 'view']" class="btn btn-outline-info btn-sm" title="Details">
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button type="submit" [routerLink]="['/journal', journal.id, 'edit']" class="btn btn-outline-primary btn-sm" title="Modifier">
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button type="submit" (click)="deleteJournal(journal)" class="btn btn-outline-danger btn-sm" title="Supprimer">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="journals && journals.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

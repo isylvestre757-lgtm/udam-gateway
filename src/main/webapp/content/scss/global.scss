@@ -1,0 +1,720 @@
+@import 'bootstrap-variables';
+
+/* ==============================================================
+Bootstrap tweaks
+===============================================================*/
+
+body,
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 300;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.letter-spacing {
+  letter-spacing: 1px;
+}
+
+.font-carte {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: #533f03;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #5390cf;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+$grid-columns: 12 !default;
+$grid-gutter-width: 1rem !default;
+
+/* ==========================================================================
+Browser Upgrade Prompt
+========================================================================== */
+.browserupgrade {
+  margin: 0.2em 0;
+  background: #ccc;
+  color: #000;
+  padding: 0.2em 0;
+}
+
+@media print {
+  .page-break {
+    display: block;
+    page-break-before: always;
+  }
+}
+
+@media print {
+  .agent-container:nth-child(4n) {
+    page-break-after: always;
+  }
+}
+
+@media print {
+  .hide-first-page {
+    display: none;
+  }
+}
+/* ==========================================================================
+Generic styles
+========================================================================== */
+
+/* other generic styles */
+
+.jh-card {
+  padding: 1.5%;
+  //margin-top: 20px;
+  border: none;
+}
+
+.error {
+  color: white;
+  background-color: red;
+}
+
+.pad {
+  padding: 10px;
+}
+
+.w-40 {
+  width: 40% !important;
+}
+
+.w-60 {
+  width: 60% !important;
+}
+
+.headerfontstyle {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  padding-bottom: 1px;
+}
+.modal-mysize {
+  max-width: 80%;
+  max-height: 30%;
+}
+
+.break {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.readonly {
+  background-color: #eee;
+  opacity: 1;
+}
+
+.footer {
+  border-top: 0px solid rgba(218, 38, 38, 0.125);
+  padding-top: 30px;
+  text-align: center;
+}
+
+.hand,
+[jhisortby] {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+Custom alerts for notification
+========================================================================== */
+.alerts {
+  .alert {
+    text-overflow: ellipsis;
+    pre {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      padding: 0;
+      margin: 0;
+    }
+    .popover pre {
+      font-size: 10px;
+    }
+  }
+  .toast {
+    position: fixed;
+    width: 100%;
+    &.left {
+      left: 5px;
+    }
+    &.right {
+      right: 5px;
+    }
+    &.top {
+      top: 55px;
+    }
+    &.bottom {
+      bottom: 55px;
+    }
+  }
+}
+
+@media screen and (min-width: 480px) {
+  .alerts .toast {
+    width: 50%;
+  }
+}
+
+/* ==========================================================================
+entity tables helpers
+========================================================================== */
+
+/* Remove Bootstrap padding from the element
+http://stackoverflow.com/questions/19562903/remove-padding-from-columns-in-bootstrap-3 */
+@mixin no-padding($side) {
+  @if $side == 'all' {
+    .no-padding {
+      padding: 0 !important;
+    }
+  } @else {
+    .no-padding-#{$side} {
+      padding-#{$side}: 0 !important;
+    }
+  }
+}
+@include no-padding('left');
+@include no-padding('right');
+@include no-padding('top');
+@include no-padding('bottom');
+@include no-padding('all');
+
+/* bootstrap 3 input-group 100% width
+http://stackoverflow.com/questions/23436430/bootstrap-3-input-group-100-width */
+.width-min {
+  width: 1% !important;
+}
+
+/* Makes toolbar not wrap on smaller screens
+http://www.sketchingwithcss.com/samplechapter/cheatsheet.html#right */
+.flex-btn-group-container {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+entity detail page css
+========================================================================== */
+
+.row.jh-entity-details > {
+  dd {
+    margin-bottom: 15px;
+  }
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 5px;
+  line-height: 0.1;
+}
+
+@media screen and (min-width: 768px) {
+  .row.jh-entity-details > {
+    dt {
+      margin-bottom: 15px;
+    }
+    dd {
+      border-bottom: 1px solid #eee;
+      padding-left: 180px;
+      margin-left: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+ui bootstrap tweaks
+========================================================================== */
+.nav,
+.pagination,
+.carousel,
+.panel-title a {
+  cursor: pointer;
+}
+
+.datetime-picker-dropdown > li.date-picker-menu div > table .btn-default,
+.uib-datepicker-popup > li > div.uib-datepicker > table .btn-default {
+  border: 0;
+}
+
+.datetime-picker-dropdown > li.date-picker-menu div > table:focus,
+.uib-datepicker-popup > li > div.uib-datepicker > table:focus {
+  outline: none;
+}
+
+.thread-dump-modal-lock {
+  max-width: 450px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-header {
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 0;
+  background-color: rgba(0, 0, 0, 0.03);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+  // background-color: var(--primary);
+  color: rgb(255, 255, 255);
+}
+
+@media print {
+  img {
+    display: inline !important;
+    visibility: visible !important;
+  }
+}
+
+.modal-header {
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 0;
+  background-color: rgba(82, 67, 67, 0.03);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+  background-color: var(--primary);
+  color: rgb(255, 255, 255);
+}
+.modal-title {
+  color: rgb(255, 255, 255);
+}
+
+/* jhipster-needle-scss-add-main JHipster will add new css style */
+
+// /* ==========================================================================
+// left-side-menu
+// ========================================================================== */
+
+/*
+    DEMO STYLE
+*/
+
+a,
+a:hover,
+a:focus {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.navbar {
+  /*  position: relative;
+  //z-index: 9999;
+  padding: 2px 10px;
+  background: #fff;
+  border: none;
+  border-radius: 0;
+  margin-bottom: 40px;
+  margin-left: 10px;
+  margin-right: 10px; */
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+  height: 50px;
+  // width: 1300px;
+}
+
+.navbar-btn {
+  box-shadow: none;
+  outline: none !important;
+  border: none;
+}
+
+$navbar-toggler-padding-y: 0.5rem;
+$navbar-toggler-padding-x: 0.75rem;
+$navbar-toggler-transition: box-shadow 0.15s ease-in-out;
+
+.line {
+  width: 100%;
+  height: 1px;
+  border-bottom: 1px dashed #ddd;
+  margin: 40px 0;
+}
+// /* ---------------------------------------------------
+//     SIDEBAR STYLE
+// ----------------------------------------------------- */
+
+// .main-wrapper {
+//     display: flex;
+//     align-items: stretch;
+// }
+
+// #sidebar {
+//     min-width: 250px;
+//     max-width: 250px;
+//     background: #495059;
+//     color: #fff;
+//     transition: all 0.3s;
+// }
+
+// #sidebar.active {
+//     /* margin-left: -210px; */
+
+//     min-width: 50px;
+//     width: 50px !important;
+// }
+
+// #sidebar .sidebar-header {
+//     padding: 20px;
+//     background: #353d47;
+// }
+
+// #sidebar ul.components {
+//     padding: 20px 0;
+//     border-bottom: 1px solid #47748b;
+// }
+
+// #sidebar ul p {
+//     color: #fff;
+//     padding: 10px;
+// }
+
+// #sidebar ul li a {
+//     padding: 10px;
+//     font-size: 1em;
+//     letter-spacing: 0.05em;
+//     display: block;
+//     height: 40px;
+// }
+
+// #sidebar ul li a:hover {
+//     color: #495059;
+//     background: #fff;
+// }
+
+// #sidebar ul li.active > a,
+// a[aria-expanded='true'] {
+//     color: #fff;
+//     background: #353d47;
+// }
+
+// a[data-toggle='collapse'] {
+//     position: relative;
+// }
+
+// a[aria-expanded='false']::before,
+// a[aria-expanded='true']::before {
+//     // content: '\e259';
+//     display: block;
+//     position: absolute;
+//     right: 20px;
+//     font-family: 'Glyphicons Halflings';
+//     font-size: 0.1em;
+// }
+
+// // a[aria-expanded='true']::before {
+// //     // content: '\e260';
+// // }
+
+// ul ul a {
+//     font-size: 0.9em !important;
+//     font-weight: lighter !important;
+//     padding-left: 30px !important;
+//     background: #353d47;
+//     color: rgb(131, 183, 170);
+// }
+
+// ul.CTAs {
+//     padding: 20px;
+// }
+
+// ul.CTAs a {
+//     text-align: center;
+//     font-size: 0.9em !important;
+//     display: block;
+//     border-radius: 5px;
+//     margin-bottom: 5px;
+// }
+// /*
+// a.download {
+//     background: #fff;
+//     color: #495059;
+// }
+
+// a.article,
+// a.article:hover {
+//     background: #353d47 !important;
+//     color: #fff !important;
+// } */
+
+// /* ---------------------------------------------------
+//     CONTENT STYLE
+// ----------------------------------------------------- */
+
+// /* #content {
+//     padding: 20px;
+//     min-height: 100vh;
+//     transition: all 0.3s;
+// } */
+
+// /* ---------------------------------------------------
+//     MEDIAQUERIES
+// ----------------------------------------------------- */
+
+// @media (max-width: 768px) {
+//     #sidebar {
+//         margin-left: -250px;
+//     }
+//     #sidebar.active {
+//         margin-left: 0;
+//     }
+//     #sidebarCollapse span {
+//         display: none;
+//     }
+// }
+// #sidebar.active li > a > i {
+//     float: center;
+// }
+.header-list {
+  background-color: #5390cf;
+}
+
+.title-page {
+  font-size: 30px;
+  font-weight: bolder;
+  letter-spacing: 0.1px;
+  // text-shadow: 2px 4px 3px rgba(0,0,0,0.3);
+  background: linear-gradient(to right, #1c81e7, #033568);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.header-list1 {
+  background-color: #dae8fc;
+}
+.bouton:hover {
+  background-color: #5390cf;
+}
+.bouton {
+  background-color: #5390cf;
+}
+.custom-card {
+  font-size: 14px !important;
+  border: 2px solid #d3e1de;
+  border-radius: 1px;
+  background-color: white;
+  padding: 2% 4% 2% 4%;
+}
+
+.table-container {
+  max-height: 300px; /* Définissez une hauteur maximale pour le conteneur pour activer le défilement */
+  overflow-y: auto; /* Activez le défilement vertical */
+}
+
+/* Fixer l'en-tête du tableau */
+.table-container thead {
+  position: sticky;
+  top: 0;
+  background-color: #c1c2c4; /* Couleur de fond de l'en-tête */
+  z-index: 1; /* Assurez-vous que l'en-tête reste au-dessus du contenu du tableau */
+}
+
+/* Style du tableau */
+.table-container table {
+  width: 100%; /* Largeur du tableau */
+  border-collapse: collapse; /* Fusionner les bordures des cellules */
+}
+
+.table-container2 {
+  max-height: 500px; /* Définissez une hauteur maximale pour le conteneur pour activer le défilement */
+  overflow-y: auto; /* Activez le défilement vertical */
+}
+
+/* Fixer l'en-tête du tableau */
+.table-container2 thead {
+  position: sticky;
+  top: 0;
+  background-color: #c1c2c4; /* Couleur de fond de l'en-tête */
+  z-index: 1; /* Assurez-vous que l'en-tête reste au-dessus du contenu du tableau */
+}
+
+/* Style du tableau */
+.table-container2 table {
+  width: 100%; /* Largeur du tableau */
+  border-collapse: collapse; /* Fusionner les bordures des cellules */
+}
+
+/* Style des cellules du tableau */
+/* .table-container th,td {
+  padding: 8px;
+  border: 1px solid #ddd;
+}
+
+
+.table-container th {
+  position: sticky;
+  top: 0;
+} */
+
+@media only screen and (max-width: 319px) {
+  /* Le paragraphe sera écrit avec une grande */
+  /* fonte.                                   */
+  p {
+    font-size: 4px;
+  }
+
+  /* La taille du texte des h1 sera 2.5 fois plus */
+  /* grande que le texte autour.                  */
+  // h1 { font-size: 250% }
+
+  /* Le texte contenu dans des éléments span */
+  /* mesurera 16px                           */
+  span {
+    font-size: 4px;
+  }
+
+  td {
+    font-size: 6px;
+  }
+
+  label {
+    font-size: 4px;
+  }
+}
+
+@media only screen and (min-width: 320px) and (max-width: 400px) {
+  /* Le paragraphe sera écrit avec une grande */
+  /* fonte.                                   */
+  p {
+    font-size: 6px;
+  }
+
+  /* La taille du texte des h1 sera 2.5 fois plus */
+  /* grande que le texte autour.                  */
+  // h1 { font-size: 250% }
+
+  /* Le texte contenu dans des éléments span */
+  /* mesurera 16px                           */
+  span {
+    font-size: 6px;
+  }
+
+  td {
+    font-size: 6px;
+  }
+  label {
+    font-size: 6px;
+  }
+}
+
+@media only screen and (min-width: 401px) and (max-width: 600px) {
+  /* Le paragraphe sera écrit avec une grande */
+  /* fonte.                                   */
+  p {
+    font-size: 10px;
+  }
+
+  .navbar.navbar-custom .navbar-nav {
+    background-color: #5390cf; /* Change this to the desired color */
+  }
+
+  .navbar.navbar-custom .nav-link {
+    background-color: #5390cf; /* Change this to the desired color */
+  }
+
+  /* La taille du texte des h1 sera 2.5 fois plus */
+  /* grande que le texte autour.                  */
+  // h1 { font-size: 250% }
+
+  /* Le texte contenu dans des éléments span */
+  /* mesurera 16px                           */
+  span {
+    font-size: 12px;
+  }
+
+  td {
+    font-size: 10px;
+  }
+  label {
+    font-size: 8px;
+  }
+}
+
+@media only screen and (min-width: 601px) and (max-width: 768px) {
+  /* Le paragraphe sera écrit avec une grande */
+  /* fonte.                                   */
+  p {
+    font-size: 10px;
+  }
+  .navbar.navbar-custom .navbar-nav {
+    background-color: #5390cf; /* Change this to the desired color */
+  }
+
+  .navbar.navbar-custom .nav-link {
+    background-color: #5390cf; /* Change this to the desired color */
+  }
+
+  /* La taille du texte des h1 sera 2.5 fois plus */
+  /* grande que le texte autour.                  */
+  // h1 { font-size: 250% }
+
+  /* Le texte contenu dans des éléments span */
+  /* mesurera 16px                           */
+
+  td {
+    font-size: 12px;
+  }
+  label {
+    font-size: 10px;
+  }
+}
+
+@media only screen and (min-width: 620px) and (max-width: 950px) {
+  .homeTitle {
+    font-size: 12px;
+  }
+}
+
+@media only screen and (min-width: 769px) and (max-width: 1480px) {
+  /* Le paragraphe sera écrit avec une grande */
+  /* fonte.                                   */
+  p {
+    font-size: 12px;
+  }
+
+  /* La taille du texte des h1 sera 2.5 fois plus */
+  /* grande que le texte autour.                  */
+  // h1 { font-size: 250% }
+
+  /* Le texte contenu dans des éléments span */
+  /* mesurera 16px                           */
+
+  td {
+    font-size: 14px;
+  }
+  label {
+    font-size: 15px;
+  }
+  /* styles.css */
+  .input-jaune {
+    background-color: yellowgreen;
+  }
+  /* styles.css */
+  .input-container {
+    position: relative;
+  }
+
+  .input-container .fas {
+    position: absolute;
+    top: 50%;
+    left: 10px; /* Ajustez cette valeur pour régler la position horizontale de l'icône */
+    transform: translateY(-50%);
+    color: #000; /* Couleur de l'icône (noir dans cet exemple) */
+    pointer-events: none; /* Empêche l'icône d'interférer avec l'input */
+  }
+
+  .controls {
+    display: flex;
+  }
+
+  .radio {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}

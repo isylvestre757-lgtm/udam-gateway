@@ -1,0 +1,144 @@
+<div>
+  <h2 id="page-heading" data-cy="ForfaitHeading">
+    <span class="title-page"> Forfaits</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadPage()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Raffraîchir</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-forfait"
+        [routerLink]="['/forfait/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Nouveau </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="forfaits?.length === 0">
+    <span>Aucun Forfait trouvé</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="forfaits && forfaits.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="libelle">
+            <span>Libellé</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="montant">
+            <span>Montant </span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="ticketModerateur">
+            <span>Ticket Moderateur</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="tiersPayant">
+            <span>Tiers Payant</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="taux">
+            <span>Taux</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <!-- <th scope="col" jhiSortBy="etat">
+            <span>Etat</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th> -->
+          <th scope="col" jhiSortBy="statut">
+            <span>Statut</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let forfait of forfaits; trackBy: trackId" data-cy="entityTable">
+          <!-- <td>{{ forfait.code }}</td> -->
+          <td>{{ forfait.libelle }}</td>
+          <td>{{ forfait.montant?.toLocaleString('fr-FR') }}</td>
+          <td>{{ forfait.ticketModerateur?.toLocaleString('fr-FR') }}</td>
+          <td>{{ forfait.tiersPayant?.toLocaleString('fr-FR') }}</td>
+          <td>{{ forfait.taux }}</td>
+          <!-- <td>
+            <div *ngIf="forfait.etat; else elseBlockEtat">
+              <span class="badge badge-success">ACTIF </span>
+            </div>
+            <ng-template #elseBlockEtat><span class="badge badge-warning">INACTIF </span></ng-template>
+          </td> -->
+          <td>
+            <div *ngIf="forfait.statut; else elseBlockStatut">
+              <span class="badge badge-success">ACTIVE </span>
+            </div>
+            <ng-template #elseBlockStatut><span class="badge badge-warning">DESACTIVE </span></ng-template>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                title="Details"
+                type="submit"
+                [routerLink]="['/forfait', forfait.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/forfait', forfait.id, 'edit']"
+                class="btn btn-outline-primary btn-sm"
+                data-cy="entityEditButton"
+                title="Modifier"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <button
+                type="submit"
+                title="Supprimer"
+                (click)="delete(forfait)"
+                class="btn btn-outline-danger btn-sm"
+                data-cy="entityDeleteButton"
+              >
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="forfaits && forfaits.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

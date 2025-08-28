@@ -1,0 +1,60 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="bonPharmacie">
+      <h2 data-cy="bonPharmacieDetailsHeading"><span jhiTranslate="udamgatewayApp.bonPharmacie.detail.title">Bon Pharmacie</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ bonPharmacie.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.bonPharmacie.numeroBon">Numero Bon</span></dt>
+        <dd>
+          <span>{{ bonPharmacie.numeroBon }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.bonPharmacie.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ bonPharmacie.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.bonPharmacie.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ bonPharmacie.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.bonPharmacie.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ bonPharmacie.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.bonPharmacie.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ bonPharmacie.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.bonPharmacie.pharmacie">Pharmacie</span></dt>
+        <dd>
+          <div *ngIf="bonPharmacie.pharmacie">
+            <a [routerLink]="['/pharmacie', bonPharmacie.pharmacie?.id, 'view']">{{ bonPharmacie.pharmacie?.id }}</a>
+          </div>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.bonPharmacie.beneficiaire">Beneficiaire</span></dt>
+        <dd>
+          <div *ngIf="bonPharmacie.beneficiaire">
+            <a [routerLink]="['/beneficiaire', bonPharmacie.beneficiaire?.id, 'view']">{{ bonPharmacie.beneficiaire?.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/bon-pharmacie', bonPharmacie.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

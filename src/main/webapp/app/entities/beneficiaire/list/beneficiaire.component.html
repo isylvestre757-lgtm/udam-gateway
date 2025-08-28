@@ -1,0 +1,350 @@
+<div>
+  <h2 id="page-heading" data-cy="BeneficiaireHeading">
+    <span class="title-page">Bénéficiaires</span>
+
+    <div class="d-flex justify-content-end">
+      <button type="submit" (click)="previousState()" class="btn btn-secondary" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+      &nbsp;
+      <button class="btn btn-info mr-2" (click)="reload()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Rafraichir</span>
+      </button>
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-beneficiaire"
+        [hidden]="adhesion?.adhesionType !== 'FAMILLE' || (adhesion?.adhesionType === 'GROUPE' && adhesion?.nbrAdherent === null)"
+        [hidden]="this.beneficiaire?.isChecked === false || this.beneficiaire?.isChecked === null || this.beneficiaire?.adherent === false"
+        (click)="AjoutBeneficiaire()"
+        *ngIf="currentStructure?.codeTypeStructure !== 'SRMSD'"
+      >
+        <fa-icon icon="plus"></fa-icon>
+
+        <span> Ajouter bénéficiaires </span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-beneficiaire"
+        *ngIf="adhesion?.adhesionType === 'GROUPE' && adhesion?.nbrAdherent === null && currentStructure?.codeTypeStructure !== 'SRMSD'"
+        (click)="AjoutBeneficiaireGroupe()"
+      >
+        <fa-icon icon="plus"></fa-icon>
+
+        <span> Ajouter bénéficiaires </span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-beneficiaire"
+        [hidden]="adhesion?.adhesionType === 'FAMILLE' || (adhesion?.nbrAdherent === null && adhesion?.adhesionType === 'GROUPE')"
+        [hidden]="this.beneficiaire?.isChecked === true || this.beneficiaire?.isChecked !== null"
+        (click)="AjoutAdherent()"
+        *ngIf="currentStructure?.codeTypeStructure !== 'SRMSD'"
+      >
+        <fa-icon icon="plus"></fa-icon>
+
+        <span> Ajouter Adherent </span>
+      </button>
+    </div>
+  </h2>
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-block">
+          <div class="row" style="margin-bottom: 1.5%; margin-top: 0.5%">
+            <div class="col-md-8" style="padding-left: 3%">
+              <div class="row">
+                <div class="col-3">
+                  <label class="col-form-label" for="field_code">Code Bénéficiaire</label>
+
+                  <input type="text" class="form-control" name="code" id="field_code" [(ngModel)]="code" />
+                </div>
+                <div class="col-3">
+                  <label class="col-form-label">Numéro Pièce</label>
+
+                  <input type="text" class="form-control" name="nom" id="field_nom" [(ngModel)]="numeroPiece" />
+                </div>
+                <div class="col-3">
+                  <label class="col-form-label">Nom</label>
+
+                  <div class="input-group">
+                    <input type="text" class="form-control" name="nom" id="field_prenom" [(ngModel)]="nom" />
+                  </div>
+                </div>
+                <div class="col-3">
+                  <label class="col-form-label">Prénom</label>
+
+                  <div class="input-group">
+                    <input type="text" class="form-control" name="prenom" id="field_prenom" [(ngModel)]="prenom" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="row justify-content-end">
+                <div class="col-12">
+                  <div class="float-center" style="margin-top: 10%">
+                    <button type="button" class="btn btn-danger btn-sm" (click)="effacerRecherche()">
+                      <fa-icon icon="times"></fa-icon>
+                      <span class="d-none d-md-inline">Effacer</span>
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" (click)="loadPage()">
+                      <fa-icon icon="search"></fa-icon>
+                      <span class="d-none d-md-inline">Recherche</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top: 2%; margin-bottom: 2%" class="alert alert-warning" id="no-result" *ngIf="beneficiaires?.length === 0">
+    <span>Pas de membres trouvés</span>
+  </div>
+  <h6 style="margin-top: 1%" *ngIf="currentStructure?.codeTypeStructure !== 'SRMSD'">
+    <span style="font-weight: 900">Importations des données membres</span>
+  </h6>
+  <div class="card padding-cadre" *ngIf="currentStructure?.codeTypeStructure !== 'SRMSD'">
+    <div id="page-file" data-cy="AdhesionHeading">
+      <!--   <button type="submit" class="btn btn-outline-success" data-cy="entityDetailsButton" title="export" (click)="exportexcel()">
+        <fa-icon [icon]="'save'"></fa-icon>
+        <span class="d-none d-md-inline">Télécharger le format de fichier d'importation</span>
+      </button>-->
+      <div
+        *ngIf="currentStructure?.codeStructure !== 'CSU'"
+        class="float-left"
+        style="margin-bottom: 2%; padding-top: 1%; padding-left: 0.5%"
+      >
+        <a href="../../../../content/importation/ModelImportationBeneficiaireND.xlsx" class="btn btn-outline-success"
+          >Télécharger le format de fichier d'importation</a
+        >
+      </div>
+
+      <div
+        *ngIf="currentStructure?.codeStructure === 'CSU'"
+        class="float-left"
+        style="margin-bottom: 2%; padding-top: 1%; padding-left: 0.5%"
+      >
+        <a href="../../../../content/importation/ModelImportationBeneficiaireND national.xlsx" class="btn btn-outline-success"
+          >Télécharger le format de fichier d'importation</a
+        >
+      </div>
+      <div
+        style="margin-bottom: 2%; padding-top: 1%; padding-right: 0.5%"
+        class="float-right"
+        [hidden]="this.beneficiaire?.isChecked === false || this.beneficiaire?.isChecked === null || this.beneficiaire?.adherent === false"
+      >
+        <input
+          class="btn btn-primary"
+          type="file"
+          style="display: inline-block"
+          placeholder="Charger fichier excel"
+          (change)="chargementFichier($event)"
+          accept=".xlsx"
+          [disabled]="isImport"
+        />
+        <img src="../../../../content/images/chargement.gif" *ngIf="isImport" />
+        <button
+          id="jh-create-entity"
+          data-cy="entityCreateButton"
+          [disabled]="isImport"
+          class="btn btn-primary jh-create-entity create-adhesion"
+          (click)="saveMany()"
+          *ngIf="currentStructure?.codeStructure !== 'CSU'"
+        >
+          <fa-icon icon="plus"></fa-icon>
+          <span> Importer données </span>
+        </button>
+        <button
+          id="jh-create-entity"
+          data-cy="entityCreateButton"
+          [disabled]="isImport"
+          class="btn btn-primary jh-create-entity create-adhesion"
+          (click)="saveManyNational()"
+          *ngIf="currentStructure?.codeStructure === 'CSU'"
+        >
+          <fa-icon icon="plus"></fa-icon>
+          <span> Importer données </span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="table-responsive" id="entities" *ngIf="beneficiaires && beneficiaires.length > 0">
+    <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading" id="excel-table">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending">
+          <th scope="col" jhiSortBy="code" *ngIf="currentStructure?.codeTypeStructure !== 'SRMSD'"></th>
+          <th scope="col" jhiSortBy="code">
+            <span>Code Bénéficiaire</span>
+          </th>
+          <th scope="col" jhiSortBy="nom">
+            <span>Nom</span>
+          </th>
+          <th scope="col" jhiSortBy="prenom">
+            <span>Prénom</span>
+          </th>
+          <th scope="col" jhiSortBy="dateNaissance">
+            <span>Date Naissance</span>
+          </th>
+          <th scope="col" jhiSortBy="sexe">
+            <span>Sexe</span>
+          </th>
+          <th scope="col" jhiSortBy="sexe">
+            <span>Adhérent</span>
+          </th>
+          <th scope="col" jhiSortBy="numeroPiece">
+            <span>Numéro Pièce</span>
+          </th>
+          <th scope="col" jhiSortBy="typeBeneficiaire.id">
+            <span>Type Bénéficiaire</span>
+          </th>
+          <th scope="col">
+            <span>Période Cotisation</span>
+          </th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let beneficiaire of beneficiaires; let i = index; trackBy: trackId" data-cy="entityTable">
+          <td *ngIf="currentStructure?.codeTypeStructure !== 'SRMSD'">
+            <input type="checkbox" [(ngModel)]="beneficiaire.isChecked" (change)="add($event, beneficiaire)" />
+          </td>
+          <td>
+            <strong>{{ beneficiaire.code }}</strong>
+          </td>
+          <td>
+            <strong>{{ beneficiaire.nom }}</strong>
+          </td>
+          <td>
+            <strong>{{ beneficiaire.prenom }}</strong>
+          </td>
+          <td>
+            <strong>{{ beneficiaire.dateNaissance | date: 'dd/MM/yyyy' }}</strong>
+          </td>
+          <td>
+            <strong>{{ beneficiaire.sexe }}</strong>
+          </td>
+          <td>
+            <div *ngIf="beneficiaire?.adherent == true; else elseBlock">
+              <span class="badge badge-success">OUI</span>
+            </div>
+            <ng-template #elseBlock><span class="badge badge-secondary">NON </span></ng-template>
+          </td>
+          <td>
+            <strong>{{ beneficiaire.numeroPiece }}</strong>
+          </td>
+          <td>
+            <!--<a [routerLink]="['/type-beneficiaire', beneficiaire.typeBeneficiaire?.id, 'view']"> -->
+            {{ beneficiaire.typeBeneficiaire?.libelle }}
+            <!--  </a> -->
+          </td>
+          <td>
+            <div>
+              <span class="badge badge-success" *ngIf="beneficiaire?.dateDebutc !== null && beneficiaire?.dateFinc !== null">
+                {{ beneficiaire?.dateDebutc | date: 'dd/MM/yyyy' }} -
+                {{ beneficiaire?.dateFinc | date: 'dd/MM/yyyy' }}
+              </span>
+            </div>
+            <span class="badge badge-danger" *ngIf="beneficiaire?.dateDebutc == null && beneficiaire?.dateFinc == null"
+              >Cotisation expirée ou impayée
+            </span>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <!--
+                <button
+              type="submit"
+              [routerLink]="['/beneficaire', beneficiaire?.cotisation?.id, 'new']"
+              class="btn btn-outline-primary btn-sm"
+              data-cy="entityEditButton"
+            >
+              <fa-icon [icon]="'user-plus'"></fa-icon>
+              <span class="d-none d-md-inline">Bénéficiaires</span>
+            </button>
+            -->
+              <!-- <button
+
+                [disabled]="beneficiaire.prenom === null"
+                type="submit"
+                [routerLink]="['/beneficiaire', beneficiaire?.titulaire?.id]"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Bénéficiaires"
+              >
+                <fa-icon icon="user-plus"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button> -->
+              <button
+                *ngIf="
+                  beneficiaire.adhesion?.dateDebutc !== null &&
+                  beneficiaire.adhesion?.dateFinc !== null &&
+                  beneficiaire?.dateDebutc == null &&
+                  beneficiaire?.dateFinc == null &&
+                  (beneficiaire.statut?.toUpperCase() == 'VALIDE' || beneficiaire.statut == null) &&
+                  currentStructure?.codeTypeStructure !== 'SRMSD'
+                "
+                type="submit"
+                type="button"
+                class="btn btn-outline-warning fa fa-money largeur_btn"
+                (click)="payerCotisation(beneficiaire)"
+                title="Paiement Cotisation"
+              >
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button
+                [disabled]="beneficiaire.prenom === null"
+                type="submit"
+                [routerLink]="['/beneficiaire', beneficiaire.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Details"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/beneficiaire', beneficiaire.id, 'edit']"
+                class="btn btn-outline-primary btn-sm"
+                data-cy="entityEditButton"
+                title="Modifier"
+                *ngIf="currentStructure?.codeTypeStructure !== 'SRMSD'"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="beneficiaires && beneficiaires.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

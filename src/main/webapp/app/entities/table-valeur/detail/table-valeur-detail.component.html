@@ -1,0 +1,36 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="tableValeur">
+      <h2 data-cy="tableValeurDetailsHeading"><span jhiTranslate="udamgatewayApp.tableValeur.detail.title">Table Valeur</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ tableValeur.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.tableValeur.code">Code</span></dt>
+        <dd>
+          <span>{{ tableValeur.code }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.tableValeur.libelle">Libelle</span></dt>
+        <dd>
+          <span>{{ tableValeur.libelle }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/table-valeur', tableValeur.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

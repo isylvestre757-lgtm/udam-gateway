@@ -1,0 +1,54 @@
+<div class="alert alert-warning" id="no-result" *ngIf="conventions?.length === 0">
+  <span>Aucune convention bientôt à terme trouvée.</span>
+</div>
+<div class="table-responsive" id="entities" *ngIf="conventions && conventions.length > 0">
+  <span align="center" style="color: red">Liste des conventions bientôt à terme.</span>
+  <table class="table table-striped" aria-describedby="page-heading">
+    <thead>
+      <tr>
+        <th><span>Dénomination</span> <fa-icon icon="sort"></fa-icon></th>
+        <th><span>Prestataire</span> <fa-icon icon="sort"></fa-icon></th>
+        <th><span>Etat Convention</span> <fa-icon icon="sort"></fa-icon></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let convention of conventions; trackBy: trackId" style="color: red" data-cy="entityTable">
+        <td>{{ convention.denomination }}</td>
+        <td>{{ convention.libellePrestataire }}</td>
+        <td>
+          <div *ngIf="convention.etat; else elseBlock">
+            <span class="badge badge-success">ACTIVE </span>
+          </div>
+          <ng-template #elseBlock><span class="badge badge-secondary">INACTIVE </span></ng-template>
+        </td>
+
+        <td class="text-right">
+          <div class="btn-group">
+            <button
+              type="submit"
+              [routerLink]="['/convention', convention.id, 'view']"
+              class="btn btn-outline-info btn-sm"
+              data-cy="entityDetailsButton"
+              title="Afficher Convention"
+            >
+              <fa-icon icon="list"></fa-icon>
+              <span class="d-none d-md-inline"></span>
+            </button>
+
+            <button
+              type="submit"
+              [routerLink]="['/convention', convention.id, 'edit']"
+              class="btn btn-outline-primary btn-sm"
+              data-cy="entityEditButton"
+              title="Modifier"
+            >
+              <fa-icon icon="pencil-alt"></fa-icon>
+              <span class="d-none d-md-inline"></span>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

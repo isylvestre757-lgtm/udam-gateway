@@ -1,0 +1,39 @@
+.my-card {
+  position: absolute;
+  left: 40%;
+  top: -20px;
+  border-radius: 50%;
+}
+
+.white-box {
+  background: #fff;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.row-in-br {
+  border-right: 1px solid rgba(120, 130, 140, 0.13);
+}
+.col-in {
+  list-style: none;
+  padding: 0px;
+  margin: 0px;
+}
+.col-in li {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 0 10px;
+}
+.col-in li .circle {
+  display: inline-block;
+}
+.col-in li.col-middle {
+  width: 60%;
+}
+.col-in li.col-last {
+  float: right;
+}
+.col-in h3 {
+  font-size: 36px;
+  font-weight: 100;
+}

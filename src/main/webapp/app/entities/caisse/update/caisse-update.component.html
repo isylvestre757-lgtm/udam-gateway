@@ -1,0 +1,86 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+      <!-- <h2 id="jhi-caisse-heading">Create or edit a Caisse</h2> -->
+      <div>
+        <div class="form-group" [hidden]="!caisse.id">
+          <h2 id="jhi-caisse-heading">
+            Modification de la caisse: <b>{{ caisse.denomination }}</b>
+          </h2>
+        </div>
+        <div class="form-group" [hidden]="caisse.id">
+          <h2 id="jhi-caisse-heading">Ajout d'une nouvelle caisse</h2>
+        </div>
+      </div>
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="form-group">
+          <label class="form-control-label" for="field_numero">Numéro</label>
+          <input type="number" class="form-control" name="numero" id="field_numero" [(ngModel)]="caisse.numero" required />
+          <div [hidden]="!(editForm.controls.numero?.dirty && editForm.controls.numero?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editForm.controls.numero?.errors?.required"> Ce champ est obligatoire. </small>
+            <small class="form-text text-danger" [hidden]="!editForm.controls.numero?.errors?.number">
+              Ce champ doit comporter un nombre.
+            </small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_denomination">Dénomination</label>
+          <input type="text" class="form-control" name="denomination" id="field_denomination" [(ngModel)]="caisse.denomination" required />
+          <div [hidden]="!(editForm.controls.denomination?.dirty && editForm.controls.denomination?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editForm.controls.denomination?.errors?.required">
+              Ce champ est obligatoire.
+            </small>
+          </div>
+        </div>
+        <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_solde">Solde</label>
+                    <input type="number" class="form-control" name="solde" id="field_solde"
+                        [(ngModel)]="caisse.solde" />
+                </div> -->
+
+        <div class="form-group">
+          <label class="form-control-label" for="field_typeCaisse">Type Caisse</label>
+          <select class="form-control" id="field_typeCaisse" name="typeCaisse" [(ngModel)]="caisse.typeCaisse" required>
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="typeCaisseOption.id === caisse.typeCaisse?.id ? caisse.typeCaisse : typeCaisseOption"
+              *ngFor="let typeCaisseOption of typecaisses; trackBy: trackTypeCaisseById"
+            >
+              {{ typeCaisseOption.libelle }}
+            </option>
+          </select>
+          <div [hidden]="!(editForm.controls.typeCaisse?.dirty && editForm.controls.typeCaisse?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editForm.controls.typeCaisse?.errors?.required"> Champ obligatoire. </small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_compte">Compte</label>
+          <select class="form-control" id="field_compte" name="compte" [(ngModel)]="caisse.compte" required>
+            <!-- (change)="getComptesCaisse(compte.id)" required -->
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="compteOption.id === caisse.compte?.id ? caisse.compte : compteOption"
+              *ngFor="let compteOption of comptes; trackBy: trackCompteById"
+            >
+              {{ compteOption.numero }} - {{ compteOption.libelle }}
+            </option>
+          </select>
+          <div [hidden]="!(editForm.controls.compte?.dirty && editForm.controls.compte?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editForm.controls.compte?.errors?.required"> Champ obligatoire. </small>
+          </div>
+        </div>
+      </div>
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+        <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+          <!--          <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>-->
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

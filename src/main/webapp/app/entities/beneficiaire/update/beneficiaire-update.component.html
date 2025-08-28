@@ -1,0 +1,507 @@
+<div class="animated fadeIn">
+  <form class="form-horizontal" name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+    <h2 class="title-page" id="jhi-beneficiaire-heading" data-cy="BeneficiaireCreateUpdateHeading">{{ titre }}</h2>
+
+    <div class="row">
+      <div class="col-md-7">
+        <div class="card">
+          <div class="card-header header-list"><strong>Informations</strong> Générales</div>
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-11">
+                <div>
+                  <jhi-alert-error></jhi-alert-error>
+                  <div class="row" style="margin-top: 2%; margin-bottom: 1%">
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_code"
+                        >Code Bénéficiaire
+                        <span style="color: red">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="code"
+                        id="field_code"
+                        data-cy="code"
+                        formControlName="code"
+                        required
+                        minlength="3"
+                        maxlength="20"
+                        pattern="^[/\_.@A-Za-z0-9-]*$"
+                        readonly
+                      />
+
+                      <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.code?.errors?.required">
+                          Ce champ est obligatoire.
+                        </small>
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.code?.errors?.minlength">
+                          Ce champ doit contenir au moins 3 caractères.
+                        </small>
+
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.code?.errors?.pattern">
+                          Ce champ ne peut contenir que des lettres et des chiffres.
+                        </small>
+                      </div>
+                    </div>
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_nom">Nom <span style="color: red">*</span></label>
+                      <input type="text" class="form-control" name="nom" id="field_nom" data-cy="nom" formControlName="nom" required />
+                    </div>
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_prenom">Prénom <span style="color: red">*</span></label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="prenom"
+                        id="field_prenom"
+                        data-cy="prenom"
+                        formControlName="prenom"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="row" style="margin-bottom: 1%">
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_sexe">Sexe <span style="color: red">*</span></label>
+                      <select
+                        class="form-control"
+                        name="sexe"
+                        formControlName="sexe"
+                        id="field_sexe"
+                        data-cy="sexe"
+                        (change)="onKeyUp($event); getSexe()"
+                        required
+                      >
+                        <option [ngValue]="null">{{ 'udamgatewayApp.Sexe.null' | translate }}</option>
+                        <option value="MASCULIN">{{ 'udamgatewayApp.Sexe.MASCULIN' | translate }}</option>
+                        <option value="FEMININ">{{ 'udamgatewayApp.Sexe.FEMININ' | translate }}</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_dateNaissance"
+                        >Date de naissance <span style="color: red">*</span></label
+                      >
+                      <input
+                        (change)="onKeyUpd($event)"
+                        type="date"
+                        class="form-control"
+                        name="dateNaissance"
+                        id="field_dateNaissance"
+                        data-cy="dateNaissance"
+                        formControlName="dateNaissance"
+                        required
+                      />
+                    </div>
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_lieuNaissance">Lieu de naissance</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="lieuNaissance"
+                        id="field_lieuNaissance"
+                        data-cy="lieuNaissance"
+                        formControlName="lieuNaissance"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="row" style="margin-bottom: 1%">
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_typePiece">Type Pièce </label>
+                      <select class="form-control" id="field_typePiece" data-cy="typePiece" name="typePiece" formControlName="typePiece">
+                        <option [ngValue]="null"></option>
+                        <option value="EXTRAIT">EXTRAIT DE NAISSANCE</option>
+                        <option value="CNI">CNI</option>
+                        <option value="PASSEPORT">PASSEPORT</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_numeroPiece">Numéro Pièce</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="numeroPiece"
+                        id="field_numeroPiece"
+                        data-cy="numeroPiece"
+                        formControlName="numeroPiece"
+                      />
+                      <!-- <div [hidden]="!(editForm.controls.numeroPiece?.dirty && editForm.controls.numeroPiece?.invalid)">
+                           <small class="form-text text-danger" [hidden]="!editForm.controls.numeroPiece?.errors?.minlength">
+                            Ce champ doit contenir au moins 13 caractères.
+                          </small>
+                        </div>-->
+                    </div>
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_activitePrincipal">Activité Principale</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="activitePrincipal"
+                        id="field_activitePrincipal"
+                        data-cy="activitePrincipal"
+                        formControlName="activitePrincipal"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="row" style="margin-bottom: 8%">
+                    <!-- <div class="form-group col-md" [hidden]="lien === true"> -->
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_relation">Lien avec l'adhérent <span style="color: red">*</span></label>
+                      <select
+                        class="form-control"
+                        id="field_relation"
+                        data-cy="relation"
+                        name="relation"
+                        formControlName="relation"
+                        required
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="
+                            relationOption.id === editForm.get('relation')!.value?.id ? editForm.get('relation')!.value : relationOption
+                          "
+                          *ngFor="let relationOption of relationsSharedCollection; trackBy: trackRelationById"
+                        >
+                          {{ relationOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+                    <div class="form-group col-md" [hidden]="editForm.get('relation')!.value?.code !== 'AUTRE'">
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="autreRelation"
+                        id="field_autreRelation"
+                        data-cy="autreRelation"
+                        formControlName="autreRelation"
+                      />
+                    </div>
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_etat">Etat </label>
+                      <select class="form-control" id="field_etat" data-cy="etat" name="etat" formControlName="etat">
+                        <option [ngValue]="null"></option>
+                        <option value="Active">Active</option>
+                        <option value="Suspendre">Suspendre</option>
+                        <option value="Bloquer">Bloquer</option>
+                        <option value="Exclus">Exclus</option>
+                        <option value="Deces">Décés</option>
+                        <option value="Radiation">Radiation</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-md" [hidden]="beneficiaires.id === undefined">
+                      <label class="form-control-label" for="field_typeBeneficiaire">Type Bénéficiaire</label>
+                      <select
+                        class="form-control"
+                        id="field_typeBeneficiaire"
+                        data-cy="typeBeneficiaire"
+                        name="typeBeneficiaire"
+                        formControlName="typeBeneficiaire"
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="
+                            typeBeneficiaireOption.id === editForm.get('typeBeneficiaire')!.value?.id
+                              ? editForm.get('typeBeneficiaire')!.value
+                              : typeBeneficiaireOption
+                          "
+                          *ngFor="let typeBeneficiaireOption of typeBeneficiairesSharedCollection"
+                        >
+                          {{ typeBeneficiaireOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="custom-control custom-switch" *ngIf="isFeminin === true">
+                    <input
+                      type="checkbox"
+                      class="custom-control-input"
+                      name="enceinte"
+                      id="field_enceinte"
+                      data-cy="enceinte"
+                      formControlName="enceinte"
+                    />
+                    <label class="custom-control-label" for="field_enceinte">
+                      <strong>[cliquez sur ce bouton si Femme enceinte]</strong>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br />
+      </div>
+      <div class="col-md-5">
+        <div class="card">
+          <div class="card-header header-list"><strong>Informations</strong> Complémentaires</div>
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-11">
+                <div>
+                  <jhi-alert-error></jhi-alert-error>
+
+                  <div class="row" style="margin-top: 2%" *ngIf="currentStructure?.codeStructure === 'CSU'">
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_commune">Région</label>
+                      <select
+                        class="form-control"
+                        id="field_region"
+                        data-cy="region"
+                        name="region"
+                        [(ngModel)]="idregion"
+                        (ngModelChange)="getDepartementByRegion($event)"
+                        [ngModelOptions]="{ standalone: true }"
+                      >
+                        <option [ngValue]="null">Sélectionner une région</option>
+                        <option [ngValue]="regionOption.id" *ngFor="let regionOption of regions">
+                          {{ regionOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_commune">Département</label>
+                      <select
+                        class="form-control"
+                        id="field_departement"
+                        data-cy="departement"
+                        name="departement"
+                        [(ngModel)]="iddepartement"
+                        (ngModelChange)="getCommunesByDepartementId($event)"
+                        [disabled]="!idregion"
+                        [ngModelOptions]="{ standalone: true }"
+                      >
+                        <option [ngValue]="null">Sélectionner un département</option>
+                        <option [ngValue]="departementOption.id" *ngFor="let departementOption of departements">
+                          {{ departementOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_commune">Commune</label>
+                      <select
+                        class="form-control"
+                        id="field_commune"
+                        data-cy="commune"
+                        name="commune"
+                        [(ngModel)]="libCommune"
+                        [disabled]="!iddepartement"
+                        [ngModelOptions]="{ standalone: true }"
+                      >
+                        <option [ngValue]="null">Sélectionner une commune</option>
+                        <option [ngValue]="communeOption.libelle" *ngFor="let communeOption of communes">
+                          {{ communeOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="row" style="margin-top: 2%" *ngIf="currentStructure?.codeStructure !== 'CSU'">
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_departement">Département</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="departement"
+                        id="field_departement"
+                        data-cy="departement"
+                        value="{{ departement!.libelle }}"
+                        required
+                        readonly
+                      />
+                    </div>
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_commune">Commune</label>
+                      <select
+                        class="form-control"
+                        id="field_commune"
+                        data-cy="commune"
+                        name="commune"
+                        [(ngModel)]="libCommune"
+                        formControlName="commune"
+                      >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="communeOption.libelle" *ngFor="let communeOption of communes">
+                          {{ communeOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_adresse">Adresse <span style="color: red">*</span></label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="adresse"
+                        id="field_adresse"
+                        data-cy="adresse"
+                        formControlName="adresse"
+                        required
+                      />
+                    </div>
+
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_telephone">Téléphone </label>
+                      <input
+                        type="number"
+                        class="form-control"
+                        name="telephone"
+                        id="field_telephone"
+                        data-cy="telephone"
+                        formControlName="telephone"
+                      />
+                      <!-- <div [hidden]="!(editForm.controls.telephone?.dirty && editForm.controls.telephone?.invalid)">
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.telephone?.errors?.required">
+                            Ce champ est obligatoire.
+                          </small>
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.telephone?.errors?.pattern">
+                            Le numéro de téléphone doit comporter 9 chiffres en commençant par 77 , 76 ,75 ou 70.
+                          </small>
+                        </div> -->
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_age">Âge : </label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="age"
+                        id="field_age"
+                        data-cy="age"
+                        formControlName="age"
+                        value="{{ age.annee }} ans et {{ age.mois }} mois"
+                        readonly
+                      />
+                    </div>
+                    <div class="form-group col-md">
+                      <label class="form-control-label" for="field_email">Email : </label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="email"
+                        id="field_email"
+                        data-cy="email"
+                        formControlName="email"
+                        pattern="^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$"
+                      />
+                      <div [hidden]="!(editForm.controls.email?.dirty && editForm.controls.email?.invalid)">
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.email?.errors?.pattern">
+                          Le format du e-mail est incorrect.
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="form-group col-md" [hidden]="beneficiaire?.id === undefined">
+                      <label class="form-control-label" for="field_adhesion"
+                        ><strong>Transfert</strong><i class="fa fa-exchange" style="font-size: 20px"></i
+                      ></label>
+                      <select class="form-control" id="field_adhesion" data-cy="adhesion" name="adhesion" formControlName="adhesion">
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="
+                            adhesionOption.id === editForm.get('adhesion')!.value?.id ? editForm.get('adhesion')!.value : adhesionOption
+                          "
+                          *ngFor="let adhesionOption of adhesionsSharedCollection; trackBy: trackAdhesionById"
+                        >
+                          {{ adhesionOption.denomination }}
+                        </option>
+                      </select>
+                    </div>
+
+                    <div class="custom-control custom-switch" [hidden]="lien === true" style="margin-top: 5%">
+                      <input
+                        type="checkbox"
+                        class="custom-control-input"
+                        name="aligner"
+                        id="field_aligner"
+                        data-cy="aligner"
+                        formControlName="aligner"
+                      />
+                      <label class="custom-control-label" for="field_aligner">
+                        <strong>[Aligner avec l'adhérent]</strong>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-control-label" for="field_photo">Photo</label>
+                    <div>
+                      <div *ngIf="editForm.get('photo')!.value" class="form-text text-danger clearfix">
+                        <img
+                          src="{{ 'data:' + editForm.get('photoContentType')!.value + ';base64,' + editForm.get('photo')!.value }}"
+                          width="200px"
+                          height="200px"
+                        />
+
+                        <a class="pull-left" (click)="openFichier(editForm.get('photo')!.value, editForm.get('photoContentType')!.value)"
+                          >open</a
+                        ><br />
+                        <span class="pull-left"
+                          >{{ editForm.get('photoContentType')!.value }}, {{ byteSize(editForm.get('photo')!.value) }}</span
+                        >
+                        <button
+                          type="button"
+                          (click)="editForm.patchValue({ photo: null }); editForm.patchValue({ photoContentType: null })"
+                          class="btn btn-secondary btn-xs pull-right"
+                        >
+                          <fa-icon icon="times"></fa-icon>
+                        </button>
+                      </div>
+                      <input
+                        type="file"
+                        id="file_photo"
+                        data-cy="photo"
+                        (change)="setFileData($event, 'photo', false)"
+                        accept=".PNG, .JPG, .JPEG"
+                      />
+                    </div>
+                    <input type="hidden" class="form-control" name="photo" id="field_photo" data-cy="photo" formControlName="photo" />
+                    <input
+                      type="hidden"
+                      class="form-control"
+                      name="photoContentType"
+                      id="field_photoContentType"
+                      formControlName="photoContentType"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br />
+      </div>
+    </div>
+    <div>
+      <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+      <button
+        type="button"
+        id="cancel-save"
+        class="btn btn-secondary"
+        (click)="getHistorique(idBeneficiaire)"
+        style="background-color: burlywood"
+      >
+        <fa-icon icon="list"></fa-icon>&nbsp;<span>Historique</span>
+      </button>
+      <button
+        type="submit"
+        id="save-entity"
+        data-cy="entityCreateSaveButton"
+        [disabled]="editForm.invalid || isSaving"
+        class="btn btn-primary"
+      >
+        <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+      </button>
+    </div>
+  </form>
+</div>

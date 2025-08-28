@@ -1,0 +1,151 @@
+<div>
+  <h2 id="page-heading" data-cy="MedicamentEligibleHeading">
+    <span class="title-page">Medicaments Eligibles</span>
+
+    <div class="d-flex justify-content-end">
+      <!--  <input
+        class="btn btn-primary float-right jh-create-entity create-nomenclature"
+        type="file"
+        style="display: inline-block"
+        (change)="incomingfile($event)"
+        placeholder="Charger fichier excel"
+        accept=".xlsx"
+      />-->
+      <!--  <button
+        id="jh-create-entity"
+        [disabled]="isSaving"
+        class="ml-1 btn btn-primary bordered jh-create-entity create-nomenclature"
+        (click)="saveMany()"
+      >
+        <fa-icon [icon]="'plus'"></fa-icon>
+        <span> Ajouter liste Médicaments </span>
+      </button> -->
+      <button
+        class="btn btn-primary float-right jh-create-entity create-nomenclature"
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-medicament-eligible"
+        [routerLink]="['/medicament-eligible/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Creer un nouveau Médicament Eligible </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+  <!--
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-block">
+          <div class="row justify-content-center">
+            <div class="col-10">
+              <br />
+              <div class="row">
+                <div class="col-md-8">
+                  <div class="input-group" id="adv-search">
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="motCles"
+                      id="field_motCles"
+                      [(ngModel)]="motCles"
+                      placeholder="Dénomination, Prestataire"
+                    />
+                    <div class="input-group-btn">
+                      <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-secondary" (click)="recherche()"><fa-icon [icon]="'search'"></fa-icon></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <br />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <div class="alert alert-warning" id="no-result" *ngIf="medicamentEligibles && medicamentEligibles.length === 0">
+    <span>Aucun médicament trouvé.</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="medicamentEligibles && medicamentEligibles.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="nomCommercial"><span>Nom Commercial</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="dci"><span>DCI</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="dosage"><span>Dosage</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="formePharmaceutique"><span>Forme Pharmaceutique</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="Eligible"><span>Eligible</span> <fa-icon icon="sort"></fa-icon></th>
+
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let medicamentEligible of medicamentEligibles; trackBy: trackId" data-cy="entityTable">
+          <td>{{ medicamentEligible?.medicament?.nomCommercial }}</td>
+          <td>{{ medicamentEligible?.medicament?.dci }}</td>
+          <td>{{ medicamentEligible?.medicament?.dosage }}</td>
+          <td>{{ medicamentEligible?.medicament?.formePharmaceutique }}</td>
+          <td>
+            <div *ngIf="medicamentEligible.eligible; else elseBlock">
+              <span class="badge badge-success">OUI </span>
+            </div>
+            <ng-template #elseBlock><span class="badge badge-secondary">NON </span></ng-template>
+          </td>
+
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/medicament-eligible', medicamentEligible.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Afficher medicament éligible"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/medicament-eligible', medicamentEligible.id, 'edit']"
+                class="btn btn-outline-primary btn-sm"
+                data-cy="entityEditButton"
+                title="Modifier"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="medicamentEligibles && medicamentEligibles.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

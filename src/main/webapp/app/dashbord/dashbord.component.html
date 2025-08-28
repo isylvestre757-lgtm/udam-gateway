@@ -1,0 +1,418 @@
+<div class="table-responsive" id="entities" *ngIf="conventions && conventions.length > 0">
+  <a align="center" href="./conventionTerme" style="text-align: center; color: red">Liste des conventions bientôt à terme.</a>
+</div>
+
+<link
+  rel="stylesheet"
+  href="https://use.fontawesome.com/releases/v5.15.1/css/all.css"
+  integrity="sha384-vp86vTRFVJgpjF9jiIGPEEqYqlDwgyBgEF109VFjmqGmIY/Y4HV4d3Gp2irVfcrp"
+  crossorigin="anonymous"
+/>
+<!-- <div class="jumbotron">
+  <div class="row w-100">
+    <div class="col-md-3">
+      <div class="card border-info mx-sm-1 p-3" style="height: 250px">
+        <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-users" aria-hidden="true"></span></div>
+        <div class="text-info text-center mt-3">
+          <h3>Bénéficiaires</h3>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h3></h3>
+        </div>
+        <div class="text-center">
+          <span class="badge rounded-pill" style="font-size: 16px; background-color: #07ffc1">A jour : {{ nbreBeneficiaire }} </span> <br />
+          <br />
+          <span class="badge rounded-pill" style="background-color: #ffc107; font-size: 16px">Non à jour : {{ nbreBeneficiaireN }} </span>
+          <br />
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-success mx-sm-1 p-3" style="height: 250px">
+        <div class="card border-success shadow text-center text-success p-3 my-card">
+          <span class="fa fa-user-circle" aria-hidden="true"></span>
+        </div>
+        <div class="text-success text-center mt-3">
+          <h3>Adhésion</h3>
+        </div>
+        <div class="text-success text-center mt-2">
+          <h3></h3>
+        </div>
+        <div class="text-center">
+          <span class="badge rounded-pill" style="font-size: 16px; background-color: #07ffc1">Groupes : {{ nbreGroupe }}</span
+          ><br />
+          <br />
+          <span class="badge rounded-pill" style="background-color: #ffc107; font-size: 16px">Familles : {{ nbreFamille }}</span
+          ><br />
+          <br />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-warning mx-sm-1 p-3" style="height: 250px">
+        <div class="card border-warning shadow text-center text-warning p-3 my-card">
+          <span class="fa fa-user-circle" aria-hidden="true"></span>
+        </div>
+        <div class="text-warning text-center mt-3">
+          <h3>Type Bénéficiaires</h3>
+        </div>
+        <div class="text-success text-center mt-2">
+          <h3></h3>
+        </div>
+        <div class="text-center">
+          <span class="badge rounded-pill" style="font-size: 16px; background-color: #07ffc1">Classique : {{ nbClassique }} </span><br />
+          <br />
+          <span class="badge rounded-pill" style="font-size: 16px; background-color: #ffc107">BSF : {{ nbBsf }} </span><br />
+          <br />
+          <span class="badge rounded-pill" style="font-size: 16px; background-color: #5390cf5e">Autres : {{ nbAutre }} </span><br />
+          <br />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-danger mx-sm-1 p-3" style="height: 250px">
+        <div class="card border-danger shadow text-center text-danger p-3 my-card">
+          <span class="fa fa-user-circle" aria-hidden="true"></span>
+        </div>
+        <div class="text-danger text-center mt-3">
+          <h3>Conventions</h3>
+        </div>
+        <div class="text-danger text-center mt-2">
+          <h1></h1>
+        </div>
+        <div class="text-center">
+          <span class="badge rounded-pill" style="font-size: 16px; background-color: #07ffc1">Par acte : {{ acte }}</span
+          ><br />
+          <br />
+          <span class="badge rounded-pill" style="background-color: #ffc107; font-size: 16px">Forfaitaire : {{ forfait }}</span
+          ><br />
+          <br />
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<link
+  rel="stylesheet"
+  href="https://use.fontawesome.com/releases/v5.15.1/css/all.css"
+  integrity="sha384-vp86vTRFVJgpjF9jiIGPEEqYqlDwgyBgEF109VFjmqGmIY/Y4HV4d3Gp2irVfcrp"
+  crossorigin="anonymous"
+/>
+<div class="col-12 justify-content-center">
+  <div class="row justify-content-center" style="border-radius: 5px; border: 2.5px solid rgb(167, 168, 172); margin-bottom: 2%">
+    <div class="row col-md-12" style="padding: 1%">
+      <div class="col-md-5">
+        <label class="col-sm-4 col-form-label" for="field_dateDebut">Date Début</label>
+        <div class="col-sm-8">
+          <input type="date" class="form-control" name="start" [(ngModel)]="fromDate" />
+        </div>
+      </div>
+
+      <div class="col-md-5">
+        <label class="col-sm-4 col-form-label" for="field_dateDebut">Date Fin</label>
+        <div class="col-sm-8">
+          <input type="date" class="form-control" name="end" [(ngModel)]="toDate" />
+        </div>
+      </div>
+
+      <div class="col-md-2">
+        <button type="button" id="jh-create-entity" class="btn btn-secondary" (click)="recherche()">
+          <fa-icon [icon]="'search'"></fa-icon>
+          <!-- <span>Rechercher </span> -->
+        </button>
+
+        <button type="button" id="jh-create-entity" class="btn btn-danger" (click)="clear()">
+          <fa-icon [icon]="'times'"></fa-icon>
+          <!-- <span>Effacer</span> -->
+        </button>
+      </div>
+    </div>
+  </div>
+  <span class="fw-bold mb-3">Membership</span>
+
+  <div class="row">
+    <div class="col-sm-6 col-md-3">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #bee9e8">
+                <i class="fas fa-solid fa-campground"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="text-muted">Adhésions de groupe</p>
+                <h4 class="card-title">{{ infosDashboard?.nbAdhesionGroupe }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #bee9e8">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="text-muted">Adhésions de famille</p>
+                <h4 class="card-title">{{ infosDashboard?.nbAdhesionFamille }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #62b6cb">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="text-muted">Bénéficiaires à jour</p>
+                <h4 class="card-title">{{ infosDashboard?.nbBenefAjour }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #62b6cb">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="text-muted">Bénéficiaires non à jour</p>
+                <h4 class="card-title">{{ infosDashboard?.nbBenefNonAjour }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card -->
+  <span class="fw-bold mb-3">Types de bénéficiaires</span>
+  <!-- Card With Icon States Background -->
+  <div class="row">
+    <div class="col-sm-6 col-md-2">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #1b4965">
+                <i class="fas fa-solid fa-text-width" style="color: white"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Classiques</p>
+                <h4 class="card-title">{{ infosDashboard?.nbTBClassique }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-2">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #1b4965">
+                <i class="fas fa-solid fa-text-width" style="color: white"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">BSF</p>
+                <h4 class="card-title">{{ infosDashboard?.nbTBBSF }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-2">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #1b4965">
+                <i class="fas fa-solid fa-text-width" style="color: white"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">CEC</p>
+                <h4 class="card-title">{{ infosDashboard?.nbTBCEC }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-2">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #1b4965">
+                <i class="fas fa-solid fa-text-width" style="color: white"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">CMU-ELEVE</p>
+                <h4 class="card-title">{{ infosDashboard?.nbTBCmuEleve }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-2">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #1b4965">
+                <i class="fas fa-solid fa-text-width" style="color: white"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">CMU-DAARA</p>
+                <h4 class="card-title">{{ infosDashboard?.nbTBCmuDaara }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-2">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #1b4965">
+                <i class="fas fa-solid fa-text-width" style="color: white"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Autres</p>
+                <h4 class="card-title">{{ infosDashboard?.nbTBAutre }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card -->
+  <span class="fw-bold mb-3">Conventions & factures</span>
+  <!-- Card With Icon States Background -->
+
+  <div class="row">
+    <div class="col-sm-6 col-md-3">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #cae9ff">
+                <i class="fas fa-regular fa-address-card"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Par actes</p>
+                <h4 class="card-title">{{ infosDashboard?.nbConvActe }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #cae9ff">
+                <i class="fas fa-regular fa-address-card"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Forfaitaires</p>
+                <h4 class="card-title">{{ infosDashboard?.nbConvForfait }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-md-3">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #5fa8d3">
+                <i class="fas fa-solid fa-file-invoice"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Factures Non Traitées</p>
+                <h4 class="card-title">{{ infosDashboard?.nbFactNonTraitees }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-md-3">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center bubble-shadow-small" style="background-color: #5fa8d3">
+                <i class="fas fa-solid fa-file-invoice"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Factures Traitees</p>
+                <h4 class="card-title">{{ infosDashboard?.nbFactTraitees }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

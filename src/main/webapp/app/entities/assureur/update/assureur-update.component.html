@@ -1,0 +1,830 @@
+<div class="animated fadeIn">
+  <form class="form-horizontal" name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+    <div>
+      <div class="form-group" [hidden]="!structure?.id">
+        <h2 id="jhi-structure-heading" class="title-page">
+          Modifier cette Structure: <b>{{ structure?.libelle }}</b>
+        </h2>
+      </div>
+      <div class="form-group" [hidden]="structure?.id">
+        <span id="jhi-structure-heading" class="title-page">Ajouter une nouvelle Structure</span>
+      </div>
+    </div>
+    <!--/.row-->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header header-list"><strong>Informations</strong> Structure</div>
+
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-11">
+                <div>
+                  <jhi-alert-error></jhi-alert-error>
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_categorie"
+                          >Catégorie
+                          <span style="color: red">*</span>
+                        </label>
+
+                        <select
+                          class="form-control form-control-sm"
+                          name="categorie"
+                          id="field_categorie"
+                          [(ngModel)]="v_categorie"
+                          formControlName="categorie"
+                          required
+                          (change)="getTypestructuresCategorie(v_categorie)"
+                        >
+                          <option [ngValue]="null"></option>
+                          <option [ngValue]="categorieOption.id" *ngFor="let categorieOption of categories; trackBy: trackCategorieById">
+                            {{ categorieOption.libelle }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_type"
+                          >Type Structure
+                          <span style="color: red">*</span>
+                        </label>
+                        <select
+                          class="form-control form-control-sm"
+                          id="field_type"
+                          name="type"
+                          [(ngModel)]="structure!.type"
+                          formControlName="type"
+                          (change)="gestionSR(structure!.type)"
+                          required
+                        >
+                          <option [ngValue]="null"></option>
+                          <option
+                            [ngValue]="typeStructureOption.id === structure?.type?.id ? structure?.type : typeStructureOption"
+                            *ngFor="let typeStructureOption of typestructuresCategorie; trackBy: trackTypeStructureById"
+                          >
+                            {{ typeStructureOption.libelle }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_code"
+                          >Code
+                          <span style="color: red">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control form-control-sm"
+                          name="code"
+                          id="field_code"
+                          [(ngModel)]="structure!.code"
+                          formControlName="code"
+                          required
+                        />
+                        <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.code?.errors?.required">
+                            Champ obligatoire.
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_sigle"
+                          >Sigle
+                          <span style="color: red">*</span>
+                        </label>
+
+                        <input
+                          type="text"
+                          class="form-control form-control-sm"
+                          name="sigle"
+                          id="field_sigle"
+                          [(ngModel)]="structure!.sigle"
+                          formControlName="sigle"
+                          required
+                        />
+                        <div [hidden]="!(editForm.controls.sigle?.dirty && editForm.controls.sigle?.invalid)">
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.sigle?.errors?.required">
+                            Ce champ est obligatoire.
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_libelle"
+                          >Libellé
+                          <span style="color: red">*</span>
+                        </label>
+
+                        <input
+                          type="text"
+                          class="form-control form-control-sm"
+                          name="libelle"
+                          id="field_libelle"
+                          [(ngModel)]="structure!.libelle"
+                          formControlName="libelle"
+                          required
+                        />
+                        <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.libelle?.errors?.required">
+                            Champ obligatoire.
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_adresse"
+                          >Adresse
+                          <span style="color: red">*</span>
+                        </label>
+
+                        <input
+                          type="text"
+                          class="form-control form-control-sm"
+                          name="adresse"
+                          id="field_adresse"
+                          [(ngModel)]="structure!.adresse"
+                          formControlName="adresse"
+                          required
+                        />
+                        <div [hidden]="!(editForm.controls.adresse?.dirty && editForm.controls.adresse?.invalid)">
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.adresse?.errors?.required">
+                            Champ obligatoire.
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_telephone"
+                          >Téléphone
+                          <span style="color: red">*</span>
+                        </label>
+
+                        <input
+                          type="text"
+                          class="form-control form-control-sm"
+                          name="telephone"
+                          id="field_telephone"
+                          [(ngModel)]="structure!.telephone"
+                          formControlName="telephone"
+                          required
+                        />
+                        <!--    <div [hidden]="!(editForm.controls.telephone?.dirty && editForm.controls.telephone?.invalid)">
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.telephone?.errors?.required">
+                            Champ obligatoire.
+                          </small>
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.telephone?.errors?.pattern">
+                            Le numéro de téléphone doit comporter 9 chiffres en commençant par 78 ,77 , 76 ,75 ou 70.
+                          </small>
+                        </div> -->
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_fax">Fax</label>
+                        <input
+                          type="text"
+                          class="form-control form-control-sm"
+                          name="fax"
+                          id="field_fax"
+                          [(ngModel)]="structure!.fax"
+                          formControlName="fax"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_email">Email </label>
+                        <input
+                          type="text"
+                          class="form-control form-control-sm"
+                          name="email"
+                          [(ngModel)]="structure!.email"
+                          id="field_email"
+                          data-cy="email"
+                          formControlName="email"
+                          pattern="^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$"
+                        />
+                        <div [hidden]="!(editForm.controls.email?.dirty && editForm.controls.email?.invalid)">
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.email?.errors?.pattern">
+                            Le format du e-mail est incorrect.
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-6" *ngIf="!hideInfoMutuelle">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_photo">Logo </label>
+                        <div>
+                          <div *ngIf="editForm.get('photo')?.value" class="form-text text-danger clearfix">
+                            <img
+                              src="{{ 'data:' + editForm.get('photoContentType')!.value + ';base64,' + editForm.get('photo')!.value }}"
+                              width="200px"
+                              height="200px"
+                            />
+
+                            <a
+                              class="pull-left"
+                              (click)="openFichier(editForm.get('photo')!.value, editForm.get('photoContentType')!.value)"
+                              >open</a
+                            ><br />
+                            <span class="pull-left"
+                              >{{ editForm.get('photoContentType')!.value }}, {{ byteSize(editForm.get('photo')!.value) }}</span
+                            >
+                            <button
+                              type="button"
+                              (click)="editForm.patchValue({ photo: null }); editForm.patchValue({ photoContentType: null })"
+                              class="btn btn-secondary btn-xs pull-right"
+                            >
+                              <fa-icon icon="times"></fa-icon>
+                            </button>
+                          </div>
+                          <input
+                            type="file"
+                            id="file_photo"
+                            data-cy="photo"
+                            (change)="setFileData($event, 'photo', false)"
+                            accept=".PNG, .JPG, .JPEG"
+                            [(ngModel)]="structureFaitiere"
+                          />
+                        </div>
+                        <input
+                          type="hidden"
+                          class="form-control form-control-sm"
+                          name="photo"
+                          id="field_photo"
+                          data-cy="photo"
+                          [(ngModel)]="structure!.photo"
+                          formControlName="photo"
+                        />
+                        <input
+                          type="hidden"
+                          class="form-control form-control-sm"
+                          name="photoContentType"
+                          id="field_photoContentType"
+                          [(ngModel)]="structure!.photoContentType"
+                          formControlName="photoContentType"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br />
+        <!--    <div class="card">
+          <div class="card-header header-list"><strong>Informations</strong> Localisation</div>
+
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-8">
+                <div class="form-group">
+                  <label class="form-control-label" for="field_longitude">Longitude </label>
+                  <input type="number" class="form-control" name="longitude" id="field_longitude" [(ngModel)]="structure!.longitude" />
+                </div>
+                <div class="form-group">
+                  <label class="form-control-label" for="field_latitude">Latitude </label>
+                  <input type="number" class="form-control" name="latitude" id="field_latitude" [(ngModel)]="structure!.latitude" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>-->
+
+        <div class="card" *ngIf="!hideInfoMutuelle">
+          <div class="card-header header-list"><strong>Informations</strong> Mutuelle</div>
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-11">
+                <div class="row">
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label class="form-control-label form-control-label-sm" for="field_categorie_mutuelle">Catégorie de mutuelle</label>
+                      <select
+                        class="form-control form-control-sm"
+                        id="field_categorie_mutuelle"
+                        name="categorie_mutuelle"
+                        [(ngModel)]="categorieMutuelle"
+                        formControlName="categorieMutuelle"
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="tableValeurOption.id === categorieMutuelle?.id ? categorieMutuelle : tableValeurOption"
+                          *ngFor="let tableValeurOption of categoriesMutuelle"
+                        >
+                          {{ tableValeurOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label class="form-control-label form-control-label-sm" for="field_typeOrganisation">Type Organisation</label>
+                      <select
+                        class="form-control form-control-sm"
+                        id="field_typeOrganisation"
+                        name="typeOrganisation"
+                        [(ngModel)]="typeOrganisation"
+                        formControlName="typeOrganisation"
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="tableValeurOption.id === typeOrganisation?.id ? typeOrganisation : tableValeurOption"
+                          *ngFor="let tableValeurOption of typeOrganisations"
+                        >
+                          {{ tableValeurOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label class="form-control-label form-control-label-sm" for="field_structureFaitiere">Structure Faitière</label>
+                      <select
+                        class="form-control form-control-sm"
+                        id="field_structureFaitiere"
+                        name="structureFaitiere"
+                        [(ngModel)]="structureFaitiere"
+                        formControlName="structureFaitiere"
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="structureOption.id === structureFaitiere?.id ? structureFaitiere : structureOption"
+                          *ngFor="let structureOption of structureFaitieres"
+                        >
+                          {{ structureOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header header-list"><strong>Informations</strong> Champs d'intervention</div>
+
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-11">
+                <div>
+                  <jhi-alert-error></jhi-alert-error>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_champIntervention"
+                          >Champs intervention
+                          <span style="color: red">*</span>
+                        </label>
+
+                        <select
+                          *ngIf="!hideInfoMutuelle"
+                          class="form-control form-control-sm"
+                          id="field_champIntervention"
+                          name="champIntervention"
+                          [(ngModel)]="structure!.champIntervention"
+                          formControlName="champIntervention"
+                          required
+                        >
+                          <option [ngValue]="null"></option>
+                          <option
+                            [ngValue]="
+                              champInterventionOption.id === structure?.champIntervention?.id
+                                ? structure?.champIntervention
+                                : champInterventionOption
+                            "
+                            *ngFor="let champInterventionOption of champInterventions; trackBy: trackChampInterventionById"
+                          >
+                            {{ champInterventionOption.libelle }}
+                          </option>
+                        </select>
+                        <input
+                          *ngIf="hideInfoMutuelle"
+                          type="text"
+                          class="form-control"
+                          [value]="champInterventionRegion?.libelle"
+                          disabled
+                          name="champIntervention"
+                          id="field_champIntervention"
+                          [(ngModel)]="structure!.champIntervention"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_region"
+                          >Région
+                          <span style="color: red">*</span>
+                        </label>
+                        <select
+                          class="form-control form-control-sm"
+                          id="field_region"
+                          name="region"
+                          [(ngModel)]="structure!.region"
+                          formControlName="region"
+                          [required]="
+                            structure?.champIntervention?.libelle === 'Région' ||
+                            structure?.champIntervention?.libelle === 'Département' ||
+                            structure?.champIntervention?.libelle === 'Commune'
+                          "
+                          (change)="getDepartementsByRegion(structure?.region?.id)"
+                        >
+                          <option [ngValue]="null"></option>
+                          <option
+                            [ngValue]="regionOption.id === structure?.region?.id ? structure?.region : regionOption"
+                            *ngFor="let regionOption of regions; trackBy: trackRegionById"
+                          >
+                            {{ regionOption.libelle }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row" *ngIf="!hideInfoMutuelle">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_departement"
+                          >Département
+                          <span style="color: red">*</span>
+                        </label>
+                        <select
+                          class="form-control form-control-sm"
+                          id="field_departement"
+                          name="departement"
+                          [(ngModel)]="structure!.departement"
+                          formControlName="departement"
+                          [required]="
+                            structure?.champIntervention?.libelle === 'Département' || structure?.champIntervention?.libelle === 'Commune'
+                          "
+                          (change)="getCommunesByDepartement(structure?.departement?.id)"
+                        >
+                          <option [ngValue]="null"></option>
+                          <option
+                            [ngValue]="departementOption.id === structure?.departement?.id ? structure?.departement : departementOption"
+                            *ngFor="let departementOption of departements"
+                          >
+                            {{ departementOption.libelle }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_commune">Commune </label>
+                        <select
+                          class="form-control form-control-sm"
+                          id="field_commune"
+                          name="commune"
+                          [(ngModel)]="structure!.commune"
+                          formControlName="commune"
+                          [required]="structure?.champIntervention?.libelle === 'Commune'"
+                        >
+                          <option [ngValue]="null"></option>
+                          <option
+                            [ngValue]="communeOption.id === structure?.commune?.id ? structure?.commune : communeOption"
+                            *ngFor="let communeOption of communes; trackBy: trackCommuneById"
+                          >
+                            {{ communeOption.libelle }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <br *ngIf="bStructureAGerer" />
+        <div class="card" *ngIf="bStructureAGerer">
+          <div class="card-header header-list"><strong>Type Structures</strong> à gérer</div>
+          <br />
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-10">
+                <div class="form-group">
+                  <div class="table-responsive" *ngIf="checklistTypeStructures">
+                    <table class="table table-striped">
+                      <tbody>
+                        <tr
+                          *ngFor="
+                            let typestructure of checklistTypeStructures | slice: (page - 1) * pageSize:(page - 1) * pageSize + pageSize
+                          "
+                        >
+                          <td>
+                            <input
+                              type="checkbox"
+                              id="typestructureSelected"
+                              name="typestructureSelected"
+                              [checked]="typestructure.isSelected"
+                              (change)="getCheckedItemList(typestructure)"
+                            />
+                          </td>
+                          <td>{{ typestructure.code }}</td>
+                          <td>{{ typestructure.libelle }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div *ngIf="checklistTypeStructures && checklistTypeStructures.length">
+                    <div class="row justify-content-center">
+                      <ngb-pagination
+                        [(page)]="page"
+                        [pageSize]="pageSize"
+                        [collectionSize]="checklistTypeStructures.length"
+                      ></ngb-pagination>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br />
+        <div class="card">
+          <div class="card-header header-list"><strong>Informations</strong> Contact</div>
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-11">
+                <div class="row">
+                  <div class="col-4">
+                    <div class="form-group">
+                      <label class="form-control-label form-control-label-sm" for="field_contactNom">Nom </label>
+                      <input
+                        type="text"
+                        class="form-control form-control-sm"
+                        name="contactNom"
+                        id="field_contactNom"
+                        [(ngModel)]="structure!.contactNom"
+                        formControlName="contactNom"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="form-group">
+                      <label class="form-control-label form-control-label-sm" for="field_contactTelephone">Téléphone </label>
+                      <input
+                        type="text"
+                        class="form-control form-control-sm"
+                        name="contactTelephone"
+                        id="field_contactTelephone"
+                        [(ngModel)]="structure!.contactTelephone"
+                        formControlName="contactTelephone"
+                        pattern="^(78|77|76|75|70)[0-9]{7}"
+                      />
+                      <div [hidden]="!(editForm.controls.telephone?.dirty && editForm.controls.telephone?.invalid)">
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.telephone?.errors?.pattern">
+                          Le numéro de téléphone doit comporter 9 chiffres en commençant par 78 ,77 , 76 ,75 ou 70.
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="form-group">
+                      <label class="form-control-label form-control-label-sm" for="field_contactEmail">Email : </label>
+                      <input
+                        type="text"
+                        class="form-control form-control-sm"
+                        name="contactEmail"
+                        id="field_contactEmail"
+                        data-cy="contactEmail"
+                        formControlName="contactEmail"
+                        pattern="^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$"
+                      />
+                      <div [hidden]="!(editForm.controls.contactEmail?.dirty && editForm.controls.contactEmail?.invalid)">
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.contactEmail?.errors?.pattern">
+                          Le format du e-mail est incorrect.
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!--  <div class="form-group">
+                  <label class="form-control-label" for="field_contactEmail">Email </label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    name="contactEmail"
+                    id="field_contactEmail"
+                    [(ngModel)]="structure!.contactEmail"
+                    formControlName="contactEmail"
+                    #contactEmail="ngModel"
+                    minlength="5"
+                    maxlength="254"
+                    email
+                  />
+                  <div *ngIf="contactEmail.dirty && contactEmail.invalid">
+                    <small class="form-text text-danger" *ngIf="contactEmail.errors?.required"> Ce champ est obligatoire. </small>
+
+                    <small class="form-text text-danger" *ngIf="contactEmail.errors?.maxlength">
+                      Ce champ ne peut pas dépasser 100 caractères.
+                    </small>
+
+                    <small class="form-text text-danger" *ngIf="contactEmail.errors?.minlength">
+                      Ce champ doit comporter au moins 5 caractères.
+                    </small>
+
+                    <small class="form-text text-danger" *ngIf="contactEmail.errors?.email"> Votre email est invalide. </small>
+                  </div>
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" *ngIf="!hideInfoMutuelle" style="margin-top: 2%">
+          <div class="card hauteur">
+            <div class="card-header header-list"><strong>Informations</strong> Mutuelle</div>
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-11">
+                  <!--  <div class="form-group">
+                      <label class="form-control-label" for="field_sigle">Sigle</label>
+                      <input type="text" class="form-control" name="sigle" id="field_sigle" [(ngModel)]="sigle" formControlName="sigle"  />
+                    </div>  -->
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_populationCible">Population Cible</label>
+                        <input
+                          type="number"
+                          class="form-control form-control-sm"
+                          name="populationCible"
+                          id="field_populationCible"
+                          formControlName="populationCible"
+                          [(ngModel)]="populationCible"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_populationTotale">Population Totale</label>
+                        <input
+                          type="number"
+                          class="form-control form-control-sm"
+                          name="populationTotale"
+                          id="field_populationTotale"
+                          [(ngModel)]="populationTotale"
+                          formControlName="populationTotale"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_dateAgrement">Date Agrement</label>
+                        <div class="input-group">
+                          <input
+                            id="field_dateAgrement"
+                            type="text"
+                            class="form-control form-control-sm"
+                            name="dateAgrement"
+                            ngbDatepicker
+                            #dateAgrementDp="ngbDatepicker"
+                            [(ngModel)]="dateAgrement"
+                            formControlName="dateAgrement"
+                          />
+                          <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateAgrementDp.toggle()">
+                              <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                            </button>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_numeroAgrement">Numéro Agrement</label>
+                        <input
+                          type="text"
+                          class="form-control form-control-sm"
+                          name="numeroAgrement"
+                          id="field_numeroAgrement"
+                          [(ngModel)]="numeroAgrement"
+                          formControlName="numeroAgrement"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_signature">Signature</label>
+                        <div>
+                          <div *ngIf="editForm.get('signature')?.value" class="form-text text-danger clearfix">
+                            <img
+                              src="{{
+                                'data:' + editForm.get('signatureContentType')!.value + ';base64,' + editForm.get('signature')!.value
+                              }}"
+                              width="200px"
+                              height="200px"
+                            />
+
+                            <a
+                              class="pull-left"
+                              (click)="openFichier(editForm.get('signature')!.value, editForm.get('signatureContentType')!.value)"
+                              >open</a
+                            ><br />
+                            <span class="pull-left"
+                              >{{ editForm.get('signatureContentType')!.value }}, {{ byteSize(editForm.get('signature')!.value) }}</span
+                            >
+                            <button
+                              type="button"
+                              (click)="editForm.patchValue({ signature: null }); editForm.patchValue({ signatureContentType: null })"
+                              class="btn btn-secondary btn-xs pull-right"
+                            >
+                              <fa-icon icon="times"></fa-icon>
+                            </button>
+                          </div>
+                          <input
+                            type="file"
+                            id="file_signature"
+                            data-cy="signature"
+                            (change)="setFileData($event, 'signature', false)"
+                            accept=".PNG, .JPG, .JPEG"
+                          />
+                        </div>
+                        <input
+                          type="hidden"
+                          class="form-control form-control-sm"
+                          name="signature"
+                          id="field_signature"
+                          data-cy="signature"
+                          [(ngModel)]="structure!.signature"
+                          formControlName="signature"
+                        />
+                        <input
+                          type="hidden"
+                          class="form-control form-control-sm"
+                          name="signatureContentType"
+                          id="field_signatureContentType"
+                          [(ngModel)]="structure!.signatureContentType"
+                          formControlName="signatureContentType"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-6"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer outer">
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </div>
+  </form>
+  <br /><br />
+  <hr />
+  <br />
+</div>

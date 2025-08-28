@@ -1,0 +1,44 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="serviceOffertConvention">
+      <h2 data-cy="serviceOffertConventionDetailsHeading"><span>Service Offert Convention</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ serviceOffertConvention.id }}</span>
+        </dd>
+        <dt><span>Convention</span></dt>
+        <dd>
+          <div *ngIf="serviceOffertConvention.convention">
+            <a [routerLink]="['/convention', serviceOffertConvention.convention?.id, 'view']">{{
+              serviceOffertConvention.convention?.id
+            }}</a>
+          </div>
+        </dd>
+        <dt><span>Paquet Soin Service Offert Id</span></dt>
+        <dd>
+          <div *ngIf="serviceOffertConvention.paquetSoinServiceOffertId">
+            <a [routerLink]="['/paquet-soin-service-offert', serviceOffertConvention.paquetSoinServiceOffertId?.id, 'view']">{{
+              serviceOffertConvention.paquetSoinServiceOffertId?.id
+            }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/service-offert-convention', serviceOffertConvention.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

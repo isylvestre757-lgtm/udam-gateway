@@ -1,0 +1,67 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page"> Natures d'Opérations</span>
+  </h2>
+  <jhi-alert></jhi-alert>
+  <br />
+  <div class="table-responsive" *ngIf="natureOperations">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="sens"><span>Sens</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="typeMoyenPaiement.code"><span>Type Moyen Paiement</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="comptePrincipal.id"><span>Compte Principal</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="compteSecondaire.id"><span>Compte Secondaire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let natureOperation of natureOperations; trackBy: trackId">
+          <td>{{ natureOperation.code }}</td>
+          <td>{{ natureOperation.libelle }}</td>
+          <td>{{ natureOperation.sens }}</td>
+          <td>
+            <div *ngIf="natureOperation.typeMoyenPaiement">
+              <!-- <a [routerLink]="['../type-moyen-paiement', natureOperation.typeMoyenPaiement?.id, 'view']">{{
+                natureOperation.typeMoyenPaiement?.libelle
+              }}</a> -->
+              {{ natureOperation.typeMoyenPaiement?.libelle }}
+            </div>
+          </td>
+          <td>
+            <div *ngIf="natureOperation.comptePrincipal">
+              <!-- <a [routerLink]="['../compte', natureOperation.comptePrincipal?.id, 'view']">{{ natureOperation.comptePrincipal?.numero }}</a> -->
+              {{ natureOperation.comptePrincipal?.numero }}
+            </div>
+          </td>
+          <td>
+            <div *ngIf="natureOperation.compteSecondaire">
+              <!-- <a [routerLink]="['../compte', natureOperation.compteSecondaire?.id, 'view']">{{
+                natureOperation.compteSecondaire?.numero
+              }}</a> -->
+              {{ natureOperation.compteSecondaire?.numero }}
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="natureOperations && natureOperations.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

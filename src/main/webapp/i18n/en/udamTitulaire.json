@@ -1,0 +1,16 @@
+{
+  "udamgatewayApp": {
+    "udamTitulaire": {
+      "home": {
+        "title": "Titulaires",
+        "refreshListLabel": "Refresh list",
+        "notFound": "No Titulaires found"
+      },
+      "detail": {
+        "title": "Titulaire"
+      },
+      "id": "ID",
+      "numero": "Numero"
+    }
+  }
+}

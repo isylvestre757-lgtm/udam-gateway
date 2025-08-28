@@ -1,0 +1,109 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <div>
+      <h2 id="jhi-adhesion-heading">
+        <span class="title-page"
+          >{{ this.title }} <strong>{{ infosMedicamentEligible?.medicament?.nomCommercial }}</strong>
+        </span>
+        <div class="float-right">
+          <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+            <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+          </button>
+
+          <button type="button" id="save-entity" (click)="save()" data-cy="entityCreateSaveButton" class="btn btn-primary">
+            <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+          </button>
+        </div>
+      </h2>
+    </div>
+
+    <br />
+
+    <div class="row">
+      <div class="col-sm-12 col-lg-6 col-md-12">
+        <div class="row justify-content-center">
+          <div class="col-10">
+            <div>
+              <!--  <div class="form-row">
+                      <label class="form-control-label" for="field_genre">Médicaments</label>
+                      <select
+                        class="form-control"
+                        name="medicamentId"
+                        *ngIf="medicamentEligible === undefined"
+                        id="field_medicamentId"
+                        [(ngModel)]="infosMedicamentEligible.medicamentId"
+                        required
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="
+                            medicamentOption.id === infosMedicamentEligible.medicamentId
+                              ? infosMedicamentEligible.medicamentId
+                              : medicamentOption.id
+                          "
+                          *ngFor="let medicamentOption of medicaments"
+                        >
+                          {{ medicamentOption.nomCommercial }}
+                        </option>
+                      </select>
+                     
+                 </div> -->
+
+              <div class="form-row">
+                <label class="form-control-label" for="field_genre">Médicaments</label>
+                <select
+                  *ngIf="medicamentEligible.id === undefined"
+                  class="form-control"
+                  name="medicament"
+                  id="field_medicament"
+                  [(ngModel)]="infosMedicamentEligible.medicament"
+                  required
+                >
+                  <option [ngValue]="null"></option>
+                  <option
+                    [ngValue]="
+                      medicamentOption === infosMedicamentEligible.medicament ? infosMedicamentEligible.medicament : medicamentOption
+                    "
+                    *ngFor="let medicamentOption of medicaments; trackBy: trackMedicamentById"
+                  >
+                    {{ medicamentOption.nomCommercial }}
+                  </option>
+                </select>
+                <input
+                  *ngIf="medicamentEligible.id !== undefined"
+                  class="form-control"
+                  id="field_typeFacturation"
+                  type="text"
+                  name="medicament"
+                  value="{{ infosMedicamentEligible.medicament?.nomCommercial }}"
+                  disabled
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-12 col-lg-6 col-md-12">
+        <div class="row justify-content-center">
+          <div class="col-10">
+            <div>
+              <div class="custom-control custom-switch">
+                <input
+                  type="checkbox"
+                  class="custom-control-input"
+                  name="eligible"
+                  id="field_eligible"
+                  [(ngModel)]="medicamentEligible.eligible"
+                />
+                <label class="custom-control-label" for="field_eligible">
+                  [cliquez sur ce bouton pour rendre ce médicament éligible]
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br />
+    </div>
+  </div>
+</div>

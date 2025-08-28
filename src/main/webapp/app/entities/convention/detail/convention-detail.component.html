@@ -1,0 +1,211 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <div *ngIf="convention">
+      <h2 data-cy="conventionDetailsHeading"><span class="title-page">Convention</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''">{{
+        successMessage
+      }}</ngb-alert>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card min-height">
+            <div class="card-header header-list"><strong>Informations: </strong> Convention</div>
+
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-8">
+                  <dl class="row-md jh-entity-details">
+                    <span style="font-weight: 700">Date Enregistrement : </span>&nbsp;&nbsp;
+                    <span>{{ convention.dateInsert?.format('DD/MM/YYYY') }}</span>
+                  </dl>
+
+                  <dl>
+                    <span style="font-weight: 700">Caution :</span> &nbsp;&nbsp;
+                    <span>{{ convention.caution?.toLocaleString('fr-FR') }} FCFA</span>
+                  </dl>
+                  <dl>
+                    <span style="font-weight: 700">Etat Convention : </span>&nbsp;&nbsp;
+
+                    <span *ngIf="convention.etat; else elseBlock" class="badge badge-success">ACTIVE </span>
+
+                    <ng-template #elseBlock><span class="badge badge-secondary">INACTIVE </span></ng-template>
+                  </dl>
+                  <dl>
+                    <span style="font-weight: 700">Denomination : </span>&nbsp;&nbsp;
+                    <span>{{ convention.denomination }}</span>
+                  </dl>
+
+                  <dl>
+                    <span style="font-weight: 700">Type facturation : </span>&nbsp;&nbsp;
+                    <span>{{ convention.typeFacturation }}</span>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card min-height">
+            <div class="card-header header-list"><strong>Informations: </strong> Localisation</div>
+
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-8">
+                  <dl
+                    class="row-md jh-entity-details"
+                    *ngIf="prestataireLocalisation !== undefined && prestataireLocalisation.region !== undefined"
+                  >
+                    <dl>
+                      <span style="font-weight: 700">Région :</span>&nbsp;&nbsp;
+                      <span>{{ prestataireLocalisation?.region?.libelle }}</span>
+                    </dl>
+                    <dl>
+                      <span style="font-weight: 700">Département :</span>&nbsp;&nbsp;
+                      <span>{{ prestataireLocalisation?.departement?.libelle }}</span>
+                    </dl>
+                    <dl>
+                      <span style="font-weight: 700">type prestataire :</span>&nbsp;&nbsp;
+                      <span>{{ prestataireLocalisation?.typePrestataire?.libelle }}</span>
+                    </dl>
+                    <dl>
+                      <span style="font-weight: 700">Prestataire :</span>&nbsp;&nbsp;
+                      <span>{{ prestataireLocalisation?.structure?.libelle }}</span>
+                    </dl>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br />
+      <div *ngIf="convention.typeFacturation == 'FORFAITAIRE'">
+        <dt><span>Liste des forfaits</span></dt>
+        <br />
+        <div class="table-responsive" *ngIf="conventionForfaits">
+          <table class="table table-striped">
+            <thead>
+              <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+                <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th jhiSortBy="montant"><span>Montant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th jhiSortBy="taux"><span>Taux</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th jhiSortBy="ticket_moderateur"><span>Ticket modérateur</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th jhiSortBy="tiers_payant"><span>Tiers payant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let conventionForfait of conventionForfaits">
+                <td>{{ conventionForfait?.code }}</td>
+                <td>{{ conventionForfait?.libelleForfait }}</td>
+                <td>{{ conventionForfait?.montant }}</td>
+                <td>{{ conventionForfait?.taux }}</td>
+                <td>{{ conventionForfait?.ticketModerateur }}</td>
+                <td>{{ conventionForfait?.tiersPayant }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="conventionForfaits && conventionForfaits.length > 0">
+          <div class="row justify-content-center">
+            <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+          </div>
+
+          <div class="row justify-content-center">
+            <ngb-pagination
+              [collectionSize]="totalItems"
+              [(page)]="ngbPaginationPage"
+              [pageSize]="itemsPerPage"
+              [maxSize]="5"
+              [rotate]="true"
+              [boundaryLinks]="true"
+              (pageChange)="loadPage($event)"
+            ></ngb-pagination>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="convention.typeFacturation == 'PARACTE'">
+        <dt><span>Liste des Paquets de bénéfices</span></dt>
+        <br />
+        <div class="table-responsive" *ngIf="conventionPaquetBens">
+          <table class="table table-striped">
+            <thead>
+              <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+                <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <!--  <th jhiSortBy="montant"><span>Montant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+              <th jhiSortBy="taux"><span>Taux</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+              <th jhiSortBy="ticket_moderateur"><span>Ticket modérateur</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+              <th jhiSortBy="tiers_payant"><span>Tiers payant</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let conventionPaquetBen of conventionPaquetBens">
+                <td>{{ conventionPaquetBen?.code }}</td>
+                <td>{{ conventionPaquetBen?.libellePaquetBen }}</td>
+                <!--  <td>{{ conventionPaquetBen?.montant }}</td>
+              <td>{{ conventionPaquetBen?.taux }}</td>
+              <td>{{ conventionPaquetBen?.ticketModerateur }}</td>
+              <td>{{ conventionPaquetBen?.tiersPayant }}</td> -->
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="conventionPaquetBens && conventionPaquetBens.length > 0">
+          <div class="row justify-content-center">
+            <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+          </div>
+
+          <div class="row justify-content-center">
+            <ngb-pagination
+              [collectionSize]="totalItems"
+              [(page)]="ngbPaginationPage"
+              [pageSize]="itemsPerPage"
+              [maxSize]="5"
+              [rotate]="true"
+              [boundaryLinks]="true"
+              (pageChange)="loadPage($event)"
+            ></ngb-pagination>
+          </div>
+        </div>
+        <hr />
+        <dt *ngIf="prestationExclue !== null && prestationExclue!.length > 0"><span>Liste des Prestations exclus</span></dt>
+        <br />
+
+        <div class="table-responsive" *ngIf="prestationExclue !== null && prestationExclue!.length > 0">
+          <table class="table table-striped">
+            <thead>
+              <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+                <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let prest of prestationExclue">
+                <td>{{ prest?.code }}</td>
+                <td>{{ prest?.libelle }}</td>
+                <!--  <td>{{ conventionPaquetBen?.montant }}</td>
+              <td>{{ conventionPaquetBen?.taux }}</td>
+              <td>{{ conventionPaquetBen?.ticketModerateur }}</td>
+              <td>{{ conventionPaquetBen?.tiersPayant }}</td> -->
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <button type="submit" (click)="previousState()" class="btn btn-secondary" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+
+      <button type="button" [routerLink]="['/convention', convention.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+      </button>
+    </div>
+  </div>
+</div>

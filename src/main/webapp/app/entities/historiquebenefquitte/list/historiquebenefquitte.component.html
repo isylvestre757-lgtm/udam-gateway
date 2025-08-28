@@ -1,0 +1,384 @@
+<div>
+  <!--  <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12 col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-1')">
+     BENEFICIAIRES SUSPENDUS
+  </button>
+  <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12 col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-2')">
+    BENEFICIAIRES BLOQUES
+  </button>
+  <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12 col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-3')">
+    BENEFICIAIRES EXCLUS
+  </button>
+
+  <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12 col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-4')">
+    BENEFICIAIRES DECEDES
+  </button>
+
+  <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12 col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-5')">
+    BENEFICIAIRES RADIES
+  </button>
+
+  <button class="btn btn-sm btn-outline-secondary mr-2 col-sm-12 col-lg-2 col-md-4 mt-2" (click)="acc.toggle('toggle-6')">
+    BENEFICIAIRES QUITTES
+  </button>-->
+  <hr />
+  <ngb-accordion #acc="ngbAccordion" class="palmares-tab">
+    <ngb-panel id="toggle-1" title="BENEFICIAIRES SUSPENDUS">
+      <ng-template ngbPanelContent>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <tbody>
+              <tr style="text-align: center; font-weight: bold">
+                <td><span>Bénéficiaire</span></td>
+                <td><span>Date Ajout</span></td>
+                <td><span> Adhésion</span></td>
+                <td><span>Début Cotisation</span></td>
+                <td><span>Fin Cotisation</span></td>
+                <!-- <td><span>Statut</span></td>-->
+              </tr>
+
+              <tr *ngFor="let benefSusp of benefSusps; trackBy: trackId" data-cy="entityTable">
+                <td align="left">{{ benefSusp.prenom }} {{ benefSusp.nom }}</td>
+                <td align="center">{{ benefSusp.dateInsert | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefSusp.adhesion?.denomination }}</td>
+                <td align="center">{{ benefSusp.adhesion?.dateDebutc | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefSusp.adhesion?.dateFinc | date: 'dd/MM/yyyy' }}</td>
+                <!-- <td>{{ benefSusp.etat }}</td>-->
+                <td class="text-right">
+                  <div class="btn-group">
+                    <button
+                      type="submit"
+                      [routerLink]="['/historique-benef', benefSusp.id, 'view']"
+                      class="btn btn-outline-info btn-sm"
+                      data-cy="entityDetailsButton"
+                      title="Details"
+                    >
+                      <fa-icon icon="list"></fa-icon>
+                      <span class="d-none d-md-inline"></span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!--  <div *ngIf="benefSusps && benefSusps.length > 0">
+          <div class="row justify-content-center">
+            <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+          </div>
+
+          <div class="row justify-content-center">
+            <ngb-pagination
+              [collectionSize]="totalItems"
+              [(page)]="ngbPaginationPage"
+              [pageSize]="itemsPerPage"
+              [maxSize]="5"
+              [rotate]="true"
+              [boundaryLinks]="true"
+              (pageChange)="loadPage($event)"
+            ></ngb-pagination>
+          </div>
+        </div>-->
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+  <ngb-accordion #acc="ngbAccordion" class="palmares-tab">
+    <ngb-panel id="toggle-2" title="BENEFICIAIRES BLOQUES">
+      <ng-template ngbPanelContent>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <tbody>
+              <tr style="text-align: center; font-weight: bold">
+                <td><span>Bénéficiaire</span></td>
+                <td><span>Date Ajout</span></td>
+                <td><span> Adhésion</span></td>
+                <td><span>Début Cotisation</span></td>
+                <td><span>Fin Cotisation</span></td>
+                <!--  <td><span>Statut</span></td>-->
+              </tr>
+
+              <tr *ngFor="let benefBloque of benefBloques; trackBy: trackId" data-cy="entityTable">
+                <td align="left">{{ benefBloque.prenom }} {{ benefBloque.nom }}</td>
+                <td align="center">{{ benefBloque.dateInsert | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefBloque.adhesion?.denomination }}</td>
+                <td align="center">{{ benefBloque.adhesion?.dateDebutc | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefBloque.adhesion?.dateFinc | date: 'dd/MM/yyyy' }}</td>
+                <!-- <td>{{ benefBloque.etat }}</td>-->
+                <td class="text-right">
+                  <div class="btn-group">
+                    <button
+                      type="submit"
+                      [routerLink]="['/historique-benef', benefBloque.id, 'view']"
+                      class="btn btn-outline-info btn-sm"
+                      data-cy="entityDetailsButton"
+                      title="Details"
+                    >
+                      <fa-icon icon="list"></fa-icon>
+                      <span class="d-none d-md-inline"></span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!--  <div *ngIf="benefSusps && benefSusps.length > 0">
+            <div class="row justify-content-center">
+              <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+            </div>
+
+            <div class="row justify-content-center">
+              <ngb-pagination
+                [collectionSize]="totalItems"
+                [(page)]="ngbPaginationPage"
+                [pageSize]="itemsPerPage"
+                [maxSize]="5"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                (pageChange)="loadPage($event)"
+              ></ngb-pagination>
+            </div>
+          </div>-->
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+  <ngb-accordion #acc="ngbAccordion" class="palmares-tab">
+    <ngb-panel id="toggle-3" title="BENEFICIAIRES EXCLUS">
+      <ng-template ngbPanelContent>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <tbody>
+              <tr style="text-align: center; font-weight: bold">
+                <td><span>Bénéficiaire</span></td>
+                <td><span>Date Ajout</span></td>
+                <td><span> Adhésion</span></td>
+                <td><span>Début Cotisation</span></td>
+                <td><span>Fin Cotisation</span></td>
+                <!--<td><span>Statut</span></td>-->
+              </tr>
+
+              <tr *ngFor="let benefExclu of benefExclus; trackBy: trackId" data-cy="entityTable">
+                <td align="left">{{ benefExclu.prenom }} {{ benefExclu.nom }}</td>
+                <td align="center">{{ benefExclu.dateInsert | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefExclu.adhesion?.denomination }}</td>
+                <td align="center">{{ benefExclu.adhesion?.dateDebutc | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefExclu.adhesion?.dateFinc | date: 'dd/MM/yyyy' }}</td>
+                <!--<td>{{ benefExclu.etat }}</td>-->
+                <td class="text-right">
+                  <div class="btn-group">
+                    <button
+                      type="submit"
+                      [routerLink]="['/historique-benef', benefExclu.id, 'view']"
+                      class="btn btn-outline-info btn-sm"
+                      data-cy="entityDetailsButton"
+                      title="Details"
+                    >
+                      <fa-icon icon="list"></fa-icon>
+                      <span class="d-none d-md-inline"></span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!--
+        <div *ngIf="benefSusps && benefSusps.length > 0">
+            <div class="row justify-content-center">
+              <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+            </div>
+            <div class="row justify-content-center">
+              <ngb-pagination
+                [collectionSize]="totalItems"
+                [(page)]="ngbPaginationPage"
+                [pageSize]="itemsPerPage"
+                [maxSize]="5"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                (pageChange)="loadPage($event)"
+              ></ngb-pagination>
+            </div>
+          </div>-->
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+  <ngb-accordion #acc="ngbAccordion" class="palmares-tab">
+    <ngb-panel id="toggle-4" title="BENEFICIAIRES DECEDES">
+      <ng-template ngbPanelContent>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <tbody>
+              <tr style="text-align: center; font-weight: bold">
+                <td><span>Bénéficiaire</span></td>
+                <td><span>Date Ajout</span></td>
+                <td><span> Adhésion</span></td>
+                <td><span>Début Cotisation</span></td>
+                <td><span>Fin Cotisation</span></td>
+                <!-- <td><span>Statut</span></td>-->
+              </tr>
+
+              <tr *ngFor="let benefDecede of benefDecedes; trackBy: trackId" data-cy="entityTable">
+                <td align="left">{{ benefDecede.prenom }} {{ benefDecede.nom }}</td>
+                <td align="center">{{ benefDecede.dateInsert | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefDecede.adhesion?.denomination }}</td>
+                <td align="center">{{ benefDecede.adhesion?.dateDebutc | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefDecede.adhesion?.dateFinc | date: 'dd/MM/yyyy' }}</td>
+                <!--  <td>{{ benefDecede.etat }}</td>-->
+                <td class="text-right">
+                  <div class="btn-group">
+                    <button
+                      type="submit"
+                      [routerLink]="['/historique-benef', benefDecede.id, 'view']"
+                      class="btn btn-outline-info btn-sm"
+                      data-cy="entityDetailsButton"
+                      title="Details"
+                    >
+                      <fa-icon icon="list"></fa-icon>
+                      <span class="d-none d-md-inline"></span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!--  <div *ngIf="benefSusps && benefSusps.length > 0">
+            <div class="row justify-content-center">
+              <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+            </div>
+
+            <div class="row justify-content-center">
+              <ngb-pagination
+                [collectionSize]="totalItems"
+                [(page)]="ngbPaginationPage"
+                [pageSize]="itemsPerPage"
+                [maxSize]="5"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                (pageChange)="loadPage($event)"
+              ></ngb-pagination>
+            </div>
+          </div>-->
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+  <ngb-accordion #acc="ngbAccordion" class="palmares-tab">
+    <ngb-panel id="toggle-5" title="BENEFICIAIRES RADIES">
+      <ng-template ngbPanelContent>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <tbody>
+              <tr style="text-align: center; font-weight: bold">
+                <td><span>Bénéficiaire</span></td>
+                <td><span>Date Ajout</span></td>
+                <td><span> Adhésion</span></td>
+                <td><span>Début Cotisation</span></td>
+                <td><span>Fin Cotisation</span></td>
+                <!--<td><span>Statut</span></td>-->
+              </tr>
+
+              <tr *ngFor="let benefRadie of benefRadies; trackBy: trackId" data-cy="entityTable">
+                <td align="left">{{ benefRadie.prenom }} {{ benefRadie.nom }}</td>
+                <td align="center">{{ benefRadie.dateInsert | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefRadie.adhesion?.denomination }}</td>
+                <td align="center">{{ benefRadie.adhesion?.dateDebutc | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefRadie.adhesion?.dateFinc | date: 'dd/MM/yyyy' }}</td>
+                <!--<td>{{ benefRadie.etat }}</td>-->
+                <td class="text-right">
+                  <div class="btn-group">
+                    <button
+                      type="submit"
+                      [routerLink]="['/historique-benef', benefRadie.id, 'view']"
+                      class="btn btn-outline-info btn-sm"
+                      data-cy="entityDetailsButton"
+                      title="Details"
+                    >
+                      <fa-icon icon="list"></fa-icon>
+                      <span class="d-none d-md-inline"></span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!--  <div *ngIf="benefSusps && benefSusps.length > 0">
+            <div class="row justify-content-center">
+              <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+            </div>
+
+            <div class="row justify-content-center">
+              <ngb-pagination
+                [collectionSize]="totalItems"
+                [(page)]="ngbPaginationPage"
+                [pageSize]="itemsPerPage"
+                [maxSize]="5"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                (pageChange)="loadPage($event)"
+              ></ngb-pagination>
+            </div>
+          </div>-->
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+  <ngb-accordion #acc="ngbAccordion" class="palmares-tab">
+    <ngb-panel id="toggle-6" title="BENEFICIAIRES QUITTES">
+      <ng-template ngbPanelContent>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <tbody>
+              <tr style="text-align: center; font-weight: bold">
+                <td><span>Bénéficiaire</span></td>
+                <td><span>Date Ajout</span></td>
+                <td><span> Adhésion</span></td>
+                <td><span>Début Cotisation</span></td>
+                <td><span>Fin Cotisation</span></td>
+                <!--  <td><span>Statut</span></td>-->
+              </tr>
+
+              <tr *ngFor="let benefQuitte of benefQuittes; trackBy: trackId" data-cy="entityTable">
+                <td align="left">{{ benefQuitte.prenom }} {{ benefQuitte.nom }}</td>
+                <td align="center">{{ benefQuitte.dateInsert | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefQuitte.adhesion?.denomination }}</td>
+                <td align="center">{{ benefQuitte.adhesion?.dateDebutc | date: 'dd/MM/yyyy' }}</td>
+                <td align="center">{{ benefQuitte.adhesion?.dateFinc | date: 'dd/MM/yyyy' }}</td>
+                <!-- <td align="center">{{ benefQuitte.etat }}</td>-->
+                <td class="text-right">
+                  <div class="btn-group">
+                    <button
+                      type="submit"
+                      [routerLink]="['/historique-benef', benefQuitte.id, 'view']"
+                      class="btn btn-outline-info btn-sm"
+                      data-cy="entityDetailsButton"
+                      title="Details"
+                    >
+                      <fa-icon icon="list"></fa-icon>
+                      <span class="d-none d-md-inline"></span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!--  <div *ngIf="benefSusps && benefSusps.length > 0">
+            <div class="row justify-content-center">
+              <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+            </div>
+
+            <div class="row justify-content-center">
+              <ngb-pagination
+                [collectionSize]="totalItems"
+                [(page)]="ngbPaginationPage"
+                [pageSize]="itemsPerPage"
+                [maxSize]="5"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                (pageChange)="loadPage($event)"
+              ></ngb-pagination>
+            </div>
+          </div>-->
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+</div>

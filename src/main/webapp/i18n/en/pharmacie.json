@@ -1,0 +1,30 @@
+{
+  "udamgatewayApp": {
+    "pharmacie": {
+      "home": {
+        "title": "Pharmacies",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Pharmacie",
+        "createOrEditLabel": "Create or edit a Pharmacie",
+        "notFound": "No Pharmacies found"
+      },
+      "created": "A new Pharmacie is created with identifier {{ param }}",
+      "updated": "A Pharmacie is updated with identifier {{ param }}",
+      "deleted": "A Pharmacie is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Pharmacie {{ id }}?"
+      },
+      "detail": {
+        "title": "Pharmacie"
+      },
+      "id": "ID",
+      "denomination": "Denomination",
+      "adresse": "Adresse",
+      "telephone": "Telephone",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update"
+    }
+  }
+}

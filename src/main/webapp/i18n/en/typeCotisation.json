@@ -1,0 +1,31 @@
+{
+  "udamgatewayApp": {
+    "typeCotisation": {
+      "home": {
+        "title": "Type Cotisations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Type Cotisation",
+        "createOrEditLabel": "Create or edit a Type Cotisation",
+        "notFound": "No Type Cotisations found"
+      },
+      "created": "A new Type Cotisation is created with identifier {{ param }}",
+      "updated": "A Type Cotisation is updated with identifier {{ param }}",
+      "deleted": "A Type Cotisation is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Type Cotisation {{ id }}?"
+      },
+      "detail": {
+        "title": "Type Cotisation"
+      },
+      "id": "ID",
+      "code": "Code",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update",
+      "intervalle": "Intervalle",
+      "option": "Option"
+    }
+  }
+}

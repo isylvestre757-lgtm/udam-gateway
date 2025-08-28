@@ -1,0 +1,10 @@
+{
+  "databaseType": "sql",
+  "fields": [],
+  "relationships": [],
+  "service": "no",
+  "readOnly": false,
+  "pagination": "pagination",
+  "name": "ExclusionService",
+  "changelogDate": "20211213095426"
+}

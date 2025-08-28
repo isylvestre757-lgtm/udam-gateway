@@ -1,0 +1,275 @@
+<div class="modal-header">
+  <span class="modal-title">
+    Paiement droits d'adhésions {{adhesionsGroupe?.adhesionType}} {{adhesionsGroupe?.denomination}} adheré le
+    {{adhesionsGroupe?.dateAdhesion | date: 'dd/MM/yyyy'}}
+  </span>
+  <button type="button" class="close" aria-label="Close" (click)="close()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+<form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-block" style="margin: 0.5%; padding: 0.5%">
+            <div class="row justify-content-center" [hidden]="montantApayer !== 0">
+              <div class="col-11">
+                <div>
+                  <br />
+                  <table style="width: 100%">
+                    <tr>
+                      <td style="width: 30%">
+                        <div class="row">
+                          <label class="col-sm-2 col-form-label" for="field_montant">Montant</label>
+                          <div class="col-sm-9">
+                            <input
+                              type="text"
+                              class="form-control"
+                              name="montant"
+                              formControlName="montant"
+                              id="field_montant"
+                              data-cy="montant"
+                              [(ngModel)]="montantApayer"
+                              readonly
+                            />
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="3"></td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="row justify-content-center" [hidden]="montantApayer === 0">
+              <div class="col-12">
+                <div class="row" style="margin-top: 1%; margin-bottom: 2%">
+                  <div class="col-6">
+                    <div class="input-group">
+                      <label class="col-form-label" for="field_dateOperation">Date Opération</label>
+                      &nbsp;&nbsp;
+                      <input
+                        id="field_dateOperation"
+                        formControlName="dateOperation"
+                        data-cy="dateOperation"
+                        type="text"
+                        class="form-control"
+                        name="dateOperation"
+                        ngbDatepicker
+                        #dateOperationDp="ngbDatepicker"
+                        [(ngModel)]="dateOperation"
+                        required
+                      />
+                      <span class="input-group-append">
+                        <button type="button" class="btn btn-secondary" (click)="dateOperationDp.toggle()">
+                          <fa-icon icon="calendar-alt"></fa-icon>
+                        </button>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="input-group">
+                      <label class="col-form-label" for="field_natureOperation">Nature Opération</label>
+                      &nbsp;&nbsp;
+                      <select
+                        class="form-control"
+                        id="field_natureOperation"
+                        name="natureOperation"
+                        [(ngModel)]="operation.natureOperation"
+                        formControlName="natureOperation"
+                        data-cy="natureOperation"
+                        (change)="getComptesByNatureOperation(operation?.natureOperation)"
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="natureOperationOption.id === operation?.natureOperation?.id ? operation?.natureOperation : natureOperationOption"
+                          *ngFor="let natureOperationOption of natureoperationsFiltres; trackBy: trackNatureOperationById"
+                        >
+                          {{natureOperationOption.code}} - {{natureOperationOption.libelle}}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="row" style="margin-top: 2%; margin-bottom: 2%">
+                  <div class="col-6 input-group" [hidden]="operation.typeMoyenPaiement?.code !== 'BC'">
+                    <label class="form-control-label" for="field_moyenPaiement_BC">Banque ou Caisse</label>
+                    &nbsp;&nbsp;
+                    <select
+                      class="form-control"
+                      id="field_moyenPaiement_BC"
+                      name="moyenPaiement_BC"
+                      formControlName="caisseOrBank"
+                      (change)="getMoyenPaiement()"
+                      [required]="operation.typeMoyenPaiement?.code === 'BC'"
+                    >
+                      <option [ngValue]="null"></option>
+                      <option
+                        [ngValue]="caisseOrBankOption.id === caisseOrBank?.id ? caisseOrBank : caisseOrBankOption"
+                        *ngFor="let caisseOrBankOption of caisseOrBanks;"
+                      >
+                        {{caisseOrBankOption.libelle}}
+                      </option>
+                    </select>
+                  </div>
+                  <div class="col-6 input-group" [hidden]="operation.typeMoyenPaiement?.code !== 'C'">
+                    <label class="form-control-label" for="field_moyenPaiement_C">Caisse</label>
+                    &nbsp;&nbsp;
+                    <select
+                      (change)="getJournalCaisse()"
+                      class="form-control"
+                      id="field_moyenPaiement_C"
+                      name="moyenPaiement_C"
+                      formControlName="moyenPaiementId"
+                      [required]="operation.typeMoyenPaiement?.code === 'C'"
+                    >
+                      <option [ngValue]="null"></option>
+                      <option
+                        [ngValue]="caisseOption.id === operation.moyenPaiementId ? operation.moyenPaiementId : caisseOption.id"
+                        *ngFor="let caisseOption of caissesFiltresStruct; trackBy: trackCaisseById"
+                      >
+                        {{caisseOption.denomination}}
+                      </option>
+                    </select>
+                  </div>
+                  <div class="col-6 input-group" [hidden]="operation.typeMoyenPaiement?.code !== 'B'">
+                    <label class="form-control-label" for="field_moyenPaiement_B">Banque</label>
+                    &nbsp;&nbsp;
+                    <select
+                      (change)="getJournalBanque()"
+                      class="form-control"
+                      id="field_moyenPaiement_B"
+                      name="moyenPaiement_B"
+                      formControlName="moyenPaiementId"
+                      [required]="operation.typeMoyenPaiement?.code === 'B'"
+                    >
+                      <option [ngValue]="null"></option>
+                      <option
+                        [ngValue]="compteBancaireOption.id === operation.moyenPaiementId ? operation.moyenPaiementId : compteBancaireOption.id"
+                        *ngFor="let compteBancaireOption of comptesbancaireFiltresStruct; trackBy: trackCompteBancaireById"
+                      >
+                        {{compteBancaireOption.intituleCompte}}
+                      </option>
+                    </select>
+                  </div>
+                  <div class="col-6 input-group">
+                    <label class="col-form-label" for="field_libelle">Libellé Opération</label>
+                    &nbsp;&nbsp;
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="libelle"
+                      formControlName="libelle"
+                      id="field_libelle"
+                      data-cy="libelle"
+                      [(ngModel)]="libelleAdhesion"
+                      readonly
+                    />
+                  </div>
+                </div>
+
+                <div class="row" style="margin-top: 2%; margin-bottom: 2%">
+                  <div class="col-6 input-group">
+                    <label class="col-form-label" for="field_typePiece">Type Pièce</label>
+                    &nbsp;&nbsp;
+                    <select
+                      class="form-control"
+                      name="typePiece"
+                      id="field_typePiece"
+                      data-cy="typePiece"
+                      formControlName="typePiece"
+                      [(ngModel)]="operation.typePiece"
+                      required
+                    >
+                      <option [ngValue]="null"></option>
+                      <option
+                        [ngValue]="typePieceOption.id === typePiece?.id ? typePiece : typePieceOption"
+                        *ngFor="let typePieceOption of typepieces; trackBy: trackTypePieceById"
+                      >
+                        {{typePieceOption.libelle}}
+                      </option>
+                    </select>
+                  </div>
+                  <div class="col-6 input-group">
+                    <label class="col-form-label" for="field_numeroPiece">N° Pièce</label>
+                    &nbsp;&nbsp;
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="numeroPiece"
+                      formControlName="numeroPiece"
+                      id="field_numeroPiece"
+                      data-cy="numeroPiece"
+                      [(ngModel)]="operation.numeroPiece"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="row" style="margin-top: 2%; margin-bottom: 1%">
+                  <div class="col-6 input-group">
+                    <label class="col-form-label" for="field_montant">Montant</label>
+                    &nbsp;&nbsp;
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="montant"
+                      formControlName="montant"
+                      id="field_montant"
+                      data-cy="montant"
+                      [(ngModel)]="montantApayer"
+                      readonly
+                    />
+                  </div>
+                  <div class="col-6 input-group">
+                    <label class="col-form-label" for="field_typeBeneficiaire">Type Beneficiaire</label>
+                    &nbsp;&nbsp;
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="typeBeneficiaire"
+                      formControlName="typeBeneficiaire"
+                      id="field_typeBeneficiaire"
+                      data-cy="typeBeneficiaire"
+                      [(ngModel)]="typeBeneficiaire"
+                      readonly
+                    />
+
+                    <!--  <select
+                            class="form-control"
+                            id="field_typeBeneficiaire"
+                            name="typeBeneficiaire"
+                            data-cy="typeBeneficiaire"
+                            formControlName="typeBeneficiaire"
+                            readonly
+                          >-->
+                    <!-- <option [ngValue]="null"></option> -->
+                    <!-- <option
+                              *ngFor="let tb of typeBeneficiaires"
+                              [ngValue]="typeBeneficiaire?.id === tb.id? typeBeneficiaire : tb"
+                              [selected]="typeBeneficiaire"
+                            >
+                              {{typeBeneficiaire}}
+                            </option>-->
+                    <!-- <option [ngValue]="natureOperationOption.id === operation.typeBeneficiaire?.id ? operation.natureOperation : natureOperationOption" *ngFor="let natureOperationOption of natureoperationsFiltres; trackBy: trackNatureOperationById">{{natureOperationOption.code}} - {{natureOperationOption.libelle}}</option> -->
+                    <!--  </select> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <br />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="close()">Annuler</button>
+    <button type="submit" class="btn btn-outline-info" [hidden]="montantApayer == 0" [disabled]="editForm.invalid || isSaving ">
+      Enregistrer
+    </button>
+    <button type="submit" class="btn btn-outline-info" [hidden]="montantApayer !== 0">Enregistrer</button>
+  </div>
+</form>

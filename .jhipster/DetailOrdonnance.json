@@ -1,0 +1,49 @@
+{
+  "name": "DetailOrdonnance",
+  "fields": [
+    {
+      "fieldName": "pososlogie",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "nbrMecicament",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "userInsertId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "userUpdateId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "dateInsert",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "dateUpdate",
+      "fieldType": "Instant"
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipType": "many-to-one",
+      "otherEntityName": "ordonnance",
+      "otherEntityRelationshipName": "detailOrdonnance",
+      "relationshipName": "ordonnance"
+    }
+  ],
+  "entityTableName": "detail_ordonnance",
+  "dto": "no",
+  "pagination": "pagination",
+  "service": "no",
+  "jpaMetamodelFiltering": false,
+  "fluentMethods": true,
+  "readOnly": false,
+  "embedded": false,
+  "applications": ["udamgateway"],
+  "skipServer": true,
+  "databaseType": "sql",
+  "changelogDate": "20211018095905"
+}

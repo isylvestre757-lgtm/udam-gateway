@@ -1,0 +1,35 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+        <div class="container">
+          <div class="panel panel-primary coin">
+            <div class="panel-body">
+              <h3 class="text-on-pannel text-primary"><strong class="text-uppercase"> Choisir Type Plan Comptable </strong></h3>
+              <div id="navcontainer" [ngClass]="{ 'list-group-item': true }">
+                <tr *ngFor="let tpc of typeplancomptables">
+                  <td>
+                    <input type="radio" [disabled]="isSaving" id="field_radiotpc{{ tpc.code }}" name="radiotpc" (change)="tpcchoisi(tpc)" />
+                    {{ tpc.code }}
+                    {{ tpc.libelle }}
+                  </td>
+                </tr>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br />
+        <br />
+      </div>
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+        <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+          <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="prestataireSoin">
+      <h2 data-cy="prestataireSoinDetailsHeading">
+        <span jhiTranslate="udamgatewayApp.prestataireSoin.detail.title">Prestataire Soin</span>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.nom">Nom</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.nom }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.prenom">Prenom</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.prenom }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.email">Email</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.email }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.telephone">Telephone</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.telephone }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.adresse">Adresse</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.adresse }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.structureId">Structure Id</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.structureId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ prestataireSoin.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.prestataireSoin.profilPrestatire">Profil Prestatire</span></dt>
+        <dd>
+          <div *ngIf="prestataireSoin.profilPrestatire">
+            <a [routerLink]="['/profil-prestataire', prestataireSoin.profilPrestatire?.id, 'view']">{{
+              prestataireSoin.profilPrestatire?.id
+            }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/prestataire-soin', prestataireSoin.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

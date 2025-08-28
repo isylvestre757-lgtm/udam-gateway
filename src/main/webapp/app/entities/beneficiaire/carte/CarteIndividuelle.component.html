@@ -1,0 +1,179 @@
+<!--  Carte individuelle -->
+<div class="modal-large">
+  <br /><br />
+  <div class="modal-header viewPdf" style="background-color: white; margin: 30px">
+    <button class="btn btn-danger btn-sm hide-first-page" data-dismiss="modal" type="button" (click)="close()">
+      <span class="d-none d-md-inline">Fermer</span>
+    </button>
+
+    <button class="btn btn-outline-info btn-sm" aria-label="Imprimer" data-dismiss="modal" type="button" (click)="onDownloadClick($event)">
+      <fa-icon [icon]="'save'" placeholder="Imprimer"></fa-icon>
+      <span class="d-none d-md-inline">Imprimer</span>
+    </button>
+  </div>
+
+  <div class="justify-content-center">
+    <div>
+      <div class="container agent-container">
+        <div class="row justify-content-center">
+          <div class="col-11">
+            <div #contentPrint class="row" style="font-size: 15px">
+              <div
+                class="col-md-6 card"
+                style="
+                  display: block;
+                  visibility: visible;
+                  height: 270px;
+                  width: 100%;
+                  background-image: url('../../../../content/images/bande.png');
+                  background-size: cover;
+                  opacity: 100;
+                  border: 1.5px solid #009e60;
+                  border-radius: 3px;
+                "
+              >
+                <div class="row">
+                  <div class="col-md-3" style="margin-top: 1px; padding-right: 0.2%">
+                    <img src="../../../content/images/Logo sans fond.png" width="118px" style="float: right; border: none; height: 57px" />
+                  </div>
+                  <div class="col-md-7" style="text-align: center; padding-left: 1%">
+                    <strong class="font-carte" style="font-size: 58%; font-weight: bold">
+                      <b>REPUBLIQUE DU SENEGAL </b><br />
+                      <b> COUVERTURE SANITAIRE UNIVERSELLE</b> </strong
+                    ><br /><br />
+                    <div>
+                      <strong class="letter-spacing font-carte"><b style="font-size: 12px">CARTE&nbsp; ASSURE</b></strong>
+                    </div>
+                  </div>
+                  <div class="col-md-2" style="margin-top: 1%">
+                    <img src="../../../content/images/flag.png" width="60px" style="height: 50px; border: none; margin-top: 1%" />
+                  </div>
+                </div>
+
+                <div class="container" style="margin-bottom: 2.5%; margin-right: 1%">
+                  <strong class="letter-spacing font-carte" style="font-style: normal; font-weight: bold; font-size: 12px"
+                    >Assureur :
+                  </strong>
+                  <span style="font-style: normal; font-weight: normal; font-size: 13px"> {{ udam }} </span><br />
+                  <strong class="letter-spacing font-carte" style="font-style: normal; font-weight: bold; font-size: 12px">
+                    Code Assuré : </strong
+                  ><span style="font-style: normal; font-weight: normal; font-size: 13px">{{ beneficiaire?.code }} </span>
+                </div>
+
+                <div class="row container" style="margin-right: 1%">
+                  <div class="col-md-3" *ngIf="beneficiaire?.numeroCsu == null">
+                    <img
+                      src="data:{{ beneficiaire?.photoContentType }};base64,{{ beneficiaire?.photo }}"
+                      style="width: 100px; height: 100px; border-radius: 18px"
+                    />
+                  </div>
+                  <div class="col-md-3" *ngIf="beneficiaire?.numeroCsu != null">
+                    <img
+                      [src]="'https://www.dgas-sn.org:9130/photo/' + beneficiaire?.photo"
+                      style="width: 100px; height: 100px; border-radius: 18px"
+                    />
+                  </div>
+                  <div class="col-md-9" style="padding-top: 1%; padding-left: 5%">
+                    <div>
+                      <strong class="letter-spacing" style="font-style: normal; font-weight: bold; font-size: 12px"
+                        >Prénom(s) et Nom :</strong
+                      >
+                      {{ beneficiaire?.prenom }}
+                      {{ beneficiaire?.nom }}
+                    </div>
+                    <div>
+                      <strong class="letter-spacing" style="font-style: normal; font-weight: bold; font-size: 12px"
+                        >Date de Naissance :</strong
+                      >
+                      {{ beneficiaire?.dateNaissance | date: 'dd/MM/YYYY' }}
+                    </div>
+                    <div>
+                      <strong class="letter-spacing" style="font-style: normal; font-weight: bold; font-size: 12px"
+                        >Lieu de Naissance :</strong
+                      >
+                      {{ beneficiaire?.lieuNaissance }}
+                    </div>
+                    <div>
+                      <strong class="letter-spacing" style="font-style: normal; font-weight: bold; font-size: 12px">Téléphone :</strong>
+                      {{ beneficiaire?.telephone }}
+                    </div>
+                  </div>
+
+                  <div style="height: 100px"></div>
+                </div>
+              </div>
+              <div
+                class="col-md-6 card"
+                *ngIf="beneficiaire?.dateDebutc !== null || beneficiaire?.dateFinc !== null"
+                style="
+                  display: block;
+                  visibility: visible;
+                  height: 270px;
+                  background-image: url('../../../../content/images/bande.png');
+                  background-size: cover;
+                  opacity: 100;
+                  border: 1.5px solid #009e60;
+                  border-radius: 3px;
+                "
+              >
+                <div class="row">
+                  <div class="col-md-3" style="margin-top: 1px; padding-right: 0.2%">
+                    <img src="../../../content/images/Logo sans fond.png" width="118px" style="float: right; border: none; height: 57px" />
+                  </div>
+                  <div class="col-md-7" style="text-align: center; padding-right: 10%">
+                    <strong
+                      ><b style="font-size: 10px"
+                        >REPUBLIQUE DU SENEGAL
+                        <br />
+                        Un Peuple - Un But - Une foi</b
+                      ></strong
+                    >
+                  </div>
+                  <div class="col-md-2" style="margin-top: 1%">
+                    <img src="../../../content/images/flag.png" width="60px" style="float: right; height: 50px; border: none" />
+                  </div>
+                </div>
+
+                <div class="container" style="margin-top: 1.5%">
+                  <div style="white-space: normal">
+                    <strong
+                      ><b style="font-size: 10px; font-weight: bold; margin-right: 20px">
+                        <div>
+                          <strong style="font-style: normal; font-weight: bold; font-size: 12px"> Code Assuré : </strong
+                          ><span style="font-style: normal; font-weight: normal; font-size: 13px">{{ beneficiaire.code }} </span><br />
+                        </div>
+                        <span style="word-wrap: break-word">
+                          Cette carte permet d'avoir accès au réseau de prestation de soins dans le cadre du programme de la SEN-CSU
+                        </span>
+                      </b></strong
+                    >
+                  </div>
+                </div>
+
+                <div class="row justify-content-center">
+                  <div class="col-md-4" style="margin-left: 10%; margin-top: 0.5%">
+                    <img [src]="beneficiaireQrUrl" alt="QR Code" style="width: 100px; height: 100px" />
+                  </div>
+                </div>
+                <div style="white-space: nowrap; text-align: center; margin-top: 1%">
+                  <strong
+                    ><b style="font-size: 10px; font-weight: bold; margin-right: 20px">
+                      <strong class="letter-spacing" style="font-style: normal; font-weight: bold; font-size: 12px"
+                        >Période Couverture :
+                      </strong>
+                      <span style="font-style: normal; font-weight: normal; font-size: 13px">
+                        DU <strong>{{ beneficiaire.dateDebutc | date: 'dd/MM/YYYY' }}</strong> AU
+                        <strong>{{ beneficiaire.dateFinc | date: 'dd/MM/YYYY' }}</strong> </span
+                      ><br /> </b
+                  ></strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <br />
+    </div>
+  </div>
+</div>

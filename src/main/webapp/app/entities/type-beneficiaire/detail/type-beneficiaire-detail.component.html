@@ -1,0 +1,144 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <div *ngIf="typeBeneficiaire">
+      <h2 data-cy="typeBeneficiaireDetailsHeading">
+        <span class="title-page"
+          >Détail du type de bénéficiaire :
+          <strong>{{ typeBeneficiaire.libelle }}</strong>
+        </span>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''"
+        >{{ successMessage }}
+      </ngb-alert>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card min-height">
+            <div class="card-header header-list">
+              <strong>Informations: {{ typeBeneficiaire.libelle }}</strong>
+            </div>
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-11">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                      <div class="row" style="margin-top: 1%; margin-bottom: 1%">
+                        <div class="col-md-5">
+                          <span style="font-weight: 700; margin-left: 0.5%">Catégorie: </span>&nbsp;&nbsp;
+
+                          <span>{{ typeBeneficiaire.categorieTB?.libelle }}</span>
+                        </div>
+                        <div class="col-md-4">
+                          <span style="font-weight: 700; margin-left: 0.5%">Code:</span>&nbsp;&nbsp;
+
+                          <span>{{ typeBeneficiaire.code }}</span>
+                        </div>
+                        <div class="col-md-3">
+                          <span style="font-weight: 700; margin-left: 0.5%">Libellé:</span>&nbsp;&nbsp;
+                          <span>{{ typeBeneficiaire.libelle }}</span>
+                        </div>
+                      </div>
+                    </li>
+
+                    <li class="list-group-item">
+                      <div class="row" style="margin-top: 1%; margin-bottom: 1%">
+                        <div class="col-md-5">
+                          <span style="font-weight: 700; margin-left: 0.5">Paquet de bénéfice: </span>&nbsp;&nbsp;
+                          <span>{{ typeBeneficiaire.paquetSoin?.libelle }}</span>
+                        </div>
+                        <div class="col-md-4">
+                          <span style="font-weight: 700; margin-left: 0.5%">Montant droit d'adhésion: </span>
+
+                          &nbsp;&nbsp;<span>{{ typeBeneficiaire.montantDroitAdhesion?.toLocaleString('fr-FR') }}</span>
+                        </div>
+                        <div class="col-md-3">
+                          <span style="font-weight: 700; margin-left: 0.5%">Montant cotisation: </span> &nbsp;&nbsp;
+
+                          <span>{{ typeBeneficiaire.montantCotisation?.toLocaleString('fr-FR') }}</span>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <!-- <div class="col-6">
+                  <table class="row-md jh-entity-details">
+                    <tr>
+                      <td><dt>Genre:</dt></td>
+                      <td>
+                        <span>{{ typeBeneficiaire.genre }}</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <dt><span>Age:</span></dt>
+                      </td>
+                      <td>
+                        <span>{{ typeBeneficiaire.age }}</span>
+                      </td>
+                    </tr>
+                  </table>
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br />
+      <!--  <dt><span>Liste des forfaits</span></dt>
+      <br />
+      <div class="table-responsive" *ngIf="typeBeneficiaireForfaits">
+        <table class="table table-striped">
+          <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+              <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+              <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+              <th jhiSortBy="montant"><span>Montant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+              <th jhiSortBy="taux"><span>Taux</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+              <th jhiSortBy="ticket_moderateur"><span>Ticket modérateur</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+              <th jhiSortBy="tiers_payant"><span>Tiers payant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let typeBeneficiaireForfait of typeBeneficiaireForfaits">
+              <td>{{ typeBeneficiaireForfait?.code }}</td>
+              <td>{{ typeBeneficiaireForfait?.libelleForfait }}</td>
+              <td>{{ typeBeneficiaireForfait?.montant }}</td>
+              <td>{{ typeBeneficiaireForfait?.taux }}</td>
+              <td>{{ typeBeneficiaireForfait?.ticketModerateur }}</td>
+              <td>{{ typeBeneficiaireForfait?.tiersPayant }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="typeBeneficiaireForfaits && typeBeneficiaireForfaits.length > 0">
+        <div class="row justify-content-center">
+          <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+        </div>
+
+        <div class="row justify-content-center">
+          <ngb-pagination
+            [collectionSize]="totalItems"
+            [(page)]="ngbPaginationPage"
+            [pageSize]="itemsPerPage"
+            [maxSize]="5"
+            [rotate]="true"
+            [boundaryLinks]="true"
+            (pageChange)="loadPage($event)"
+          ></ngb-pagination>
+        </div>
+      </div>-->
+
+      <button type="submit" (click)="previousState()" class="btn btn-secondary" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+
+      <button type="button" [routerLink]="['/type-beneficiaire', typeBeneficiaire?.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+      </button>
+    </div>
+  </div>
+</div>

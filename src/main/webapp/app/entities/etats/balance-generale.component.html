@@ -1,0 +1,109 @@
+<div id="TabBalanceGenerale" #TabBalanceGenerale>
+  <!-- <h2 id="page-heading">
+        <span>Compte Résultat Allegé</span>
+    </h2> -->
+  <div class="table" >
+    <table id="balance-generale" class="table table-sm" >
+      <thead>
+        <tr>
+          <th colspan="6">
+            <h4><a>BALANCE GENERALE</a></h4>
+          </th>
+          <th style="visibility:hidden; border-right: hidden; border-bottom: hidden; border-top: hidden;"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="text-align: center; vertical-align: middle; font-size: 18px; font-weight: bold">
+          <td rowspan="2">
+            <br />
+            N° Comptes.
+          </td>
+          <td rowspan="2">
+            <br />
+            Intitulés
+          </td>
+          <td colspan="2">Mouvements de l'exercice</td>
+          <td colspan="2">Solde à la clôture de l'exercice</td>
+          
+          <td style="visibility:hidden; border-right: hidden; border-bottom: hidden;"></td>
+        </tr>
+        <tr>
+          <td>Débit</td>
+          <td>Crédit</td>
+          <td>Débiteur</td>
+          <td>Créditeur</td>
+          <td style="visibility:hidden; border-right: hidden; border-bottom: hidden;"></td>
+        </tr>
+        <!-- <tr>
+                <td>101</td>
+                <td>Droit d'adhésion</td>
+                <td>0</td>
+                <td>10.000</td>
+                <td>0</td>
+                <td>10.000</td>
+            </tr>  -->
+
+        <tr *ngFor="let balGen of balanceGenerales" style="border-bottom: hidden">
+          <td style="text-align: center">{{ balGen?.compte?.numero }}</td>
+          <td>{{ balGen?.compte?.libelle }}</td>
+          <td class="text-right">{{ balGen?.montantTotalDebitN?.toLocaleString('fr-FR') }}</td>
+          <td class="text-right">{{ balGen?.montantTotalCreditN?.toLocaleString('fr-FR') }}</td>
+          <td class="text-right">{{ balGen?.montantTotalDebitNmoins1?.toLocaleString('fr-FR') }}</td>
+          <td class="text-right">{{ balGen?.montantTotalCreditNmoins1?.toLocaleString('fr-FR') }}</td>
+          
+          <td style="visibility:hidden; border-right: hidden; border-bottom: hidden;"></td>
+        </tr>
+
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          
+          <td style="visibility:hidden; border-right: hidden; border-bottom: hidden;"></td>
+        </tr>
+
+        <tr style="text-align: center; vertical-align: middle; font-size: 18px; font-weight: bold">
+          <td colspan="2">TOTAL</td>
+          <td class="text-right">{{ montantDebitExoN?.toLocaleString('fr-FR') }}</td>
+          <td class="text-right">{{ montantCreditExoN?.toLocaleString('fr-FR') }}</td>
+          <td class="text-right">{{ montantDebitExoNmoins1?.toLocaleString('fr-FR') }}</td>
+          <td class="text-right">{{ montantCreditExoNmoins1?.toLocaleString('fr-FR') }}</td>
+          
+          <td style="visibility:hidden; border-right: hidden; border-bottom: hidden;"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div>
+    <br>
+  </div>
+  
+</div>
+
+
+<div>
+  <button
+    type="submit"
+    class="btn btn-primary"
+    data-cy="entityDetailsButton"
+    style="float: right; margin-right: 1em"
+    (click)="printDiv('TabBalanceGenerale')">
+    <span class="d-none d-md-inline">IMPRIMER</span>
+  </button>
+
+    <button
+      type="submit"
+      class="btn btn-success"
+      data-cy="entityDetailsButton"
+      style="float: right; margin-right: 2em"
+      (click)="fireEvent()"
+    >
+      <span class="d-none d-md-inline">EXPORTER</span>
+    </button>
+  <br /><br />
+</div>

@@ -1,0 +1,153 @@
+<div>
+  <h2 id="page-heading" data-cy="ConventionHeading">
+    <span class="title-page">Conventions</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadPage()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Raffraîchir</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-convention"
+        [routerLink]="['/convention/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Nouveau </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert></jhi-alert>
+  <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''">{{
+    successMessage
+  }}</ngb-alert>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-block">
+          <div class="row justify-content-start">
+            <div class="col-11" style="margin-left: 2%">
+              <br />
+              <div class="input-group" id="adv-search">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="motCles"
+                  id="field_motCles"
+                  [(ngModel)]="motCles"
+                  placeholder="Dénomination, Prestataire"
+                />
+                <div class="input-group-btn">
+                  <div class="btn-group" role="group">
+                    <button type="button" title="rechercher" class="btn btn-secondary" (click)="recherche()">
+                      <fa-icon [icon]="'search'"></fa-icon>
+                    </button>
+                  </div>
+
+                  <div class="btn-group" role="group">
+                    <button type="button" title="effacer" class="btn btn-danger" (click)="effacer()">
+                      <fa-icon [icon]="'times'"></fa-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <br />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="conventions?.length === 0">
+    <span>Aucune convention trouvée.</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="conventions && conventions.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="dateEnregistrement"><span>Date Enregistrement</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="denomination"><span>Dénomination</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="caution"><span>Caution/pré paiement </span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="etatConvention"><span>Etat Convention</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="prestataireId"><span>Prestataire</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let convention of conventions; trackBy: trackId" data-cy="entityTable">
+          <td>{{ convention.dateInsert?.format('DD/MM/YYYY') }}</td>
+          <td>{{ convention.denomination }}</td>
+          <td>{{ convention.caution?.toLocaleString('fr-FR') }}</td>
+          <td>
+            <div *ngIf="convention.etat; else elseBlock">
+              <span class="badge badge-success">ACTIVE </span>
+            </div>
+            <ng-template #elseBlock><span class="badge badge-secondary">INACTIVE </span></ng-template>
+          </td>
+
+          <td>{{ convention.libellePrestataire }}</td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/convention', convention.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Afficher Convention"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/convention', convention.id, 'edit']"
+                class="btn btn-outline-primary btn-sm"
+                data-cy="entityEditButton"
+                title="Modifier"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <!-- <button
+                type="submit"
+                (click)="delete(convention)"
+                class="btn btn-outline-danger btn-sm"
+                data-cy="entityDeleteButton"
+                title="Supprimer"
+              >
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button> -->
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="conventions && conventions.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

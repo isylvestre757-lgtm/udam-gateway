@@ -1,0 +1,156 @@
+<div class="row justify-content-center">
+  <div class="col-8 card">
+    <div *ngIf="beneficiaire">
+      <div>
+        <strong
+          ><span> [ {{ beneficiaire.prenom }} {{ beneficiaire.nom }} ]</span>
+        </strong>
+        <button
+          *ngIf="this.structure?.signature !== null && beneficiaire?.typeBeneficiaire?.photo !== null"
+          type="submit"
+          [disabled]="beneficiaire.photo == null"
+          (click)="downloadPdffLogo()"
+          class="btn btn-outline-primary fa fa-eye"
+          data-cy="entityDetailsBackButton"
+        ></button>
+
+        <button
+          *ngIf="this.structure?.signature == null && beneficiaire?.typeBeneficiaire?.photo !== null"
+          type="submit"
+          [disabled]="beneficiaire.photo == null"
+          (click)="downloadPdffLogosansSign()"
+          class="btn btn-outline-primary fa fa-eye"
+          data-cy="entityDetailsBackButton"
+        ></button>
+
+        <button
+          *ngIf="this.structure?.signature == null && beneficiaire?.typeBeneficiaire?.photo == null"
+          type="submit"
+          [disabled]="beneficiaire.photo == null"
+          (click)="downloadPdffsansSign()"
+          class="btn btn-outline-primary fa fa-eye"
+          data-cy="entityDetailsBackButton"
+        ></button>
+
+        <button
+          *ngIf="this.structure?.signature !== null && beneficiaire?.typeBeneficiaire?.photo === null"
+          type="submit"
+          [disabled]="beneficiaire.photo == null"
+          (click)="downloadPdff()"
+          class="btn btn-outline-primary fa fa-eye"
+          data-cy="entityDetailsBackButton"
+        ></button>
+
+        <button
+          type="submit"
+          (click)="previousState()"
+          class="btn btn-info"
+          data-cy="entityDetailsBackButton"
+          style="background-color: #fc856c; float: right"
+        >
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+        </button>
+      </div>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <div class="card-block">
+        <div class="card-block" id="content" #content>
+          <span class="col-sm-6 justify-content-center" style="text-align: right"> Carte du Bénéficiaire </span>
+          <br />
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6"></span></dt>
+              <dd>
+                <img
+                  src="data:{{ beneficiaire?.photoContentType }};base64,{{ beneficiaire?.photo }}"
+                  style="width: 100px; height: 100px; border-radius: 35px"
+                />
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Prénom & Nom : </span></dt>
+              <span style="text-align: center">{{ beneficiaire.prenom }} {{ beneficiaire.nom }}</span>
+            </div>
+          </div>
+          <hr />
+          <div class="w-100"></div>
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Code Bénéficiaire : </span></dt>
+              <dd>
+                <span style="text-align: center">{{ beneficiaire.code }}</span>
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Date/Lieu de Naissance : </span></dt>
+              <dd>
+                <span style="text-align: center"
+                  >{{ beneficiaire.dateNaissance | date: 'dd/MM/yyyy' }} à {{ beneficiaire.lieuNaissance }}</span
+                >
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="w-100"></div>
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Telephone : </span></dt>
+              <dd>
+                <span style="text-align: center">{{ beneficiaire.telephone }}</span>
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="w-100"></div>
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Adresse : </span></dt>
+              <dd>
+                <span>{{ beneficiaire.adresse }}</span>
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Etat : </span></dt>
+              <dd>
+                <span>{{ beneficiaire.etat }}</span>
+              </dd>
+            </div>
+          </div>
+          <div class="row" [hidden]="beneficiaire.sexe == 'MASCULIN'">
+            <div class="col row">
+              <dt><span class="col-sm-6">Femme Enceinte : </span></dt>
+              <dd>
+                <div *ngIf="beneficiaire?.enceinte == true; else elseBlock">
+                  <span class="badge badge-success">Oui </span>
+                </div>
+                <ng-template #elseBlock><span class="badge badge-secondary">Non </span></ng-template>
+              </dd>
+            </div>
+          </div>
+          <hr />
+          <br />
+          <ul style="float: right">
+            Cachet et Signature
+          </ul>
+        </div>
+        <!-- <button type="button" [routerLink]="['/beneficiaire', beneficiaire.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+      </button>-->
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+{
+  "name": "DetailVisite",
+  "fields": [],
+  "relationships": [
+    {
+      "relationshipType": "many-to-one",
+      "otherEntityName": "visite",
+      "otherEntityRelationshipName": "detailVisite",
+      "relationshipName": "visite"
+    }
+  ],
+  "entityTableName": "detail_visite",
+  "dto": "no",
+  "pagination": "pagination",
+  "service": "no",
+  "jpaMetamodelFiltering": false,
+  "fluentMethods": true,
+  "readOnly": false,
+  "embedded": false,
+  "applications": ["udamgateway"],
+  "skipServer": true,
+  "databaseType": "sql",
+  "changelogDate": "20211018101005"
+}

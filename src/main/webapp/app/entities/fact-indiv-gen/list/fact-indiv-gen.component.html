@@ -1,0 +1,196 @@
+<div>
+  <div class="col-md-11">
+    <h4><span class="title-page">Factures individuelles générées</span></h4>
+  </div>
+  <div class="row" style="border: 1px solid #dad3d1; margin-top: 0.5%; margin-bottom: 1%; padding-top: 1%; border-radius: 2%">
+    <div class="col-md-6" *ngIf="userInfo?.codeRoleMetier !== 'ASSUREURCSU'">
+      <div class="input-group mb-4">
+        <div class="input-group-prepend">
+          <span class="input-group-text">Numéro</span>
+        </div>
+        <input type="text" class="form-control" name="numberSearched" [(ngModel)]="numberSearched" required />
+      </div>
+    </div>
+
+    <div class="col-md-11" *ngIf="userInfo?.codeRoleMetier === 'ASSUREURCSU'">
+      <div class="row">
+        <div class="col-6">
+          <div class="input-group mb-4">
+            <div class="input-group-prepend">
+              <span class="input-group-text">Localisation</span>
+            </div>
+            <select type="text" class="form-control" name="numberSearched" [(ngModel)]="localisationSearched">
+              <option [ngValue]="null"></option>
+              <option [ngValue]="region.id" *ngFor="let region of regions">{{ region.libelle }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="input-group mb-4">
+            <div class="input-group-prepend">
+              <span class="input-group-text">Type Structure</span>
+            </div>
+            <select type="text" class="form-control" name="numberSearched" [(ngModel)]="typeStructureSearched">
+              <option [ngValue]="null"></option>
+              <option [ngValue]="typeStructure.id" *ngFor="let typeStructure of typeStructures">{{ typeStructure.libelle }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-6">
+          <div class="input-group mb-4">
+            <div class="input-group-prepend">
+              <span class="input-group-text">Numéro</span>
+            </div>
+            <input type="text" class="form-control" name="numberSearched" [(ngModel)]="numberSearched" required />
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="input-group mb-4">
+            <div class="input-group-prepend">
+              <span class="input-group-text">Date Facture</span>
+            </div>
+            <input type="date" class="form-control" name="numberSearched" [(ngModel)]="dateFactureSearched" required />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <button type="submit" class="btn btn-danger btn-md" (click)="clear()">
+        <fa-icon [icon]="'times'"></fa-icon>
+        <span class="d-none d-md-inline">Effacer</span>
+      </button>
+      <button type="submit" class="btn btn-info btn-md" (click)="searchFactureGlobale()">
+        <fa-icon [icon]="'search'"></fa-icon>
+        <span class="d-none d-md-inline">Rechercher</span>
+      </button>
+    </div>
+  </div>
+  <br />
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div
+    class="alert alert-warning"
+    id="no-result"
+    *ngIf="factIndivGens?.length === 0 && (!factureIndivRecherchee || factureIndivRecherchee?.length === 0)"
+  >
+    <span>Aucune facture individuelle générée trouvée</span>
+  </div>
+
+  <!-- <div class="table-responsive" id="entities" *ngIf="factIndivGens && factIndivGens.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading"> -->
+  <div class="table-responsive" *ngIf="factIndivGens?.length !== 0">
+    <table class="table table-striped table-bordered">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="numero"><span>Numéro</span></th>
+          <th scope="col" jhiSortBy="montant"><span>Montant</span></th>
+          <th scope="col" jhiSortBy="tiquet"><span>Ticket Modérateur</span></th>
+          <th scope="col" jhiSortBy="tiers"><span>Tiers Payant</span></th>
+          <!-- <th scope="col" jhiSortBy="beneficiaire"><span>Bénéficiaire</span></th> -->
+          <!-- <th scope="col" jhiSortBy="assureur"><span>Assureur</span></th> -->
+          <th scope="col" jhiSortBy="service"><span>Service Traitant</span></th>
+          <!-- poit de prestation=assure   <th scope="col" jhiSortBy="point"><span>Point de prestation</span></th> -->
+          <th scope="col" jhiSortBy="nature"><span>Nature Facture</span></th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let fig of factIndivGens; trackBy: trackId">
+          <td>{{ fig.numero }}</td>
+          <td class="text-center">{{ fig.montant?.toLocaleString('fr-FR') }}</td>
+          <td class="text-center">{{ fig.ticketModerateur?.toLocaleString('fr-FR') }}</td>
+          <td class="text-center">{{ fig.tiersPayant?.toLocaleString('fr-FR') }}</td>
+          <!-- <td>{{ beneficiaire?.nom }} {{ beneficiaire?.prenom }}</td>-->
+          <!--   <td>{{fig.assureur}}</td> -->
+          <td>{{ fig.serviceTraitant }}</td>
+          <!--    <td>{{ fig.pointPrestationId }}</td> -->
+          <td>{{ fig.natureFacture }}</td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/fact-indiv-gen', fig.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Détail Facture Individuelle générée"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-responsive table-bordered" *ngIf="factureIndivRecherchee?.length !== 0">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="numero"><span>Numéro</span></th>
+          <th scope="col" jhiSortBy="montant"><span>Montant</span></th>
+          <th scope="col" jhiSortBy="tiquet"><span>Ticket Modérateur</span></th>
+          <th scope="col" jhiSortBy="tiers"><span>Tiers Payant</span></th>
+          <!-- <th scope="col" jhiSortBy="beneficiaire"><span>Bénéficiaire</span></th> -->
+          <!-- <th scope="col" jhiSortBy="assureur"><span>Assureur</span></th> -->
+          <th scope="col" jhiSortBy="service"><span>Service Traitant</span></th>
+          <!-- poit de prestation=assure   <th scope="col" jhiSortBy="point"><span>Point de prestation</span></th> -->
+          <th scope="col" jhiSortBy="nature"><span>Nature Facture</span></th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let fig of factureIndivRecherchee">
+          <td>{{ fig.numero }}</td>
+          <td class="text-center">{{ fig.montant?.toLocaleString('fr-FR') }}</td>
+          <td class="text-center">{{ fig.ticketModerateur?.toLocaleString('fr-FR') }}</td>
+          <td class="text-center">{{ fig.tiersPayant?.toLocaleString('fr-FR') }}</td>
+          <!--  <td>{{ beneficiaire?.nom }} {{ beneficiaire?.prenom }}</td> -->
+          <!--   <td>{{fig.assureur}}</td> -->
+          <td>{{ fig.serviceTraitant }}</td>
+          <!--    <td>{{ fig.pointPrestationId }}</td> -->
+          <td>{{ fig.natureFacture }}</td>
+
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/fact-indiv-gen', fig.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Détail Facture Individuelle générée"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="factIndivGens && factIndivGens.length">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

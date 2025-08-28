@@ -1,0 +1,29 @@
+{
+  "udamgatewayApp": {
+    "profilPrestataire": {
+      "home": {
+        "title": "Profil Prestataires",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Profil Prestataire",
+        "createOrEditLabel": "Create or edit a Profil Prestataire",
+        "notFound": "No Profil Prestataires found"
+      },
+      "created": "A new Profil Prestataire is created with identifier {{ param }}",
+      "updated": "A Profil Prestataire is updated with identifier {{ param }}",
+      "deleted": "A Profil Prestataire is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Profil Prestataire {{ id }}?"
+      },
+      "detail": {
+        "title": "Profil Prestataire"
+      },
+      "id": "ID",
+      "libelle": "Libelle",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update"
+    }
+  }
+}

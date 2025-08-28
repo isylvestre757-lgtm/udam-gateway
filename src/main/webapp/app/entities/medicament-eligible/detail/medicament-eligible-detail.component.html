@@ -1,0 +1,52 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="medicamentEligible">
+      <h2 data-cy="medicamentEligibleDetailsHeading">
+        <span class="title-page">Medicament Eligible</span>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>Nom commercial</span></dt>
+        <dd>
+          <span>{{ medicamentEligible.medicament?.nomCommercial }}</span>
+        </dd>
+      </dl>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>DCI</span></dt>
+        <dd>
+          <span>{{ medicamentEligible.medicament?.dci }}</span>
+        </dd>
+      </dl>
+
+      <dl>
+        <dt><span>dosage</span></dt>
+        <dd>
+          <span>{{ medicamentEligible.medicament?.dosage }}</span>
+        </dd>
+      </dl>
+
+      <dl>
+        <dt><span>Eligible</span></dt>
+        <div *ngIf="medicamentEligible.eligible; else elseBlock">
+          <span class="badge badge-success">Oui </span>
+        </div>
+        <ng-template #elseBlock><span class="badge badge-secondary">Non </span></ng-template>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+
+      <button type="button" [routerLink]="['/medicament-eligible', medicamentEligible.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+      </button>
+    </div>
+  </div>
+</div>

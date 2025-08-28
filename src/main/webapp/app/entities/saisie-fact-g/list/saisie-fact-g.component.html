@@ -1,0 +1,246 @@
+<div>
+  <h2 id="page-heading" data-cy="SaisieFactGHeading">
+    <span class="title-page">Factures globales</span>
+
+    <div class="d-flex justify-content-end">
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-saisie-fact-g"
+        [routerLink]="['/saisie-fact-g/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Creer une nouvelle facture globale </span>
+      </button>
+    </div>
+  </h2>
+  <br />
+
+  <div>
+    <ul>
+      <div class="paction">
+        <ul class="triplet">
+          <li class="col-sm-12 col-lg-4 col-md-4">
+            <div class="row" *ngIf="userInfo?.codeRoleMetier !== 'SR'">
+              <div class="col-25 lib">
+                <label for="field_region">Région</label>
+              </div>
+              <div class="col-60">
+                <select
+                  id="field_region"
+                  name="region"
+                  [(ngModel)]="regionId"
+                  (change)="getPrestataireByRegionAndTypeStructure(typeStructureId, regionId)"
+                >
+                  <option [ngValue]="null"></option>
+                  <option [ngValue]="region.id" *ngFor="let region of regions">{{ region.libelle }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row" *ngIf="userInfo?.codeRoleMetier === 'SR'">
+              <div class="col-25 lib">
+                <label for="field_region">Departement</label>
+              </div>
+              <div class="col-60">
+                <select
+                  id="field_region"
+                  name="region"
+                  [(ngModel)]="departementId"
+                  (change)="getPrestataireByDepartementAndTypeStructure(typeStructureId, departementId)"
+                >
+                  <option [ngValue]="null"></option>
+                  <option [ngValue]="departement.id" *ngFor="let departement of departements">{{ departement.libelle }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-25 lib">
+                <label for="field_typeStructure">Type Structure</label>
+              </div>
+              <div class="col-60">
+                <select
+                  id="field_typeStructure"
+                  name="typeStructure"
+                  [(ngModel)]="typeStructureId"
+                  (change)="getPrestataireByRegionAndTypeStructure(typeStructureId, regionId)"
+                >
+                  <option [ngValue]="null"></option>
+                  <option [ngValue]="typeStructure.id" *ngFor="let typeStructure of typeStructures">{{ typeStructure.libelle }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-25 lib">
+                <label for="field_prestataire">Prestataire</label>
+              </div>
+              <div class="col-60">
+                <select id="field_prestataire" name="prestataire" [(ngModel)]="prestataireId">
+                  <option [ngValue]="null"></option>
+                  <option [ngValue]="prestataire.id" *ngFor="let prestataire of prestataires">{{ prestataire.structure?.libelle }}</option>
+                </select>
+              </div>
+            </div>
+          </li>
+
+          <li class="col-sm-12 col-lg-4 col-md-4">
+            <div class="row">
+              <div class="col-25 lib">
+                <label for="field_dateDebut">Date Début</label>
+              </div>
+              <div class="col-60">
+                <input type="date" class="form-control" name="start" [(ngModel)]="fromDate" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-25 lib">
+                <label for="field_dateDebut">Date Fin</label>
+              </div>
+              <div class="col-60">
+                <input type="date" class="form-control" name="end" [(ngModel)]="toDate" />
+              </div>
+            </div>
+          </li>
+          <li class="col-sm-12 col-lg-4 col-md-4">
+            <div class="row">
+              <div class="col-30 lib">
+                <label for="field_prestataire">Montant inférieur</label>
+              </div>
+              <div class="col-60">
+                <input type="number" name="montantInferieur" id="field_montantInferieur" maxlength="15" [(ngModel)]="montantInferieur" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-30 lib">
+                <label for="field_prestataire">Montant supérieur</label>
+              </div>
+              <div class="col-60">
+                <input type="number" name="montantSuperieur" id="field_montantSuperieur" maxlength="15" [(ngModel)]="montantSuperieur" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-30">
+                <button type="button" id="jh-create-entity" class="btn btn-danger" (click)="clear()">
+                  <fa-icon [icon]="'times'"></fa-icon>
+                  <span> Effacer </span>
+                </button>
+              </div>
+              <div class="col-60" style="text-align: right">
+                <button type="button" id="jh-create-entity" class="btn btn-secondary" (click)="searchFactureGlobale()">
+                  <fa-icon [icon]="'search'"></fa-icon>
+                  <span> Lancer la recherche </span>
+                </button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </ul>
+  </div>
+
+  <jhi-alert></jhi-alert>
+  <br />
+
+  <div class="table-responsive" *ngIf="factureGlobalesRecherchees">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="loadAll.bind(this)">
+          <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <th jhiSortBy="numero"><span>Numéro</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="numero"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <!-- <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <th jhiSortBy="dateDebut"><span>Période</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <!-- <th jhiSortBy="dateFin"><span>Date de Fin</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <th jhiSortBy="prestataireId" style="width: 20%"><span>Prestataire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="montant"><span>Montant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="etat"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let factureGlobale of factureGlobalesRecherchees; trackBy: trackId">
+          <td>{{ factureGlobale.numero }}</td>
+          <td>{{ factureGlobale.code }}</td>
+          <td>Du {{ factureGlobale.dateDebut | date: 'dd/MM/yyyy' }} au {{ factureGlobale.dateFin | date: 'dd/MM/yyyy' }}</td>
+
+          <td>{{ factureGlobale?.prestataire?.structure?.libelle }}</td>
+
+          <td class="text-right">{{ factureGlobale.montant?.toLocaleString('fr-FR') }}</td>
+          <td>
+            <div *ngIf="factureGlobale.etat === 'SAISIE'">
+              <span class="badge badge-warning">{{ factureGlobale.etat }} </span>
+            </div>
+          </td>
+
+          <td class="text-right">
+            <div class="btn-group">
+              <button (click)="import(factureGlobale)" class="btn btn-outline-info btn-sm" data-cy="entityDetailsButton" title="Importer">
+                <fa-icon icon="save"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button
+                [routerLink]="['/saisie-fact-g', factureGlobale.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Details"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/saisie-fact-g', factureGlobale.id, 'edit']"
+                class="btn btn-outline-primary btn-sm"
+                data-cy="entityEditButton"
+                title="Modifier"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!--  <div *ngIf="factureGlobales && factureGlobales.length">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage(page)"
+      ></ngb-pagination>
+    </div>
+  </div> -->
+
+  <div *ngIf="factureGlobales && factureGlobales.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadAll($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

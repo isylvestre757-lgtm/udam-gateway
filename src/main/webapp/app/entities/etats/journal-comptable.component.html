@@ -1,0 +1,137 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Journal Comptable</span>
+  </h2>
+  <jhi-alert></jhi-alert>
+  <div class="container">
+    <div class="panel panel-primary coin">
+      <div class="panel-body">
+        <h5 class="text-on-pannel text-primary"><strong class="text-uppercase"> Choisir Période </strong></h5>
+
+        <div id="navcontainer" [ngClass]="{ 'list-group-item': true }">
+          <br />
+          <div class="row">
+            <div class="col-md-7">
+              <!-- <h4>Période</h4> -->
+              <div class="input-group mb-4">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">Date début</span>
+                </div>
+                <input type="date" class="form-control" name="dateDebut" [(ngModel)]="dateDebut" required />
+
+                <div class="input-group-append">
+                  <span class="input-group-text">Date fin</span>
+                </div>
+                <input type="date" class="form-control" name="dateFin" [(ngModel)]="dateFin" required />
+              </div>
+            </div>
+            <div class="col-md-4">
+              <!-- <h4>Factures globales</h4> -->
+              <button type="submit" class="btn btn-info btn-md" (click)="recherche()">
+                <fa-icon [icon]="'search'"></fa-icon>
+                <span class="d-none d-md-inline">Rechercher</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <br />
+
+  <div id="TabJournal" #TabJournal>
+    <div>
+      <h5>
+        <span
+          >Journal Comptable du <b> {{ datePipe.transform(dateDebut, 'dd/MM/yyyy') }}</b> au
+          <b>{{ datePipe.transform(dateFin, 'dd/MM/yyyy') }} </b></span
+        >
+      </h5>
+    </div>
+    <br />
+    <div class="table-responsive">
+      <table id="journal-comptable" class="table table-striped">
+        <thead>
+          <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse">
+            <!-- [callback]="transition.bind(this)" -->
+            <th jhiSortBy="libelleOperation"><span>Libellé Opérations</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="dateInsert"><span>Date</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelleLot"><span>Libellé Lot</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="numeroCompte"><span>Numéro Compte</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelleCompte"><span>Libellé Compte</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="debit"><span>Débit</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="credit"><span>Crédit</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody *ngFor="let etat of etats">
+          <tr *ngFor="let journalComptable of etat.compteEcriture; let i = index">
+            <td *ngIf="i === 0" [attr.rowspan]="etat?.compteEcriture?.length">{{ etat?.libelleOperation }}</td>
+            <td *ngIf="i === 0" [attr.rowspan]="etat?.compteEcriture?.length">
+              {{ datePipe.transform(etat?.dateInsert?.toString(), 'dd-MM-yyyy') }}
+            </td>
+            <td>{{ journalComptable?.lotLibelle }}</td>
+            <td>{{ journalComptable?.compteNumero }}</td>
+            <td>{{ journalComptable?.compteLibelle }}</td>
+            <td class="text-right">{{ journalComptable?.debit }}</td>
+            <td class="text-right">{{ journalComptable?.credit }}</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+              <div id="content">
+                <h5>
+                  <a><label class="form-control-label">TOTAL : </label></a>
+                </h5>
+              </div>
+            </td>
+            <td>
+              <div class="text-right" id="content">
+                <h5>
+                  <a
+                    ><label class="form-control-label">{{ totalDebit?.toLocaleString('fr-FR') }}</label></a
+                  >
+                </h5>
+              </div>
+            </td>
+            <td>
+              <div class="text-right" id="content">
+                <h5>
+                  <a
+                    ><label class="form-control-label">{{ totalCredit?.toLocaleString('fr-FR') }} </label></a
+                  >
+                </h5>
+              </div>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <br />
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn-primary" data-cy="entityDetailsButton" style="float: right" (click)="printDiv('TabJournal')">
+      <span class="d-none d-md-inline">IMPRIMER</span>
+    </button>
+
+    <button
+      type="submit"
+      class="btn btn-success"
+      data-cy="entityDetailsButton"
+      style="float: right; margin-right: 2em"
+      (click)="fireEvent()"
+    >
+      <span class="d-none d-md-inline">EXPORTER</span>
+    </button>
+    <br /><br />
+  </div>
+</div>

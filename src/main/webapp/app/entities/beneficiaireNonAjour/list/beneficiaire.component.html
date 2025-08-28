@@ -1,0 +1,144 @@
+<div>
+  <h2 id="page-heading" data-cy="BeneficiaireHeading">
+    <span class="title-page">Registre des cotisations</span>
+
+    <div class="d-flex justify-content-end">
+      <button type="submit" (click)="previousState()" class="btn btn-secondary" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+      &nbsp;
+      <button class="btn btn-info mr-2" (click)="reload()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Rafraichir </span>
+      </button>
+    </div>
+  </h2>
+  <jhi-alert-error></jhi-alert-error>
+  <jhi-alert></jhi-alert>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-block">
+          <div class="row justify-content-center">
+            <div class="col-10">
+              <div class="row" style="margin-bottom: 2%">
+                <div class="col-8">
+                  <label class="col-sm-8 col-form-label" for="field_code">Mot clés</label>
+
+                  <input type="text" class="form-control" name="code" id="field_code"
+                    placeholder="Nom, Prénom, Code, Numéro Piéce......" [(ngModel)]="motCles" />
+                </div>
+                <!-- <div class="col-md-3">
+                  <label>Type assureur</label>
+                  <select class="form-control form-control-sm" [(ngModel)]="typeAssureurSelectionne">
+                    <option value="" disabled selected>-- Sélectionner --</option>
+                    <option *ngFor="let typeAssureur of typeAssureurList" [value]="typeAssureur.id">
+                      {{ typeAssureur.libelle }}
+                    </option>
+                  </select>
+                </div> -->
+                <div class="col-4" style="padding-top: 4%">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="recherche()">
+                      <fa-icon icon="search"></fa-icon>
+                      <span class="d-none d-md-inline">Recherche</span>
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" (click)="effacerRecherche()">
+                      <fa-icon icon="times"></fa-icon>
+                      <span class="d-none d-md-inline">Effacer</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row justify-content-end" style="margin-right: 0.5%; margin-bottom: 0.5%">
+    <div class="input-group-btn float-right" data-cy="AdhesionHeading">
+      <div class="btn-group" role="group">
+        <button type="button" class="btn btn-lg btn-success" (click)="exportBeneficiaireAjour()"
+          [disabled]="clickExport">
+          <span>Export</span>
+          <fa-icon [icon]="'save'"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="beneficiairesList!.length <= 0">
+    <div class="row">
+      <div class="col-md-11 justify-content-center">
+        <div class="alerts" role="alert">
+          <div>
+            <ngb-alert type="danger">
+              <pre [innerHTML]="errorsMsg"></pre>
+            </ngb-alert>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="table-responsive table-container2" id="entities"
+    *ngIf="beneficiairesList && beneficiairesList.length > 0">
+    <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading" id="excel-table">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending">
+          <th scope="col" jhiSortBy="code">
+            <span>Code Bénéficiaire</span>
+          </th>
+          <th scope="col" jhiSortBy="nom">
+            <span>Nom</span>
+          </th>
+          <th scope="col" jhiSortBy="nom">
+            <span>Type bénéficiaire</span>
+          </th>
+          <th scope="col" jhiSortBy="nom">
+            <span>Sexe</span>
+          </th>
+          <th scope="col" jhiSortBy="nom">
+            <span>Cotisation acquise</span>
+          </th>
+
+          <th scope="col" jhiSortBy="sexe">
+            <span>Periode cotisation</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let beneficiaire of beneficiairesList; let i = index; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <strong>{{ beneficiaire.codeBenef }}</strong>
+          </td>
+          <td>
+            <strong>{{ beneficiaire.nom }} {{ beneficiaire.prenom }}</strong>
+          </td>
+          <td>
+            <strong>{{ beneficiaire.typeBeneficiaire }}</strong>
+          </td>
+          <td>
+            <strong>{{ beneficiaire.sexe }}</strong>
+          </td>
+          <td>
+            <strong>{{ beneficiaire.montantAdhesion }}</strong>
+          </td>
+          <td style="text-align: center">
+            <span style="text-align: center">{{ beneficiaire.dateDebut | date: 'dd/MM/yyyy' }} &nbsp;- &nbsp; {{
+              beneficiaire.dateFin | date: 'dd/MM/yyyy' }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="beneficiairesList && beneficiairesList.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination [collectionSize]="totalItems" [(page)]="ngbPaginationPage" [pageSize]="itemsPerPage" [maxSize]="5"
+        [rotate]="true" [boundaryLinks]="true" (pageChange)="loadAllAjour($event)"></ngb-pagination>
+    </div>
+  </div>
+</div>

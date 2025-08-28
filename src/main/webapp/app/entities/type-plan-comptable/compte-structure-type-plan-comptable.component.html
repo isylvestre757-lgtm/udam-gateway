@@ -1,0 +1,146 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <h2>
+      <span
+        >Visualisation du Plan Comptable pour
+        <span
+          >[<b>{{ typePlanComptable?.code }}</b
+          >]</span
+        >
+      </span>
+    </h2>
+
+    <!-- <div class="float-right">
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour </span>
+      </button>
+      <button type="button" id="save-entity" [disabled]="rtpcForm.form.invalid || isSaving" class="btn btn-primary" (click)="save()">
+        <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+      </button>
+    </div> -->
+
+    <br />
+    <br />
+    <jhi-alert></jhi-alert>
+    <div>
+      <div style="overflow-y: scroll; height: 300px; margin-bottom: 20px; border: 1px slategray solid; border-radius: 5px">
+        <div class="table-responsive" *ngIf="comptesTPCRegime">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th *ngIf="comptesAssureurs && comptesAssureurs.length === 0">
+                  <input type="checkbox" [(ngModel)]="allIsChecked" (change)="addAll()" />
+                </th>
+                <th *ngIf="comptesAssureurs && comptesAssureurs.length > 0"></th>
+                <th><span>Numéro</span></th>
+                <th><span>Libellé</span></th>
+                <th><span>Feuille</span></th>
+                <th><span>Type compte</span></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let cptReg of comptesTPCRegime">
+                <td><input type="checkbox" [(ngModel)]="cptReg.isChecked" (change)="add(cptReg)" /></td>
+                <td>{{ cptReg?.compte?.numero }}</td>
+                <td style="font-weight: bold">{{ cptReg?.compte?.libelle }}</td>
+                <td>
+                  <div *ngIf="cptReg?.compte?.feuille; else elseBlock">
+                    <span class="badge badge-success">OUI </span>
+                  </div>
+                  <ng-template #elseBlock><span class="badge badge-danger">NON </span></ng-template>
+                </td>
+                <td>{{ cptReg?.compte?.typeCompte?.libelle }}</td>
+
+                <td class="text-right">
+                  <div class="btn-group flex-btn-group-container">
+                    <button
+                      type="submit"
+                      [disabled]="cptReg?.compte?.feuille"
+                      [routerLink]="['/type-plan-comptable/compte-add-assureur', cptReg?.compte?.id, 'edit']"
+                      class="btn btn-outline-primary btn-sm"
+                    >
+                      <fa-icon [icon]="'eye'"></fa-icon>
+                      <span class="d-none d-md-inline">Ajouter</span>
+                    </button>
+
+                    <button type="submit" [disabled]="cptReg?.compte?.categorieCompte?.code !== 'ASSUREUR'" class="btn btn-primary btn-sm">
+                      <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                      <span class="d-none d-md-inline">Modifier</span>
+                    </button>
+                    <button
+                      type="submit"
+                      [disabled]="cptReg?.compte?.categorieCompte?.code !== 'ASSUREUR'"
+                      replaceUrl="true"
+                      queryParamsHandling="merge"
+                      class="btn btn-danger btn-sm"
+                    >
+                      <fa-icon [icon]="'times'"></fa-icon>
+                      <span class="d-none d-md-inline">Supprimer</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr *ngFor="let cptAss of comptesAssureurs">
+                <td><input type="checkbox" [(ngModel)]="cptAss.isChecked" /></td>
+                <td>{{ cptAss?.compte?.numero }}</td>
+                <td>{{ cptAss?.compte?.libelle }}</td>
+                <td>
+                  <div *ngIf="cptAss.estFeuille; else elseBlock">
+                    <span class="badge badge-success">OUI </span>
+                  </div>
+                  <ng-template #elseBlock><span class="badge badge-danger">NON </span></ng-template>
+                </td>
+                <td>{{ cptAss?.compte?.typeCompte?.libelle }}</td>
+                <td class="text-right">
+                  <div class="btn-group flex-btn-group-container">
+                    <button
+                      type="submit"
+                      [disabled]="cptAss.estFeuille"
+                      [routerLink]="['/type-plan-comptable/compte-add-assureur', cptAss?.compte?.id, 'edit']"
+                      class="btn btn-outline-primary btn-sm"
+                    >
+                      <fa-icon [icon]="'eye'"></fa-icon>
+                      <span class="d-none d-md-inline">Ajouter</span>
+                    </button>
+
+                    <button
+                      type="submit"
+                      [routerLink]="['/type-plan-comptable/compte-update-assureur', cptAss?.compte?.id, 'edit']"
+                      [disabled]="cptAss?.compte?.categorieCompte?.code !== 'ASSUREUR' && !cptAss.isChecked"
+                      class="btn btn-primary btn-sm"
+                    >
+                      <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                      <span class="d-none d-md-inline">Modifier</span>
+                    </button>
+                    <button
+                      type="submit"
+                      (click)="deleteCompteStructure(cptAss)"
+                      [disabled]="cptAss?.compte?.categorieCompte?.code !== 'ASSUREUR'"
+                      class="btn btn-danger btn-sm"
+                    >
+                      <fa-icon [icon]="'times'"></fa-icon>
+                      <span class="d-none d-md-inline">Supprimer</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <form name="rtpcForm" role="form" novalidate (ngSubmit)="save()" #rtpcForm="ngForm">
+        <div>
+          <button type="button" id="cancel-save" class="btn btn-info" (click)="previousState()">
+            <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour </span>
+          </button>
+          <button type="submit" id="save-entity" [disabled]="rtpcForm.form.invalid || isSaving" class="btn btn-primary">
+            <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

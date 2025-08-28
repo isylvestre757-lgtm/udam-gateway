@@ -1,0 +1,144 @@
+<div>
+  <h2 id="page-heading" data-cy="PrestataireSoinHeading">
+    <span class="title-page" jhiTranslate="udamgatewayApp.prestataireSoin.home.title">Prestataire Soins</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadPage()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="udamgatewayApp.prestataireSoin.home.refreshListLabel">Refresh List</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-prestataire-soin"
+        [routerLink]="['/prestataire-soin/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="udamgatewayApp.prestataireSoin.home.createLabel"> Create a new Prestataire Soin </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="prestataireSoins?.length === 0">
+    <span jhiTranslate="udamgatewayApp.prestataireSoin.home.notFound">No prestataireSoins found</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="prestataireSoins && prestataireSoins.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="nom">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.nom">Nom</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="prenom">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.prenom">Prenom</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="email">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.email">Email</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="telephone">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.telephone">Telephone</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="adresse">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.adresse">Adresse</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="structureId">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.structureId">Structure Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="userInsertId">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.userInsertId">User Insert Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="userUpdateId">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.userUpdateId">User Update Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateInsert">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.dateInsert">Date Insert</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateUpdate">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.dateUpdate">Date Update</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="profilPrestatire.id">
+            <span jhiTranslate="udamgatewayApp.prestataireSoin.profilPrestatire">Profil Prestatire</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let prestataireSoin of prestataireSoins; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/prestataire-soin', prestataireSoin.id, 'view']">{{ prestataireSoin.id }}</a>
+          </td>
+          <td>{{ prestataireSoin.nom }}</td>
+          <td>{{ prestataireSoin.prenom }}</td>
+          <td>{{ prestataireSoin.email }}</td>
+          <td>{{ prestataireSoin.telephone }}</td>
+          <td>{{ prestataireSoin.adresse }}</td>
+          <td>{{ prestataireSoin.structureId }}</td>
+          <td>{{ prestataireSoin.userInsertId }}</td>
+          <td>{{ prestataireSoin.userUpdateId }}</td>
+          <td>{{ prestataireSoin.dateInsert | formatMediumDatetime }}</td>
+          <td>{{ prestataireSoin.dateUpdate | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="prestataireSoin.profilPrestatire">
+              <a [routerLink]="['/profil-prestataire', prestataireSoin.profilPrestatire?.id, 'view']">{{
+                prestataireSoin.profilPrestatire?.id
+              }}</a>
+            </div>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/prestataire-soin', prestataireSoin.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/prestataire-soin', prestataireSoin.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(prestataireSoin)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="prestataireSoins && prestataireSoins.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

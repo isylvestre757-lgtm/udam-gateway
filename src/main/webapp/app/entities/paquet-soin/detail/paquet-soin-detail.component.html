@@ -1,0 +1,102 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <div *ngIf="paquetSoin">
+      <h2 data-cy="paquetSoinDetailsHeading">
+        <span class="title-page"
+          >Détail du paquet de bénéfices: <strong>{{ paquetSoin.libelle }}</strong>
+        </span>
+      </h2>
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''"
+        >{{ successMessage }}
+      </ngb-alert>
+      <div class="row" style="margin-top: 2%">
+        <div class="col-md-12">
+          <div class="card min-height">
+            <div class="card-block">
+              <div class="row justify-content-center" style="padding: 1%">
+                <div class="col-3">
+                  <span style="font-weight: 700">Code: </span> &nbsp;&nbsp;<span>{{ paquetSoin.code }}</span>
+                </div>
+                <div class="col-3">
+                  <span style="font-weight: 700">Libellé : </span> &nbsp;&nbsp;
+                  <span>{{ paquetSoin.libelle }}</span>
+                </div>
+                <div class="col-3">
+                  <span style="font-weight: 700">Taux : </span> &nbsp;&nbsp;
+                  <span>{{ paquetSoin.taux }}%</span>
+                </div>
+                <!--   <div class="col-3">
+                  <span style="font-weight: 700">Date d'enregistrement : </span>&nbsp;&nbsp;
+                  <span>{{ paquetSoin.dateInsert | date: 'dd/MM/yyyy' }}</span>
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br />
+      <dt><span>Liste des unités</span></dt>
+      <br />
+      <div class="table-responsive" *ngIf="paquetSoinUnitePrestations">
+        <table class="table table-striped">
+          <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+              <th><span>Code</span></th>
+              <th><span>Libellé</span></th>
+              <th><span>Taux </span></th>
+              <!--    <th><span>Plafond Acte</span></th>
+              <th><span>Plafond par période</span></th>
+              <th><span>Durée</span></th> -->
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let paquetSoinUnitePrestation of paquetSoinUnitePrestations">
+              <td>{{ paquetSoinUnitePrestation?.code }}</td>
+              <td>{{ paquetSoinUnitePrestation?.libelleUnite }}</td>
+              <td>
+                {{ paquetSoinUnitePrestation?.tauxCouverture }}
+              </td>
+              <!--  <td>
+                {{ paquetSoinUnitePrestation?.plafondActe }}
+              </td>
+              <td>
+                {{ paquetSoinUnitePrestation?.plafondParPeriode }}
+              </td>
+              <td>
+                {{ paquetSoinUnitePrestation?.dureePlafond }}
+              </td> -->
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="paquetSoinUnitePrestations && paquetSoinUnitePrestations.length > 0">
+        <div class="row justify-content-center">
+          <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+        </div>
+
+        <div class="row justify-content-center">
+          <ngb-pagination
+            [collectionSize]="totalItems"
+            [(page)]="ngbPaginationPage"
+            [pageSize]="itemsPerPage"
+            [maxSize]="5"
+            [rotate]="true"
+            [boundaryLinks]="true"
+            (pageChange)="loadPage($event)"
+          ></ngb-pagination>
+        </div>
+      </div>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+
+      <button type="button" [routerLink]="['/paquet-soin', paquetSoin.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+      </button>
+    </div>
+  </div>
+</div>

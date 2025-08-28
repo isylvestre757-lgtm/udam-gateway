@@ -1,0 +1,85 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Comptes Bancaires</span><br />
+    <button
+      id="jh-create-entity"
+      class="btn btn-primary float-right jh-create-entity create-compte-bancaire"
+      [routerLink]="['/compte-bancaire/new']"
+    >
+      <fa-icon [icon]="'plus'"></fa-icon>
+      <span> Nouveau </span></button
+    ><br />
+  </h2>
+  <jhi-alert></jhi-alert>
+  <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''">{{
+    successMessage
+  }}</ngb-alert>
+  <br />
+  <div class="table-responsive" *ngIf="compteBancairesFiltres">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th><span>Code Agence</span></th>
+          <th><span>Numéro Compte</span></th>
+          <th><span>Clé Rib</span></th>
+          <th><span>Intitulé Compte</span></th>
+          <th><span>Adresse Agence</span></th>
+
+          <th><span>Etablissement Bancaire</span></th>
+          <th><span>Compte</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let compteBancaire of compteBancairesFiltres; trackBy: trackId">
+          <td>{{ compteBancaire.codeAgence }}</td>
+          <td>{{ compteBancaire.numeroCompte }}</td>
+          <td>{{ compteBancaire.cleRib }}</td>
+          <td>{{ compteBancaire.intituleCompte }}</td>
+          <td>{{ compteBancaire.adresseAgence }}</td>
+
+          <td>
+            <div *ngIf="compteBancaire.etablissementBancaire">
+              <a [routerLink]="['../etablissement-bancaire', compteBancaire.etablissementBancaire?.id, 'view']">{{
+                compteBancaire.etablissementBancaire?.libelle
+              }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="compteBancaire.compte">
+              <a [routerLink]="['../compte', compteBancaire.compte?.id, 'view']"
+                >{{ compteBancaire.compte?.numero }} - {{ compteBancaire.compte?.libelle }}</a
+              >
+            </div>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/compte-bancaire', compteBancaire.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                title="Details"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/compte-bancaire', compteBancaire.id, 'edit']"
+                class="btn btn-outline-primary btn-sm"
+                title="Modifier"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button type="submit" (click)="deleteCompteBancaire(compteBancaire)" class="btn btn-outline-danger btn-sm" title="Supprimer">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

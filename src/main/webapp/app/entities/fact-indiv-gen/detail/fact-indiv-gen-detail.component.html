@@ -1,0 +1,221 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <div *ngIf="factIndiv">
+      <h2 data-cy="factIndivGenDetailsHeading">
+        <span class="title-page">Numéro facture : {{ factIndiv?.numero }}</span>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <!--/.row-->
+      <div class="row">
+        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+          <div class="card">
+            <div class="card-header header-list"><strong>Informations</strong> Assureur</div>
+
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-10">
+                  <div>
+                    <br />
+                    <dt><span>Structure</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.structureAssurance }}</span>
+                    </dd>
+                    <dt><span>Régime</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.regimeAssure }}</span>
+                    </dd>
+
+                    <dt><span>Point de facturation</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.libelleStructure }}</span>
+                    </dd>
+
+                    <dt><span>Agent de facturation</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.agentFacturation }}</span>
+                    </dd>
+                    <dt><span>Prestataire de soins</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.medecinTraitant }}</span>
+                    </dd>
+                    <dt><span>Service traitant</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.serviceTraitant }}</span>
+                    </dd>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+          <div class="card">
+            <div class="card-header header-list"><strong>Informations</strong> Facture</div>
+
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-10">
+                  <div>
+                    <br />
+                    <dt><span>Date Facture</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.dateFacture }}</span>
+                    </dd>
+
+                    <dt><span>Ticket modérateur</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.ticketModerateur?.toLocaleString('fr-FR') }} FCFA</span>
+                    </dd>
+
+                    <dt><span>Montant</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.montantFacture?.toLocaleString('fr-FR') }} FCFA</span>
+                    </dd>
+                    <dt><span>Tiers payant</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.tiersPayant?.toLocaleString('fr-FR') }} FCFA</span>
+                    </dd>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <br />
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+          <div class="card">
+            <div class="card-header header-list"><strong>Informations</strong> Patient</div>
+
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-10">
+                  <div>
+                    <br />
+                    <dt><span>Bénéficiaire</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.nomAssure }} {{ detailFactureIndiv?.prenomAssure }}</span>
+                    </dd>
+                    <dt><span>Type bénéficiaire</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.typeBeneficiaire }}</span>
+                    </dd>
+                    <dt><span>Type pièce</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.typePieceAssure }}</span>
+                    </dd>
+                    <dt><span>Numéro pièce</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.pieceAssure }}</span>
+                    </dd>
+                    <dt><span>Adresse</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.adresseAssure }}</span>
+                    </dd>
+                    <dt><span>Téléphone</span></dt>
+                    <dd>
+                      <span> {{ detailFactureIndiv?.telephoneAssure }}</span>
+                    </dd>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <br />
+        </div>
+      </div>
+      <!--/.row-->
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-12">
+                  <br />
+                  <div
+                    class="table-responsive"
+                    *ngIf="
+                      detailFactureIndiv?.prestations?.length! > 0 &&
+                      (detailFactureIndiv?.forfaits?.length == 0 || detailFactureIndiv?.forfaits == null)
+                    "
+                  >
+                    <div class="card-header header-list">
+                      <strong>Détail des prestations de la facture</strong>
+                    </div>
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th><span>Prestation</span></th>
+                          <th><span>Prix unitaire</span></th>
+                          <th><span>Quantite</span></th>
+                          <th><span>Taux couverture</span></th>
+                          <th><span>Montant total</span></th>
+                          <th><span>Part Assureur</span></th>
+                          <th><span>Part Client</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let detailpresta of detailFactureIndiv?.prestations">
+                          <td>{{ detailpresta?.prestation }}</td>
+                          <td>{{ detailpresta?.montant }}</td>
+                          <td>{{ detailpresta?.qteNbreJour }}</td>
+                          <td>{{ detailpresta?.tauxCouverture }}</td>
+                          <td>{{ detailpresta?.qteNbreJour! * detailpresta?.montant! }}</td>
+                          <td>{{ detailpresta?.partAssureur }}</td>
+                          <td>{{ detailpresta?.partClient }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div
+                    class="table-responsive"
+                    *ngIf="
+                      detailFactureIndiv?.forfaits?.length! > 0 &&
+                      (detailFactureIndiv?.prestations?.length == 0 || detailFactureIndiv?.prestations == null)
+                    "
+                  >
+                    <div class="card-header header-list">
+                      <strong>Détail des forfaits de la facture</strong>
+                    </div>
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th><span>Forfait</span></th>
+                          <th><span>Montant</span></th>
+                          <th><span>Taux</span></th>
+                          <th><span>Part Assureur</span></th>
+                          <th><span>Part Client</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let forfait of detailFactureIndiv?.forfaits">
+                          <td>{{ forfait?.forfait }}</td>
+                          <td>{{ forfait?.montant }}</td>
+                          <td>{{ forfait?.tauxCouverture }}</td>
+                          <td>{{ forfait?.partAssureur }}</td>
+                          <td>{{ forfait?.partClient }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br />
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+      </button>
+    </div>
+  </div>
+</div>

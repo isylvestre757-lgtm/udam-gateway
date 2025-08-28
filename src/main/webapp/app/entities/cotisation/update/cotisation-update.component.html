@@ -1,0 +1,118 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-cotisation-heading" data-cy="CotisationCreateUpdateHeading">Ajouter Cotisation</h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.cotisation.nbrMembre" for="field_nbrMembre">Nbr Membre</label>
+          <input type="number" class="form-control" name="nbrMembre" id="field_nbrMembre" data-cy="nbrMembre" formControlName="nbrMembre" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.cotisation.montant" for="field_montant">Montant Unitaire</label>
+          <input type="number" class="form-control" name="montant" id="field_montant" data-cy="montant" formControlName="montant" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.cotisation.totalAPayer" for="field_totalAPayer"
+            >Total A Payer</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="totalAPayer"
+            id="field_totalAPayer"
+            data-cy="totalAPayer"
+            formControlName="totalAPayer"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.cotisation.dateDebut" for="field_dateDebut">Date Debut</label>
+          <div class="d-flex">
+            <input
+              id="field_dateDebut"
+              data-cy="dateDebut"
+              type="datetime-local"
+              class="form-control"
+              name="dateDebut"
+              formControlName="dateDebut"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" jhiTranslate="udamgatewayApp.cotisation.dateFin" for="field_dateFin">Date Fin</label>
+          <div class="d-flex">
+            <input
+              id="field_dateFin"
+              data-cy="dateFin"
+              type="datetime-local"
+              class="form-control"
+              name="dateFin"
+              formControlName="dateFin"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_intervalle">Intervalle</label>
+          <select class="form-control" id="field_intervalle" data-cy="intervalle" name="intervalle" formControlName="intervalle">
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="
+                intervalleOption.id === editForm.get('intervalle')!.value?.id ? editForm.get('intervalle')!.value : intervalleOption
+              "
+              *ngFor="let intervalleOption of intervallesSharedCollection; trackBy: trackIntervalleById"
+            >
+              {{ intervalleOption.libelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label" for="field_typeBeneficiaire">Type Beneficiaire</label>
+          <select
+            class="form-control"
+            id="field_typeBeneficiaire"
+            data-cy="typeBeneficiaire"
+            name="typeBeneficiaire"
+            formControlName="typeBeneficiaire"
+          >
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="
+                typeBeneficiaireOption.id === editForm.get('typeBenficiaire')!.value?.id
+                  ? editForm.get('typeBeneficiaire')!.value
+                  : typeBeneficiaireOption
+              "
+              *ngFor="let typeBeneficiaireOption of typeBeneficiairesSharedCollection; trackBy: trackTypeCotisationById"
+            >
+              {{ typeBeneficiaireOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

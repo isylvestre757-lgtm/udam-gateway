@@ -1,0 +1,89 @@
+<div class="row justify-content-center">
+  <div class="col-8 card">
+    <div class="pl-1 ml-3"><br /><br /></div>
+    <div class="pl-1 ml-3"><br /></div>
+    <div class="pl-1 ml-3"><br /><br /></div>
+    <div *ngIf="groupe">
+      <div class="card-header">
+        <span
+          >Details du groupe <strong>[{{ groupe.denomination }}]</strong></span
+        >
+      </div>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <jhi-alert></jhi-alert>
+      <div class="card-block">
+        <div class="row">
+          <div class="col row">
+            <dt><span class="col-sm-6">Déscription :</span></dt>
+            {{ groupe.description }}
+          </div>
+          <hr />
+          <div class="col row">
+            <dt><span class="col-sm-6">Date Adhésion :</span></dt>
+            {{ groupe.dateInsert | date: 'dd/MM/yyyy' }}
+          </div>
+        </div>
+        <hr />
+        <div class="w-100"></div>
+        <div class="row">
+          <div class="col row">
+            <dt><span class="col-sm-6">Dénomination :</span></dt>
+            <dd>
+              <span>{{ groupe.denomination }}</span>
+            </dd>
+          </div>
+          <div class="col row">
+            <dt><span class="col-sm-6">Nombre Membre</span></dt>
+            <dd>
+              <span>{{ groupe.nbrMembre }}</span>
+            </dd>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col row">
+            <dt><span class="col-sm-6">Montant adhésion(XOF) :</span></dt>
+            <dd>
+              <span>{{ groupe.montantAdhesion?.toLocaleString('fr-FR') }}</span>
+            </dd>
+          </div>
+          <div class="col row">
+            <dt><span class="col-sm-6">Acompte Cotisation (XOF):</span></dt>
+            <dd>
+              <span>{{ groupe.montantAcompte }}</span>
+            </dd>
+          </div>
+        </div>
+        <hr />
+        <div class="w-100"></div>
+        <div class="row">
+          <div class="col row">
+            <dt><span class="col-sm-6">Etat :</span></dt>
+            <dd>
+              <div *ngIf="groupe.etat == true; else elseBlock">
+                <span class="badge badge-success">Activé </span>
+              </div>
+              <ng-template #elseBlock><span class="badge badge-secondary">Desactivé </span></ng-template>
+            </dd>
+          </div>
+        </div>
+        <hr />
+        <div class="w-100"></div>
+      </div>
+      <button
+        type="submit"
+        (click)="previousState()"
+        class="btn btn-info"
+        data-cy="entityDetailsBackButton"
+        style="background-color: #fc856c"
+      >
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+      <button type="button" [routerLink]="['/groupe', groupe.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+      </button>
+      <br /><br />
+    </div>
+  </div>
+</div>

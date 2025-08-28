@@ -1,0 +1,98 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div>
+      <jhi-alert-error></jhi-alert-error>
+      <jhi-alert></jhi-alert>
+
+      <table style="width: 100%">
+        <h3 id="jhi-parrainage-heading">Détails du souscripteur</h3>
+        <tr>
+          <th style="width: 50%"></th>
+          <th></th>
+        </tr>
+        <tr>
+          <td>
+            <div class="form-group">
+              <label class="form-control-label" for="field_nom">Nom</label>
+              <input
+                type="text"
+                [value]="parrainage?.parrain?.nom + ' ' + parrainage?.parrain?.prenom"
+                class="form-control"
+                name="nom"
+                id="field_nom"
+                readonly
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-control-label" for="field_telephone">Téléphone</label>
+              <input type="text" [value]="parrainage?.parrain?.telephone" class="form-control" name="nom" id="field_telephone" readonly />
+            </div>
+          </td>
+          <td>
+            <div class="form-group">
+              <label class="form-control-label" for="field_adresse">Adresse</label>
+              <input type="text" [value]="parrainage?.parrain?.adresse" class="form-control" name="nom" id="field_adresse" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-control-label">Ville</label>
+              <input type="text" class="form-control" readonly [value]="parrainage?.parrain?.adresse" />
+            </div>
+          </td>
+        </tr>
+      </table>
+      <br />
+
+      <br />
+      <h3 id="jhi-parrainage-heading">Bénéficiaires</h3>
+
+      <table class="table table-striped">
+        <thead>
+          <tr jhiSort>
+            <th jhiSortBy="codeAssure"><span>code assure</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="nom"><span>Nom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="prenom"><span>prenom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          </tr>
+        </thead>
+
+        <tr *ngFor="let beneficiaire of beneficiaireSunus">
+          <td>
+            {{ beneficiaire.codeAssure }}
+          </td>
+          <td>
+            {{ beneficiaire.nom }}
+          </td>
+
+          <td>
+            {{ beneficiaire.prenom }}
+          </td>
+        </tr>
+      </table>
+
+      <br />
+    </div>
+
+    <div *ngIf="beneficiaireSunus && beneficiaireSunus.length">
+      <div class="row justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+      </div>
+      <div class="row justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [(page)]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="loadPage(page)"
+        ></ngb-pagination>
+      </div>
+    </div>
+
+    <div>
+      <!--  <button type="submit" [routerLink]="['traite']" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button> -->
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="paiementAchat">
+      <h2><span>Paiement Achat</span> {{ paiementAchat.id }}</h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <dl class="row-md jh-entity-details">
+        <dt><span>Date Paiement</span></dt>
+        <dd>
+          <span>{{ paiementAchat.datePaiement }}</span>
+        </dd>
+        <dt><span>Reference Paiement</span></dt>
+        <dd>
+          <span>{{ paiementAchat.referencePaiement }}</span>
+        </dd>
+        <dt><span>Montant</span></dt>
+        <dd>
+          <span>{{ paiementAchat.montant }}</span>
+        </dd>
+        <dt><span>Registre Achat</span></dt>
+        <dd>
+          <div *ngIf="paiementAchat.registreAchat">
+            <a [routerLink]="['/registre-achat', paiementAchat.registreAchat?.id, 'view']">{{ paiementAchat.registreAchat?.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/paiement-achat', paiementAchat.id, 'edit']" class="btn btn-primary">
+        <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

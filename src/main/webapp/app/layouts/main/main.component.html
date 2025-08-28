@@ -1,0 +1,46 @@
+<!-- <jhi-page-ribbon></jhi-page-ribbon> -->
+<div class="page-wrapper">
+  <div class="col-md-12 headerMenu">
+    <div class="row justify-content-center" id="header">
+      <div class="col-md-6" *ngIf="structureLogoUrl !== null">
+        <span>
+          <img class="img_logo_pers" src="../../content/images/cmu-accueil-3.png" />
+        </span>
+      </div>
+      <div class="col-md-6" *ngIf="structureLogoUrl === null"></div>
+      <div class="col-md-6" style="text-align: right; margin-bottom: 0.5%; margin-top: 0.5%">
+        <h2 *ngIf="isAuthenticated()">
+          <b>{{ departementName }} </b>
+        </h2>
+        <!--  <h1 *ngIf="!isAuthenticated()">
+          <b>MSD </b>
+        </h1> -->
+        <!-- <span class="app-struct" > Mutuelles</span> -->
+      </div>
+    </div>
+    <div class="row">
+      <div div class="col-md-12" style="margin-top: 0.5%">
+        <!-- <jhi-navbar (toggleBtnLeftMenuEvent)="toggleBtnLeftMenuEvent($event)" [leftMenuHidden]="leftMenuHidden"></jhi-navbar> -->
+        <jhi-navbar></jhi-navbar>
+      </div>
+    </div>
+  </div>
+
+  <br />
+  <!--   <br /><br /><br /><br /><br /> -->
+
+  <div class="main-wrapper">
+    <!-- <jhi-left-side-menu [leftMenuHidden]="leftMenuHidden"></jhi-left-side-menu>
+      <jhi-left-side-menu *jhiHasAnyAuthority="['ROLE_ADMIN', 'ROLE_USER']">
+    </jhi-left-side-menu> -->
+    <div class="container-fluid">
+      <router-outlet name="popup"></router-outlet>
+
+      <div class="card jh-card">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+    <!--<div class="overlay" [ngClass]="{ show: !getSideBarState() }"></div> -->
+  </div>
+  <jhi-footer></jhi-footer>
+</div>

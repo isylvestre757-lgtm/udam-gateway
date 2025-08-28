@@ -1,0 +1,53 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Schémas Comptables</span>
+  </h2>
+  <jhi-alert></jhi-alert>
+  <br />
+  <div class="table-responsive" *ngIf="schemaComptables">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th jhiSortBy="natureOperation.id"><span>Nature Opération</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="compteSchema.id"><span>Compte Schéma</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="mouvement"><span>Mouvement</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let schemaComptable of schemaComptables; trackBy: trackId">
+          <td>
+            <div *ngIf="schemaComptable.natureOperation">
+              <a [routerLink]="['../nature-operation', schemaComptable.natureOperation?.id, 'view']">{{
+                schemaComptable.natureOperation?.libelle
+              }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="schemaComptable.compteSchema">
+              <!-- <a [routerLink]="['../compte-schema', schemaComptable.compteSchema?.id, 'view' ]" >{{schemaComptable.compteSchema?.code}} - {{schemaComptable.compteSchema?.libelle}}</a> -->
+              {{ schemaComptable.compteSchema?.code }} - {{ schemaComptable.compteSchema?.libelle }}
+            </div>
+          </td>
+          <td>{{ schemaComptable.mouvement }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="schemaComptables && schemaComptables.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

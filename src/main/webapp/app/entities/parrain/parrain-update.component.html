@@ -1,0 +1,68 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()">
+      <h2 id="jhi-parrain-heading">Create or edit a Parrain</h2>
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+        <div class="form-group" [hidden]="!parrain!.id">
+          <label for="id">ID</label>
+          <input type="text" class="form-control" id="id" name="id" readonly />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_code">Code</label>
+          <input type="text" class="form-control" name="code" id="field_code" />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_prenom">Prenom</label>
+          <input type="text" class="form-control" name="prenom" id="field_prenom" />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_nom">Nom</label>
+          <input type="text" class="form-control" name="nom" id="field_nom" />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_typePersonne">Type Personne</label>
+          <input type="text" class="form-control" name="typePersonne" id="field_typePersonne" />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_telephone">Telephone</label>
+          <input type="text" class="form-control" name="telephone" id="field_telephone" />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_formeJuridique">Forme Juridique</label>
+          <input type="text" class="form-control" name="formeJuridique" id="field_formeJuridique" />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_secteurActivite">Secteur Activite</label>
+          <input type="text" class="form-control" name="secteurActivite" id="field_secteurActivite" />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_email">Email</label>
+          <input type="text" class="form-control" name="email" id="field_email" />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_adresse">Adresse</label>
+          <input type="text" class="form-control" name="adresse" id="field_adresse" />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_dateInscription">Date Inscription</label>
+          <div class="d-flex">
+            <input
+              id="field_dateInscription"
+              type="datetime-local"
+              class="form-control"
+              name="dateInscription"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+      </div>
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Cancel</span>
+        </button>
+        <button type="submit" id="save-entity" class="btn btn-primary"><fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Save</span></button>
+      </div>
+    </form>
+  </div>
+</div>

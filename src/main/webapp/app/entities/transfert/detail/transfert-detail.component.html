@@ -1,0 +1,68 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="transfert">
+      <h2 data-cy="transfertDetailsHeading"><span jhiTranslate="udamgatewayApp.transfert.detail.title">Transfert</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ transfert.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.transfert.motif">Motif</span></dt>
+        <dd>
+          <span>{{ transfert.motif }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.transfert.statut">Statut</span></dt>
+        <dd>
+          <span>{{ transfert.statut }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.transfert.dateTransfert">Date Transfert</span></dt>
+        <dd>
+          <span>{{ transfert.dateTransfert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.transfert.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ transfert.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.transfert.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ transfert.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.transfert.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ transfert.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.transfert.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ transfert.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.transfert.beneficiaire">Beneficiaire</span></dt>
+        <dd>
+          <div *ngIf="transfert.beneficiaire">
+            <a [routerLink]="['/beneficiaire', transfert.beneficiaire?.id, 'view']">{{ transfert.beneficiaire?.id }}</a>
+          </div>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.transfert.groupe">Groupe</span></dt>
+        <dd>
+          <div *ngIf="transfert.groupe">
+            <a [routerLink]="['/groupe', transfert.groupe?.id, 'view']">{{ transfert.groupe?.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/transfert', transfert.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

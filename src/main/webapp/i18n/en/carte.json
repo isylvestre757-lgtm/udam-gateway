@@ -1,0 +1,31 @@
+{
+  "udamgatewayApp": {
+    "carte": {
+      "home": {
+        "title": "Cartes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Carte",
+        "createOrEditLabel": "Create or edit a Carte",
+        "notFound": "No Cartes found"
+      },
+      "created": "A new Carte is created with identifier {{ param }}",
+      "updated": "A Carte is updated with identifier {{ param }}",
+      "deleted": "A Carte is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Carte {{ id }}?"
+      },
+      "detail": {
+        "title": "Carte"
+      },
+      "id": "ID",
+      "statut": "Statut",
+      "dateCreation": "Date Creation",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update",
+      "beneficiaire": "Beneficiaire"
+    }
+  }
+}

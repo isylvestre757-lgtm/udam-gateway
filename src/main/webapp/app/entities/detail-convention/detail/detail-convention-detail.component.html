@@ -1,0 +1,36 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="detailConvention">
+      <h2 data-cy="detailConventionDetailsHeading">
+        <span jhiTranslate="udamgatewayApp.detailConvention.detail.title">Detail Convention</span>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ detailConvention.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.detailConvention.convention">Convention</span></dt>
+        <dd>
+          <div *ngIf="detailConvention.convention">
+            <a [routerLink]="['/convention', detailConvention.convention?.id, 'view']">{{ detailConvention.convention?.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/detail-convention', detailConvention.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

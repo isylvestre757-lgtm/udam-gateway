@@ -1,0 +1,149 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()">
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+        <jhi-alert></jhi-alert>
+
+        <table style="width: 100%">
+          <h3 id="jhi-parrainage-heading">Details du parrainage</h3>
+          <tr>
+            <th style="width: 50%"></th>
+            <th></th>
+          </tr>
+          <tr>
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_numeroTransaction">Numero Transaction</label>
+                <input type="text" class="form-control" name="numeroTransaction" id="field_numeroTransaction" readonly />
+              </div>
+
+              <div class="form-group">
+                <label class="form-control-label" for="field_dateParrainage">Date Parrainage</label>
+                <div class="d-flex">
+                  <input
+                    id="field_dateParrainage"
+                    type="datetime-local"
+                    class="form-control"
+                    name="dateParrainage"
+                    placeholder="YYYY-MM-DD HH:mm"
+                    readonly
+                  />
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_montantCotisation">Montant Cotisation</label>
+                <input type="number" class="form-control" name="montantCotisation" id="field_montantCotisation" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-control-label" for="field_moyenPaiement">Moyen Paiement</label>
+                <input type="text" class="form-control" name="moyenPaiement" id="field_moyenPaiement" readonly />
+              </div>
+            </td>
+          </tr>
+        </table>
+        <br />
+
+        <table style="width: 100%">
+          <h3 id="jhi-parrainage-heading">Details du parrain Donateur</h3>
+          <tr>
+            <th style="width: 50%"></th>
+            <th></th>
+          </tr>
+          <tr>
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_nomPrenomParrain">Nom Parrain</label>
+
+                <input type="text" class="form-control" name="nomPrenomParrain" id="field_nomPrenomParrain" readonly />
+              </div>
+            </td>
+
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_telephoneParrain">Telephone</label>
+
+                <input type="text" class="form-control" name="telephoneParrain" id="field_telephoneParrain" readonly />
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_adresseParrain">Adresse</label>
+
+                <input type="text" class="form-control" name="adresseParrain" id="field_adresseParrain" readonly />
+              </div>
+            </td>
+
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_emailParrain">Email</label>
+
+                <input type="text" class="form-control" name="emailParrain" id="field_emailParrain" readonly />
+              </div>
+            </td>
+          </tr>
+        </table>
+
+        <br />
+        <table>
+          <h3 id="jhi-parrainage-heading">Bénéficiaires</h3>
+          <tr>
+            <td colspan="4">
+              <h6 id="jhi-parrainage-heading" style="color: brown">Veuillez saisir les données des assurés pour terminer l'enrolement</h6>
+            </td>
+          </tr>
+
+          <tr *ngFor="let beneficiaire of beneficiaireSunus">
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_codeAssure">Code assuré</label>
+
+                <input type="text" class="form-control" name="codeAssure" id="field_codeAssure" />
+              </div>
+            </td>
+
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_nom">Nom</label>
+
+                <input type="text" class="form-control" name="nom" id="field_nom" />
+              </div>
+            </td>
+
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_prenom">Prenom(s)</label>
+
+                <input type="text" class="form-control" name="prenom" id="field_prenom" />
+              </div>
+            </td>
+
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_telephone">Téléphone</label>
+
+                <input type="text" class="form-control" name="telephone" id="field_telephone" />
+              </div>
+            </td>
+          </tr>
+        </table>
+
+        <br />
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+        <button type="submit" id="save-entity" class="btn btn-primary">
+          <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Confirmer</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

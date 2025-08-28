@@ -1,0 +1,23 @@
+{
+  "microservicePath": "../udam",
+  "microserviceName": "udam",
+  "clientRootFolder": "udam",
+  "databaseType": "sql",
+  "fields": [
+    {
+      "fieldName": "numero",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "minlength", "maxlength"],
+      "fieldValidateRulesMinlength": "3",
+      "fieldValidateRulesMaxlength": "4"
+    }
+  ],
+  "relationships": [],
+  "service": "serviceClass",
+  "dto": "no",
+  "jpaMetamodelFiltering": false,
+  "readOnly": true,
+  "pagination": "pagination",
+  "name": "Titulaire",
+  "changelogDate": "20211125164750"
+}

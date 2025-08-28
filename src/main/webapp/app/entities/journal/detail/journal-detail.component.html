@@ -1,0 +1,38 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="journal">
+      <h2>
+        <span>Visualisation du Journal</span> [<b>{{ journal.intitule }}</b
+        >]
+      </h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <dl class="row-md jh-entity-details">
+        <dt><span>Intitule</span></dt>
+        <dd>
+          <span>{{ journal.intitule }}</span>
+        </dd>
+        <dt><span>Compte</span></dt>
+        <dd>
+          <div *ngIf="journal.compte">
+            <a [routerLink]="['/compte', journal.compte?.id, 'view']">{{ journal.compte?.libelle }}</a>
+          </div>
+        </dd>
+        <dt><span>Type Journal</span></dt>
+        <dd>
+          <div *ngIf="journal.typeJournal">
+            <a [routerLink]="['/type-journal', journal.typeJournal?.id, 'view']">{{ journal.typeJournal?.libelle }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+
+      <button type="button" [routerLink]="['/journal', journal.id, 'edit']" class="btn btn-primary">
+        <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+      </button>
+    </div>
+  </div>
+</div>

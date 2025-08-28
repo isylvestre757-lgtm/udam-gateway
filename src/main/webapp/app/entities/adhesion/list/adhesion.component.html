@@ -1,0 +1,739 @@
+<div>
+  <h2 id="page-heading" data-cy="AdhesionHeading">
+    <span class="title-page">Adhésions</span>
+    <br />
+    <div class="d-flex justify-content-end">
+      <button
+        *ngIf="codeStructure === 'CSU'"
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-adhesion btn-sm"
+        (click)="SynchroniserCEC()"
+        title="Synchronier CEC"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="d-none d-md-inline"> Synchronier CEC </span>
+      </button>
+
+      &nbsp;
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-adhesion btn-sm"
+        [routerLink]="['/adhesion/new']"
+        title="Faire une adhesion"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="d-none d-md-inline"> Faire une Adhésion </span>
+      </button>
+      &nbsp;
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn-sm btn btn-info jh-create-entity create-adhesion"
+        title="Importer plusieurs adhérents avec leurs familles"
+        (click)="importAdherents()"
+        title="Importer des adhesions"
+       
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+          <path
+            d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"
+          />
+          <path
+            d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"
+          />
+        </svg>
+        <span class="d-none d-md-inline"> Importer des adhérents</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn-sm btn btn-info jh-create-entity create-adhesion"
+        title="Importer plusieurs adhérents avec leurs familles"
+        (click)="importCEC()"
+        title="Importer des adhesions"
+        *ngIf="showImportCEC && currentStructure?.codeTypeStructure !== 'SRMSD'"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+          <path
+            d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"
+          />
+          <path
+            d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"
+          />
+        </svg>
+        <span class="d-none d-md-inline"> Importer les beneficiaires CEC</span>
+      </button>
+    </div>
+  </h2>
+  <jhi-alert-error></jhi-alert-error>
+  <jhi-alert></jhi-alert>
+  <div>
+    <ul ngbNav #nav="ngbNav" class="nav-tabs" (navChange)="beforeChange($event)">
+      <li ngbNavItem id="famille">
+        <a ngbNavLink>Famille</a>
+        <ng-template ngbNavContent>
+          <div class="alert alert-warning" id="no-result" *ngIf="listAdhesionsFamille?.length === 0">
+            <span>Veuillez faire une recherche</span>
+          </div>
+          <!--         <h3 class="header">Listes des familles</h3>
+   -->
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-block">
+                  <div class="col-11 justify-content-center" style="padding: 1%; margin-left: 1%; margin-top: 0.5%">
+                    <fieldset>
+                      <div class="row">
+                        <div class="col-sm-3">
+                          <input
+                            type="text"
+                            class="form-control"
+                            name="prenom"
+                            [(ngModel)]="denomination"
+                            id="field_denomination"
+                            data-cy="denomination"
+                            placeholder="Dénomination........"
+                          />
+                        </div>
+                        <div class="col-sm-3">
+                          <input
+                            type="date"
+                            class="form-control"
+                            name="dateAdhesion"
+                            id="field_dateAdhesion"
+                            data-cy="dateAdhesion"
+                            [(ngModel)]="dateAdhesion"
+                            placeholder="date d'adhésion"
+                          />
+                        </div>
+                        <div class="col-sm-2">
+                          <select class="form-control" name="etat" id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option value="ACTIF">Activé</option>
+                            <option value="DESACTIF">Desactivé</option>
+                          </select>
+                        </div>
+                        <div class="col-sm-4 justify-content-end">
+                          <button type="button" class="btn btn-danger" (click)="effacerRecherche()">
+                            <fa-icon icon="times"></fa-icon>
+                            <span class="d-none d-md-inline">Effacer</span></button
+                          >&nbsp;
+                          <button type="button" class="btn btn-primary" (click)="recherche()">
+                            <fa-icon icon="search"></fa-icon>
+                            <span class="d-none d-md-inline">Recherche</span>
+                          </button>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <br />
+          <div class="pl-1 ml-3">
+            <div class="row">
+              <button
+                type="button"
+                class="btn btn-outline-success fa fa-money largeur_btn"
+                [disabled]="isSaving || adhesions?.length === 0"
+                (click)="paiementAdhesionGroup()"
+                      >
+                <span>Payer les droits d’adhésion</span></button
+              >&nbsp;
+              <button
+                type="button"
+                class="btn btn-outline-warning fa fa-money largeur_btn"
+                (click)="payerCotisation()"
+                      >
+                <span>Payer la cotisation</span>
+              </button>
+              &nbsp;
+              <button
+                type="button"
+                class="btn btn-outline-warning fa fa-money largeur_btn"
+                (click)="paiementCotisationGroupee()"
+                      >
+                <span>Renouveler les cotisations</span>
+              </button>
+            </div>
+            <br />
+          </div>
+          <p class="header-list1">Liste des familles</p>
+          <div
+            class="table-responsive"
+            id="entities"
+            *ngIf="(listAdhesionsFamille && listAdhesionsFamille.length > 0) || (adhesionCotises && adhesionCotises.length > 0)"
+          >
+            <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading">
+              <thead>
+                <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending">
+                  <th></th>
+                  <th scope="col" jhiSortBy="groupe.id">
+                    <span>Dénomination</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+                  <th scope="col" jhiSortBy="dateAdhesion">
+                    <span>Date Adhésion</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+                  <th scope="col" jhiSortBy="nbreMembre">
+                    <span>Nombre Bénéficiaires</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+                  <!--<th scope="col" jhiSortBy="montantAdhesion">
+                    <span>Montant Adhésion</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>-->
+                  <th scope="col" jhiSortBy="groupe.id">
+                    <span>Etat adhésion</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+                  <th scope="col" jhiSortBy="groupe.id">
+                    <span>Cotisation</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+                  <th class="text-center">
+                    <span>Action</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let adhesion of listAdhesionsFamille; trackBy: trackId" data-cy="entityTable">
+                  <td>
+                    <input type="checkbox" [(ngModel)]="adhesion.isChecked" (change)="add($event, adhesion)" />
+                  </td>
+                  <td>
+                    {{ adhesion?.denomination }}
+                  </td>
+                  <td>{{ adhesion.dateAdhesion | date: 'dd/MM/yyyy' }}</td>
+                  <td class="text-center">{{ adhesion?.nbrMembre }}</td>
+                  <!-- <td class="text-center">
+                    {{ adhesion?.typeBeneficiaire?.montantDroitAdhesion?.toLocaleString() }}
+                  </td> -->
+                  <td>
+                    <div *ngIf="adhesion.estPaye == true; else elseBlock">
+                      <span class="badge badge-success">Payé </span>
+                    </div>
+                    <ng-template #elseBlock><span class="badge badge-secondary">Non payé </span></ng-template>
+                  </td>
+                  <td>
+                    <span
+                      class="badge badge-success"
+                      *ngIf="adhesion?.dateDebutc && adhesion?.dateFinc && !isDateStringBeforeToday(adhesion.dateFinc!)"
+                    >
+                      {{ adhesion?.dateDebutc | date: 'dd/MM/yyyy' }} -
+                      {{ adhesion?.dateFinc | date: 'dd/MM/yyyy' }}
+                    </span>
+
+                    <span class="badge badge-warning" *ngIf="adhesion?.dateDebutc == null && adhesion?.dateFinc == null"
+                      >Cotisation impayée
+                    </span>
+
+                    <span class="badge badge-danger" *ngIf="isDateStringBeforeToday(adhesion.dateFinc!)">Cotisation expirée </span>
+                  </td>
+                  <td class="text-right">
+                    <div class="btn-group">
+                      <button
+                        type="submit"
+                        [routerLink]="['/adhesion', adhesion.id, 'view']"
+                        class="btn btn-outline-info btn-sm"
+                        data-cy="entityDetailsButton"
+                        title="Details"
+                      >
+                        <fa-icon icon="list"></fa-icon>
+                        <span class="d-none d-md-inline"></span>
+                      </button>
+
+                      <button
+                        type="submit"
+                        class="btn btn-outline-primary btn-sm"
+                        data-cy="entityEditButton"
+                        title="Ajout bénéficiaire"
+                        (click)="AjoutBeneficiaire(adhesion)"
+                                      >
+                        <fa-icon icon="user-plus"></fa-icon>
+                        <span class="d-none d-md-inline"></span>
+                      </button>
+                      <!-- <button
+                          type="submit"
+                          [routerLink]="['/adhesion', adhesion.id, 'edit']"
+                          class="btn btn-outline-primary btn-sm"
+                          data-cy="entityEditButton"
+                          title="Modifier"
+                        >
+                          <fa-icon icon="pencil-alt"></fa-icon>
+                          <span class="d-none d-md-inline"></span>
+                        </button> -->
+                      <!--<button
+                        type="submit"
+                        (click)="delete(adhesion)"
+                        class="btn btn-outline-danger btn-sm"
+                        data-cy="entityDeleteButton"
+                        title="Supprimer"
+                      >
+                        <fa-icon icon="times"></fa-icon>
+                        <span class="d-none d-md-inline"></span>
+                      </button>-->
+                      <button type="button" class="btn btn-outline-primary" [routerLink]="['/beneficiaire', adhesion.id, 'groupe']">
+                        <span>Assurés</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div *ngIf="listAdhesionsFamille && listAdhesionsFamille.length > 0">
+            <div class="row justify-content-center">
+              <jhi-item-count [params]="{ page: pageFamille, totalItems: totalItemsFamille, itemsPerPage: itemsPerPage }"></jhi-item-count>
+            </div>
+            <div class="row justify-content-center">
+              <ngb-pagination
+                [collectionSize]="totalItemsFamille"
+                [(page)]="ngbPaginationPageFamille"
+                [pageSize]="itemsPerPage"
+                [maxSize]="5"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                (pageChange)="loadPage($event)"
+              ></ngb-pagination>
+            </div>
+          </div>
+        </ng-template>
+      </li>
+      <!-- <li ngbNavItem id="groupe">
+        <a ngbNavLink>Groupe</a>
+        <ng-template ngbNavContent>
+          <jhi-alert-error></jhi-alert-error>
+
+          <jhi-alert></jhi-alert>
+
+          <div class="alert alert-warning" id="no-result1" *ngIf="listAdhesionGroupe?.length === 0">
+            <span>Pas d'adhésions trouvées</span>
+          </div>
+
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-block">
+                  <div class="col-12 justify-content-center" style="padding: 1%; margin-left: 1%; margin-top: 0.5%">
+                    <fieldset>
+                      <div class="row">
+                        <div class="col-sm-3">
+                          <input
+                            type="text"
+                            class="form-control"
+                            name="prenom"
+                            [(ngModel)]="denomination"
+                            id="field_denomination"
+                            data-cy="denomination"
+                            placeholder="denomination........"
+                          />
+                        </div>
+                        <div class="col-sm-3">
+                          <input
+                            type="date"
+                            class="form-control"
+                            name="dateAdhesion"
+                            id="field_dateAdhesion"
+                            data-cy="dateAdhesion"
+                            [(ngModel)]="dateAdhesion"
+                            placeholder="date d'adhésion"
+                          />
+                        </div>
+                        <div class="col-sm-2">
+                          <select class="form-control" name="etat" id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option value="ACTIF">Activé</option>
+                            <option value="DESACTIF">Desactivé</option>
+                          </select>
+                        </div>
+                        <div class="col-sm-4 justify-content-end">
+                          <button type="button" class="btn btn-danger" (click)="effacerRecherche()">
+                            <fa-icon icon="times"></fa-icon>
+                            <span class="d-none d-md-inline">Effacer</span></button
+                          >&nbsp;
+                          <button type="button" class="btn btn-primary" (click)="rechercheGR()">
+                            <fa-icon icon="search"></fa-icon>
+                            <span class="d-none d-md-inline">Recherche</span>
+                          </button>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <br />
+          <div class="pl-1 ml-3">
+            <div class="row">
+              <button
+                type="button"
+                class="btn btn-outline-success fa fa-money largeur_btn"
+                [disabled]="isSaving || adhesions?.length === 0"
+                (click)="paiementAdhesionGroup()"
+              >
+                <span>Payer les droits d’adhésion</span></button
+              >&nbsp;
+              <button type="button" class="btn btn-outline-warning fa fa-money largeur_btn" (click)="payerCotisation()">
+                <span>Payer la cotisation</span></button
+              >&nbsp;
+              <button
+                type="button"
+                class="btn btn-outline-warning fa fa-money largeur_btn"
+                [disabled]="isSaving"
+                (click)="paiementCotisationGroupee()"
+              >
+                <span>Renouveler les cotisations</span>
+              </button>
+            </div>
+          </div>
+          <br />
+          <p class="header-list1">Liste des groupes</p>
+          <div class="table-responsive" id="entities" *ngIf="listAdhesionGroupe && listAdhesionGroupe.length > 0">
+            <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading">
+              <thead>
+                <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(page)">
+                  <th></th>
+                  <th scope="col" jhiSortBy="groupe.id">
+                    <span>Dénomination</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+                  <th scope="col" jhiSortBy="dateAdhesion">
+                    <span>Date Adhésion</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+                  <th scope="col" jhiSortBy="nbreMembre">
+                    <span>Nombre Bénéficiaires</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+                  <th scope="col" jhiSortBy="montantAdhesion">
+                    <span>Montant Adhésion</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+
+                  <th scope="col" jhiSortBy="groupe.id">
+                    <span>Etat</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+                  <th scope="col" jhiSortBy="groupe.id">
+                    <span>Périodicité</span>
+                    <fa-icon icon="sort"></fa-icon>
+                  </th>
+                  <th class="text-center">
+                    <span>Action</span>
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr *ngFor="let adhesion of listAdhesionGroupe; trackBy: trackId" data-cy="entityTable">
+                  <td>
+                    <input type="checkbox" [(ngModel)]="adhesion.isChecked" (change)="add($event, adhesion)" />
+                  </td>
+                  <td>
+                    {{ adhesion?.denomination }}
+                  </td>
+                  <td>{{ adhesion.dateAdhesion | date: 'dd/MM/yyyy' }}</td>
+                  <td class="text-center">{{ adhesion?.nbrMembre }}</td>
+                  <td class="text-center">
+                    {{ adhesion?.typeBeneficiaire?.montantDroitAdhesion?.toLocaleString() }}
+                  </td>
+                  <td>
+                    <div *ngIf="adhesion.estPaye == true; else elseBlock">
+                      <span class="badge badge-success">Payé </span>
+                    </div>
+                    <ng-template #elseBlock><span class="badge badge-secondary">Non payé </span></ng-template>
+                  </td>
+                  <td>
+                    <span
+                      class="badge badge-success"
+                      *ngIf="adhesion?.dateDebutc && adhesion?.dateFinc && !isDateStringBeforeToday(adhesion.dateFinc!)"
+                    >
+                      {{ adhesion?.dateDebutc | date: 'dd/MM/yyyy' }} -
+                      {{ adhesion?.dateFinc | date: 'dd/MM/yyyy' }}
+                    </span>
+
+                    <span class="badge badge-warning" *ngIf="adhesion?.dateDebutc == null && adhesion?.dateFinc == null"
+                      >Cotisation impayée
+                    </span>
+
+                    <span class="badge badge-danger" *ngIf="isDateStringBeforeToday(adhesion.dateFinc!)">Cotisation expirée </span>
+                  </td>
+                  <td class="text-right">
+                    <div class="btn-group">
+                      <button
+                        type="submit"
+                        [routerLink]="['/adhesion', adhesion.id, 'view']"
+                        class="btn btn-outline-info btn-sm"
+                        data-cy="entityDetailsButton"
+                        title="Details"
+                      >
+                        <fa-icon icon="list"></fa-icon>
+                        <span class="d-none d-md-inline"></span>
+                      </button>
+                      <button
+                        type="submit"
+                        [routerLink]="['/adhesion', adhesion.id, 'edit']"
+                        class="btn btn-outline-primary btn-sm"
+                        data-cy="entityEditButton"
+                        title="Modifier"
+                      >
+                        <fa-icon icon="pencil-alt"></fa-icon>
+                        <span class="d-none d-md-inline"></span>
+                      </button>
+
+                      <button type="button" class="btn btn-outline-primary" [routerLink]="['/beneficiaire', adhesion.id, 'groupe']">
+                        <span>Adhérents</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+
+          <div *ngIf="listAdhesionGroupe && listAdhesionGroupe.length > 0">
+            <div class="row justify-content-center">
+              <jhi-item-count [params]="{ page: pageGroupe, totalItems: totalItemsGroupe, itemsPerPage: itemsPerPage }"></jhi-item-count>
+            </div>
+            <div class="row justify-content-center">
+              <ngb-pagination
+                [collectionSize]="totalItemsGroupe"
+                [(page)]="ngbPaginationPageGroupe"
+                [pageSize]="itemsPerPage"
+                [maxSize]="5"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                (pageChange)="loadPage($event)"
+              ></ngb-pagination>
+            </div>
+          </div>
+        </ng-template>
+      </li>  -->
+      <!-- Village Nav Item
+        <li ngbNavItem id="village">
+          <a ngbNavLink>Village</a>
+          <ng-template ngbNavContent>
+            <jhi-alert-error></jhi-alert-error>
+
+            <jhi-alert></jhi-alert>
+
+            <div class="alert alert-warning" id="no-result" *ngIf="adhesions?.length === 0">
+              <span>Pas d'adhesions trouvées</span>
+            </div>
+            <h3 class="header">Liste des villages</h3>
+            <br />
+            <div class="justify-content-center" style="border: 1px solid lightgray; padding: 2%">
+              <fieldset>
+                <div class="container">
+                  <div class="row">
+                    <div class="row mb-6">
+                      <div class="col mb-1 row">
+                        <strong class="col-sm-6 col-form-label" for="field_denomination">dénomination: </strong>
+                        <div class="col-sm-6">
+                          <input
+                            type="text"
+                            class="form-control"
+                            name="prenom"
+                            id="field_denomination"
+                            data-cy="denomination"
+                            [(ngModel)]="denomination"
+                          />
+                        </div>
+                      </div>
+                      <div class="col mb-1 row">
+                        <strong class="col-sm-6 col-form-label" for="field_dateAdhesion">Date d'adhésion: </strong>
+                        <div class="col-sm-6">
+                          <input
+                            type="date"
+                            class="form-control"
+                            name="dateAdhesion"
+                            id="field_dateAdhesion"
+                            data-cy="dateAdhesion"
+                            [(ngModel)]="dateAdhesion"
+                          />
+                        </div>
+                      </div>
+                      <div class="col mb-1 row">
+                        <strong class="col-sm-4 col-form-label" for="field_etat">Etat: </strong>
+                        <select class="form-control" name="etat" id="field_etat" data-cy="etat" style="width: 150px">
+                          <option [ngValue]="null"></option>
+                          <option value="ACTIF">Activé</option>
+                          <option value="DESACTIF">Desactivé</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <br />
+                  <div class="row">
+                    <div class="col mb-5">
+                      <div class="float-right">
+                        <button type="button" class="btn btn-danger" (click)="effacerRecherche()">
+                          <fa-icon icon="search"></fa-icon>
+                          <span class="fa fa-clean">Effacer</span></button
+                        >&nbsp;
+                        <button type="button" class="btn btn-primary" (click)="recherche()">
+                          <fa-icon icon="search"></fa-icon>
+                          <span class="d-none d-md-inline">Recherche</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <br />
+            <div class="pl-1 ml-3">
+              <div class="row">
+                <button
+                  type="button"
+                  class="btn btn-outline-success fa fa-money largeur_btn"
+                  [disabled]="isSaving || adhesions?.length === 0"
+                  (click)="paiementAdhesionGroup()"
+                >
+                  <span>Payer les droits d’adhésion</span></button
+                >&nbsp;
+                <button type="button" class="btn btn-outline-warning fa fa-money largeur_btn" (click)="payerCotisation()">
+                  <span>Payer la cotisation</span>
+                </button>
+                &nbsp;
+                <button type="button" class="btn btn-outline-warning fa fa-money largeur_btn" (click)="paiementCotisationGroupee()">
+                  <span>Renouveler les cotisations</span>
+                </button>
+              </div>
+            </div>
+            <br />
+            <p class="header-list1">Liste des villages</p>
+            <div class="table-responsive" id="entities" *ngIf="adhesions && adhesions.length > 0">
+              <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading">
+                <thead>
+                  <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+                    <th></th>
+                    <th scope="col" jhiSortBy="groupe.id">
+                      <span>Dénomination</span>
+                      <fa-icon icon="sort"></fa-icon>
+                    </th>
+                    <th scope="col" jhiSortBy="dateAdhesion">
+                      <span>Date Adhésion</span>
+                      <fa-icon icon="sort"></fa-icon>
+                    </th>
+                    <th scope="col" jhiSortBy="nbreMembre">
+                      <span>Nombre Bénéficiaires</span>
+                      <fa-icon icon="sort"></fa-icon>
+                    </th>
+                    <th scope="col" jhiSortBy="montantAdhesion">
+                      <span>Montant Adhésion</span>
+                      <fa-icon icon="sort"></fa-icon>
+                    </th>
+                    <th scope="col" jhiSortBy="groupe.id">
+                      <span>Etat</span>
+                      <fa-icon icon="sort"></fa-icon>
+                    </th>
+                    <th scope="col" jhiSortBy="groupe.id">
+                      <span>Périodicité</span>
+                      <fa-icon icon="sort"></fa-icon>
+                    </th>
+                    <th class="text-center">
+                      <span>Action</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let adhesion of adhesions; trackBy: trackId" data-cy="entityTable">
+                    <td *ngIf="adhesion.adhesionType === 'VILLAGE'">
+                      <input type="checkbox" [(ngModel)]="adhesion.isChecked" (change)="add($event, adhesion)" />
+                    </td>
+                    <td *ngIf="adhesion.adhesionType === 'VILLAGE'">{{ adhesion?.denomination }}</td>
+                    <td *ngIf="adhesion.adhesionType === 'VILLAGE'">{{ adhesion.dateAdhesion | date: 'dd/MM/yyyy' }}</td>
+                    <td *ngIf="adhesion.adhesionType === 'VILLAGE'" class="text-center">{{ adhesion?.nbrMembre }}</td>
+                    <td *ngIf="adhesion.adhesionType === 'VILLAGE'" class="text-center">
+                      {{ adhesion?.typeBeneficiaire?.montantDroitAdhesion?.toLocaleString() }}
+                    </td>
+                    <td *ngIf="adhesion.adhesionType === 'VILLAGE'">
+                      <div *ngIf="adhesion.estPaye == true; else elseBlock">
+                        <span class="badge badge-success">Payé </span>
+                      </div>
+                      <ng-template #elseBlock><span class="badge badge-secondary">Non payé </span></ng-template>
+                    </td>
+                    <td *ngIf="adhesion.adhesionType === 'VILLAGE'">
+                      <div>
+                        <span class="badge badge-success" *ngIf="adhesion?.dateDebutc !== null && adhesion?.dateFinc !== null">
+                          {{ adhesion?.dateDebutc | date: 'dd/MM/yyyy' }} -
+                          {{ adhesion?.dateFinc | date: 'dd/MM/yyyy' }}
+                        </span>
+                      </div>
+                      <span class="badge badge-danger" *ngIf="adhesion?.dateDebutc == null && adhesion?.dateFinc == null"
+                        >Cotisation expirée ou impayée
+                      </span>
+                    </td>
+                    <td class="text-right" *ngIf="adhesion.adhesionType === 'VILLAGE'">
+                      <div class="btn-group">
+                        <button
+                          type="submit"
+                          [routerLink]="['/adhesion', adhesion.id, 'view']"
+                          class="btn btn-outline-info btn-sm"
+                          data-cy="entityDetailsButton"
+                          title="Details"
+                        >
+                          <fa-icon icon="list"></fa-icon>
+                          <span class="d-none d-md-inline"></span>
+                        </button>
+                        <button
+                          type="submit"
+                          [routerLink]="['/adhesion', adhesion.id, 'edit']"
+                          class="btn btn-outline-primary btn-sm"
+                          data-cy="entityEditButton"
+                          title="Modifier"
+                        >
+                          <fa-icon icon="pencil-alt"></fa-icon>
+                          <span class="d-none d-md-inline"></span>
+                        </button>
+                         <button
+                type="submit"
+                (click)="deleteVillage(adhesion)"
+                class="btn btn-outline-danger btn-sm"
+                data-cy="entityDeleteButton"
+                title="Supprimer"
+              >
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+                        <button type="button" class="btn btn-outline-primary" [routerLink]="['/beneficiaire', adhesion.id, 'groupe']">
+                          <span>Adhérents</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div *ngIf="adhesions && adhesions.length > 0">
+              <div class="row justify-content-center">
+                <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+              </div>
+              <div class="row justify-content-center">
+                <ngb-pagination
+                  [collectionSize]="totalItems"
+                  [(page)]="ngbPaginationPage"
+                  [pageSize]="itemsPerPage"
+                  [maxSize]="5"
+                  [rotate]="true"
+                  [boundaryLinks]="true"
+                  (pageChange)="loadPage($event)"
+                ></ngb-pagination>
+              </div>
+            </div>
+          </ng-template>
+        </li>
+      -->
+    </ul>
+    <div [ngbNavOutlet]="nav"></div>
+  </div>
+</div>

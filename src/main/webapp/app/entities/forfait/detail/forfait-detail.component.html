@@ -1,0 +1,116 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div class="card" *ngIf="forfait">
+      <div class="card-header header-list">
+        <h5 data-cy="forfaitDetailsHeading">
+          <span>
+            Details du Forfait <strong> {{ forfait.libelle }}</strong></span
+          >
+        </h5>
+      </div>
+      <hr />
+      <!-- <jhi-alert-error></jhi-alert-error> -->
+      <jhi-alert></jhi-alert>
+
+      <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''"
+        >{{ successMessage }}
+      </ngb-alert>
+      <div class="card-block">
+        <div class="row">
+          <div class="col-6">
+            <span style="font-weight: 700; margin-left: 2%">Libelle :</span>
+            <span>{{ forfait.libelle }}</span>
+          </div>
+          <hr />
+          <div class="col-6">
+            <span style="font-weight: 700; margin-left: 2%">Taux :</span>
+            <span>{{ forfait.taux }}</span>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col-6">
+            <span style="font-weight: 700; margin-left: 2%">Ticket Moderateur :</span>
+            <span>{{ forfait.ticketModerateur }}</span>
+          </div>
+          <hr />
+          <div class="col-6">
+            <span style="font-weight: 700; margin-left: 2%">Tiers Payant :</span>
+            <span>{{ forfait.tiersPayant }}</span>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col-6">
+            <span style="font-weight: 700; margin-left: 2%">Etat :</span>
+            <span *ngIf="forfait.etat; else elseBlockEtat" class="badge badge-success">ACTIF </span>
+            <ng-template #elseBlockEtat><span class="badge badge-warning">INACTIF </span></ng-template>
+          </div>
+          <hr />
+          <div class="col-6">
+            <span style="font-weight: 700; margin-left: 2%">Statut :</span>
+
+            <span *ngIf="forfait.statut; else elseBlockStatut" class="badge badge-success">EN COURS </span>
+
+            <ng-template #elseBlockStatut><span class="badge badge-warning">EXPIRE </span></ng-template>
+          </div>
+          <hr />
+        </div>
+      </div>
+
+      <br />
+      <span style="font-weight: 700; margin-bottom: 0.5%; margin-left: 3%">Contenu du Forfait</span>
+      <div class="table-responsive" *ngIf="forfaitPrestations || forfaitMedicaments">
+        <table class="table table-striped">
+          <thead>
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+              <th jhiSortBy="libelle">
+                <span>Libellé</span>
+                <fa-icon [icon]="'sort'"></fa-icon>
+              </th>
+              <th jhiSortBy="libelle">
+                <span>Nature</span>
+                <fa-icon [icon]="'sort'"></fa-icon>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let forfaitPrestation of forfaitPrestations">
+              <td>{{ forfaitPrestation?.libelle }}</td>
+              <td>Prestation</td>
+            </tr>
+
+            <tr *ngFor="let forfaitMedicament of forfaitMedicaments">
+              <td>{{ forfaitMedicament?.libellemedicament }}</td>
+              <td>Medicament</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="forfaitPrestations && forfaitPrestations.length > 0">
+        <div class="row justify-content-center">
+          <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"> </jhi-item-count>
+        </div>
+
+        <div class="row justify-content-center">
+          <ngb-pagination
+            [collectionSize]="totalItems"
+            [(page)]="ngbPaginationPage"
+            [pageSize]="itemsPerPage"
+            [maxSize]="5"
+            [rotate]="true"
+            [boundaryLinks]="true"
+            (pageChange)="loadPage($event)"
+          ></ngb-pagination>
+        </div>
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/forfait', forfait.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

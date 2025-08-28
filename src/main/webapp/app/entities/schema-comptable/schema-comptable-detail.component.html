@@ -1,0 +1,50 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="schemaComptable">
+      <h2>
+        <span>Visualisation du Schéma Comptable: </span> [<b
+          >{{ schemaComptable?.natureOperation?.code }} - {{ schemaComptable?.compteSchema?.code }}</b
+        >]
+      </h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <dl class="row-md jh-entity-details">
+        <dt><span>Nature Opération</span></dt>
+        <dd>
+          <div *ngIf="schemaComptable.natureOperation">
+            <a [routerLink]="['/nature-operation', schemaComptable.natureOperation?.id, 'view']"
+              >{{ schemaComptable?.natureOperation?.code }} - {{ schemaComptable?.natureOperation?.libelle }}</a
+            >
+          </div>
+        </dd>
+        <dt><span>Compte Schéma</span></dt>
+        <dd>
+          <div *ngIf="schemaComptable.compteSchema">
+            <a [routerLink]="['/compte-schema', schemaComptable.compteSchema?.id, 'view']"
+              >{{ schemaComptable?.compteSchema?.code }} - {{ schemaComptable?.compteSchema?.libelle }}</a
+            >
+          </div>
+        </dd>
+        <dt><span>Mouvement</span></dt>
+        <dd>
+          <span>{{ schemaComptable?.mouvement }}</span>
+        </dd>
+        <!-- <dt><span>Code</span></dt>
+                <dd>
+                    <span>{{schemaComptable.code}}</span>
+                </dd>
+                <dt><span>Libellé</span></dt>
+                <dd>
+                    <span>{{schemaComptable.libelle}}</span>
+                </dd> -->
+      </dl>
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+
+      <button type="button" [routerLink]="['/schema-comptable', schemaComptable.id, 'edit']" class="btn btn-primary">
+        <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+      </button>
+    </div>
+  </div>
+</div>

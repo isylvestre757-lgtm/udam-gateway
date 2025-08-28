@@ -1,0 +1,17 @@
+{
+  "name": "TypeTraitement",
+  "fields": [],
+  "relationships": [],
+  "entityTableName": "type_traitement",
+  "dto": "no",
+  "pagination": "pagination",
+  "service": "no",
+  "jpaMetamodelFiltering": false,
+  "fluentMethods": true,
+  "readOnly": false,
+  "embedded": false,
+  "applications": ["udamgateway"],
+  "skipServer": true,
+  "databaseType": "sql",
+  "changelogDate": "20211018101205"
+}

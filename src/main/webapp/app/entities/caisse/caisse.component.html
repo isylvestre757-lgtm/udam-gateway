@@ -1,0 +1,79 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Caisses</span><br />
+    <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-caisse" [routerLink]="['/caisse/new']">
+      <fa-icon [icon]="'plus'"></fa-icon>
+      <span> Nouvelle </span></button
+    ><br />
+  </h2>
+  <jhi-alert></jhi-alert>
+  <br />
+  <div class="table-responsive" *ngIf="caisses">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <!-- <th jhiSortBy="structureId"><span>Structure Id</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <!-- <th jhiSortBy="numero"><span>Numéro</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <th jhiSortBy="denomination"><span>Dénomination</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <!-- <th jhiSortBy="solde"><span>Solde</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <th jhiSortBy="typeCaisse.id"><span>Type Caisse</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="compte.id"><span>Compte</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let caisse of caisses; trackBy: trackId">
+          <!-- <td><a [routerLink]="['/caisse', caisse.id, 'view' ]">{{caisse.id}}</a></td> -->
+          <!-- <td>{{caisse.structureId}}</td> -->
+          <!-- <td>{{caisse.numero}}</td> -->
+          <td>{{ caisse?.denomination }}</td>
+          <!-- <td>{{caisse.solde}}</td> -->
+          <td>
+            <div *ngIf="caisse.typeCaisse">
+              <a [routerLink]="['../type-caisse', caisse?.typeCaisse?.id, 'view']">{{ caisse?.typeCaisse?.libelle }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="caisse.compte">
+              <a [routerLink]="['../compte', caisse?.compte?.id, 'view']">{{ caisse?.compte?.numero }} - {{ caisse?.compte?.libelle }}</a>
+            </div>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button type="submit" [routerLink]="['/caisse', caisse?.id, 'view']" class="btn btn-outline-info btn-sm" title="Details">
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button type="submit" [routerLink]="['/caisse', caisse?.id, 'edit']" class="btn btn-outline-primary btn-sm" title="Modifier">
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button type="submit" (click)="deleteCaisse(caisse)" class="btn btn-outline-danger btn-sm" title="Supprimer">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="caisses && caisses.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

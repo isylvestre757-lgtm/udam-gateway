@@ -1,0 +1,304 @@
+<div>
+  <h2 id="page-heading" data-cy="BeneficiaireHeading">
+    <span class="title-page">Bénéficiaires</span>
+
+    <div class="d-flex justify-content-end">
+      <button
+        type="submit"
+        (click)="previousState()"
+        class="btn btn-info"
+        data-cy="entityDetailsBackButton"
+        style="background-color: #fc856c"
+      >
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+      &nbsp;
+      <button class="btn btn-info mr-2" (click)="reload()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Rafraichir</span>
+      </button>
+      <!--<button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-beneficiaire"
+        [routerLink]="['/beneficiaire', this.cotisationId, 'new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Ajouter bénéficiaires </span>
+      </button>-->
+    </div>
+  </h2>
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-block">
+          <div class="row" style="margin-bottom: 2%">
+            <div class="col-8">
+              <div class="row">
+                <div class="col-4">
+                  <label class="col-sm-11 col-form-label" for="field_code"><span>Code Bénéficiaire</span></label>
+                  <div class="col-sm-11">
+                    <input type="text" class="form-control form-control-sm" name="code" id="field_code" [(ngModel)]="code" />
+                  </div>
+                </div>
+                <div class="col-4">
+                  <label class="col-sm-11 col-form-label"><span>Numéro Piéce</span></label>
+                  <div class="col-sm-11">
+                    <input type="text" class="form-control form-control-sm" name="nom" id="field_nom" [(ngModel)]="nom" />
+                  </div>
+                </div>
+                <div class="col-4">
+                  <label class="col-sm-11 col-form-label"><span>Prénom</span></label>
+                  <div class="col-sm-11">
+                    <div class="input-group">
+                      <input type="text" class="form-control form-control-sm" name="prenom" id="field_prenom" [(ngModel)]="prenom" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="float-left" style="margin-top: 10%">
+                <button type="button" class="btn btn-danger btn-sm" (click)="effacerRecherche()">
+                  <fa-icon icon="search"></fa-icon>
+                  <span class="d-none d-md-inline">Effacer</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" (click)="recherche()">
+                  <fa-icon icon="search"></fa-icon>
+                  <span class="d-none d-md-inline">Recherche</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="alert alert-warning" id="no-result" *ngIf="beneficiaires?.length === 0">
+    <span>Pas de membres trouvés</span>
+  </div>
+  <!--  <h6>
+    <span>Importations des données membres</span>
+  </h6>
+  <div class="card padding-cadre">
+    <div id="page-file" data-cy="AdhesionHeading">
+
+      <div class="float-left">
+        <a href="../../content/importation/ModelImportationBeneficiaire.xlsx" class="btn btn-outline-success"
+          >Télécharger le format de fichier d'importation</a
+        >
+      </div>
+      <div class="float-right" [hidden]="this.beneficiaire?.isChecked === false || this.beneficiaire?.isChecked === null">
+        <input
+          class="btn btn-primary"
+          type="file"
+          style="display: inline-block"
+          placeholder="Charger fichier excel"
+          (change)="chargementFichier($event)"
+          accept=".xlsx"
+          [disabled]="isImport"
+        />
+        <img src="../../../../content/images/chargement.gif" *ngIf="isImport" />
+        <button
+          id="jh-create-entity"
+          data-cy="entityCreateButton"
+          [disabled]="isImport"
+          class="btn btn-primary jh-create-entity create-adhesion"
+          (click)="saveMany()"
+        >
+          <fa-icon icon="plus"></fa-icon>
+          <span> Importer données </span>
+        </button>
+      </div>
+    </div>
+  </div> -->
+  <div class="table-responsive" id="entities" *ngIf="beneficiaires && beneficiaires.length > 0">
+    <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading" id="excel-table">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="code">
+            <span>Code Bénéficiaire</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="nom">
+            <span>Nom</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="prenom">
+            <span>Prénom</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateNaissance">
+            <span>Date Naissance</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="sexe">
+            <span>Sexe</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="sexe">
+            <span>Adhérent</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="numeroPiece">
+            <span>Numéro Piece</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="typeBeneficiaire.id">
+            <span>Type Bénéficiaire</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col">
+            <span>Période Cotisation</span>
+            <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let beneficiaire of beneficiaires; let i = index; trackBy: trackId" data-cy="entityTable">
+          <td *ngIf="beneficiaire.adherent === false">{{ beneficiaire.code }}</td>
+          <td *ngIf="beneficiaire.adherent === false">{{ beneficiaire.nom }}</td>
+          <td *ngIf="beneficiaire.adherent === false">{{ beneficiaire.prenom }}</td>
+          <td *ngIf="beneficiaire.adherent === false">
+            {{ beneficiaire.dateNaissance | date: 'dd/MM/yyyy' }}
+          </td>
+          <td *ngIf="beneficiaire.adherent === false" jhiTranslate="{{ 'udamgatewayApp.Sexe.' + beneficiaire.sexe }}">
+            {{ beneficiaire.sexe }}
+          </td>
+          <td *ngIf="beneficiaire?.adherent == false">
+            <div *ngIf="beneficiaire?.adherent == true; else elseBlock">
+              <span class="badge badge-success">OUI</span>
+            </div>
+            <ng-template #elseBlock><span class="badge badge-secondary">NON </span></ng-template>
+          </td>
+          <td *ngIf="beneficiaire.adherent === false">{{ beneficiaire.numeroPiece }}</td>
+          <td *ngIf="beneficiaire.adherent === false">
+            <div *ngIf="beneficiaire.typeBeneficiaire">
+              <a [routerLink]="['/type-beneficiaire', beneficiaire.typeBeneficiaire?.id, 'view']">
+                {{ beneficiaire.typeBeneficiaire?.libelle }}</a
+              >
+            </div>
+          </td>
+          <td *ngIf="beneficiaire.adherent === false">
+            <span
+              class="badge badge-success"
+              *ngIf="beneficiaire?.dateDebutc !== null && beneficiaire?.dateFinc !== null && beneficiaire?.etat?.toUpperCase() === 'ACTIVE'"
+            >
+              {{ beneficiaire?.dateDebutc | date: 'dd/MM/yyyy' }}-
+              {{ beneficiaire?.dateFinc | date: 'dd/MM/yyyy' }}
+            </span>
+            <span
+              class="badge badge-warning"
+              *ngIf="beneficiaire?.etat?.toUpperCase() == 'SUSPENDRE' && beneficiaire.adhesion?.dateFinc !== null"
+              >Suspendu(e)</span
+            >
+            <span
+              class="badge badge-danger"
+              *ngIf="beneficiaire?.etat?.toUpperCase() == 'BLOQUER' && beneficiaire.adhesion?.dateFinc !== null"
+              >Bloqué(e)</span
+            >
+            <span
+              class="badge badge-danger"
+              *ngIf="beneficiaire?.etat?.toUpperCase() == 'EXCLURE' && beneficiaire.adhesion?.dateFinc !== null"
+              >Exclu(e)</span
+            >
+            <span
+              class="badge badge-warning"
+              *ngIf="beneficiaire?.etat?.toUpperCase() == 'RADIER' && beneficiaire.adhesion?.dateFinc !== null"
+              >Radié(e)</span
+            >
+            <span
+              class="badge badge-danger"
+              *ngIf="beneficiaire?.dateDebutc == null && beneficiaire?.dateFinc == null && beneficiaire?.etat?.toUpperCase() === 'ACTIVE'"
+              >Cotisation expirée ou impayée
+            </span>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                *ngIf="
+                  beneficiaire.adhesion?.dateDebutc !== null &&
+                  beneficiaire.adhesion?.dateFinc !== null &&
+                  beneficiaire?.dateDebutc == null &&
+                  beneficiaire?.dateFinc == null
+                "
+                type="submit"
+                type="button"
+                class="btn btn-outline-warning fa fa-money largeur_btn"
+                (click)="payerCotisation(beneficiaire)"
+                title="Paiement Cotisation"
+              >
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button
+                [disabled]="beneficiaire.prenom === null || beneficiaire.etat !== 'Active'"
+                type="submit"
+                [routerLink]="['/beneficiaire', beneficiaire.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Details"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button
+                type="submit"
+                [routerLink]="['/beneficiaire', beneficiaire.id, 'edit']"
+                class="btn btn-outline-primary btn-sm"
+                data-cy="entityEditButton"
+                title="Modifier"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <button
+                type="submit"
+                (click)="quitterGroupe(beneficiaire)"
+                class="btn btn-outline-primary btn-sm"
+                data-cy="entityEditButton"
+                title="Changer l'état du bénéficiaire"
+              >
+                <fa-icon icon="times" style="color: red"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+              <!--
+             <button
+        [disabled]="beneficiaire.code === null"
+        type="submit"
+        (click)="delete(beneficiaire)"
+        class="btn btn-outline-danger btn-sm"
+        data-cy="entityDeleteButton"
+        title="Supprimer"
+      >
+        <fa-icon icon="times"></fa-icon>
+        <span class="d-none d-md-inline"></span>
+      </button>
+      -->
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="beneficiaires && beneficiaires.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

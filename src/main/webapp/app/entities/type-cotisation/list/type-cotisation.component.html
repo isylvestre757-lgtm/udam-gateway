@@ -1,0 +1,134 @@
+<div>
+  <h2 id="page-heading" data-cy="TypeCotisationHeading">
+    <span class="title-page" jhiTranslate="udamgatewayApp.typeCotisation.home.title">Type Cotisations</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadPage()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="udamgatewayApp.typeCotisation.home.refreshListLabel">Refresh List</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-type-cotisation"
+        [routerLink]="['/type-cotisation/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="udamgatewayApp.typeCotisation.home.createLabel"> Create a new Type Cotisation </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="typeCotisations?.length === 0">
+    <span jhiTranslate="udamgatewayApp.typeCotisation.home.notFound">No typeCotisations found</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="typeCotisations && typeCotisations.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="code">
+            <span jhiTranslate="udamgatewayApp.typeCotisation.code">Code</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="structureId">
+            <span jhiTranslate="udamgatewayApp.typeCotisation.structureId">Structure Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="userInsertId">
+            <span jhiTranslate="udamgatewayApp.typeCotisation.userInsertId">User Insert Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="userUpdateId">
+            <span jhiTranslate="udamgatewayApp.typeCotisation.userUpdateId">User Update Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateInsert">
+            <span jhiTranslate="udamgatewayApp.typeCotisation.dateInsert">Date Insert</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateUpdate">
+            <span jhiTranslate="udamgatewayApp.typeCotisation.dateUpdate">Date Update</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="intervalle.id">
+            <span jhiTranslate="udamgatewayApp.typeCotisation.intervalle">Intervalle</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="option.id">
+            <span jhiTranslate="udamgatewayApp.typeCotisation.option">Option</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let typeCotisation of typeCotisations; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/type-cotisation', typeCotisation.id, 'view']">{{ typeCotisation.id }}</a>
+          </td>
+          <td>{{ typeCotisation.code }}</td>
+          <td>{{ typeCotisation.structureId }}</td>
+          <td>{{ typeCotisation.userInsertId }}</td>
+          <td>{{ typeCotisation.userUpdateId }}</td>
+          <td>{{ typeCotisation.dateInsert | formatMediumDatetime }}</td>
+          <td>{{ typeCotisation.dateUpdate | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="typeCotisation.intervalle">
+              <a [routerLink]="['/intervalle', typeCotisation.intervalle?.id, 'view']">{{ typeCotisation.intervalle?.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="typeCotisation.option">
+              <a [routerLink]="['/option', typeCotisation.option?.id, 'view']">{{ typeCotisation.option?.id }}</a>
+            </div>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/type-cotisation', typeCotisation.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/type-cotisation', typeCotisation.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(typeCotisation)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="typeCotisations && typeCotisations.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

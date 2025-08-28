@@ -1,0 +1,50 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="tarificationForfaitaire">
+      <h2 data-cy="tarificationForfaitaireDetailsHeading">
+        <span jhiTranslate="udamgatewayApp.tarificationForfaitaire.detail.title">Tarification Forfaitaire</span>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ tarificationForfaitaire.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.tarificationForfaitaire.structureId">Structure Id</span></dt>
+        <dd>
+          <span>{{ tarificationForfaitaire.structureId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.tarificationForfaitaire.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ tarificationForfaitaire.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.tarificationForfaitaire.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ tarificationForfaitaire.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.tarificationForfaitaire.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ tarificationForfaitaire.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.tarificationForfaitaire.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ tarificationForfaitaire.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/tarification-forfaitaire', tarificationForfaitaire.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

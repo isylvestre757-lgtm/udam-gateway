@@ -1,0 +1,141 @@
+<div class="form-group" style="text-align: center">
+  <h2 id="jhi-groupe-heading">{{ title }}</h2>
+</div>
+<div class="row justify-content-center">
+  <div class="col-8 card">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <jhi-alert-error></jhi-alert-error>
+      <div class="row">
+        <div class="col">
+          <div class="form-group">
+            <label class="form-control-label" for="field_typeGroupe">Type Adhesion</label>
+            <select class="form-control" id="field_typeGroupe" data-cy="typeGroupe" name="typeGroupe" formControlName="typeGroupe" required>
+              <option [ngValue]="null"></option>
+              <option
+                [ngValue]="
+                  typeGroupeOption.id === editForm.get('typeGroupe')!.value?.id ? editForm.get('typeGroupe')!.value : typeGroupeOption
+                "
+                *ngFor="let typeGroupeOption of typeGroupesSharedCollection; trackBy: trackTypeGroupeById"
+              >
+                {{ typeGroupeOption.libelle }}
+              </option>
+            </select>
+          </div>
+        </div>
+        <hr />
+        <div class="col">
+          <div class="form-group">
+            <label class="form-control-label" for="field_denomination">Dénomination</label>
+            <input
+              type="text"
+              class="form-control"
+              name="denomination"
+              id="field_denomination"
+              data-cy="denomination"
+              formControlName="denomination"
+              required
+            />
+          </div>
+        </div>
+        <br />
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="form-group">
+            <label class="form-control-label" for="field_nbrMembre">Nombre Membres</label>
+            <input
+              type="number"
+              class="form-control"
+              name="nbrMembre"
+              id="field_nbrMembre"
+              data-cy="nbrMembre"
+              formControlName="nbrMembre"
+              min="5"
+              max="100"
+              required
+            />
+          </div>
+        </div>
+        <hr />
+        <div class="col">
+          <div class="form-group">
+            <label class="form-control-label" for="field_description">Déscription</label>
+            <input
+              type="text"
+              class="form-control"
+              name="description"
+              id="field_description"
+              data-cy="description"
+              formControlName="description"
+            />
+          </div>
+        </div>
+        <hr />
+      </div>
+      <div>
+        <!--<div class="form-group">
+          <label class="form-control-label" for="field_montantAdhesion">Montant Adhésion</label>
+
+          <select
+            class="form-control"
+            name="nbrMembre!*1000"
+            id="field_montantAdhesion"
+            data-cy="nbrMembre!*1000"
+            formControlName="montantAdhesion"
+            (change)="calculMontant()"
+
+            readonly
+            required
+          >
+            <option value="{{ nbrMembre! * 1000 }}" selected>{{ nbrMembre! * 1000 }}</option>
+          </select>
+        </div>-->
+        <div class="form-group">
+          <label class="form-control-label" for="field_typeBeneficiaire">Type Bénéficiaire</label>
+          <select
+            class="form-control"
+            id="field_typeBeneficiaire"
+            data-cy="typeGroupe"
+            name="typeBeneficiaire"
+            formControlName="typeBeneficiaire"
+            required
+          >
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="
+                typeBeneficiaireOption.id === editForm.get('typeBeneficiaire')!.value?.id
+                  ? editForm.get('typeBeneficiaire')!.value
+                  : typeBeneficiaireOption
+              "
+              *ngFor="let typeBeneficiaireOption of typeBeneficiairesSharedCollection; trackBy: trackTypeBeneficiaireById"
+            >
+              {{ typeBeneficiaireOption.libelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="custom-control custom-switch">
+          <input type="checkbox" class="custom-control-input" name="etat" id="field_etat" data-cy="etat" formControlName="etat" />
+          <label class="custom-control-label" for="field_etat"> [cliquez sur ce bouton pour activer l'état] </label>
+        </div>
+      </div>
+      <br /><br />
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+{
+  "udamgatewayApp": {
+    "beneficiaire": {
+      "home": {
+        "title": "Beneficiaires",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Beneficiaire",
+        "createOrEditLabel": "Create or edit a Beneficiaire",
+        "notFound": "No Beneficiaires found"
+      },
+      "created": "Un nouveau bénéficiare crée avec succé {{ param }}",
+      "updated": " bénéficiare  {{ param }} mis à jour avec succé",
+      "deleted": "A Beneficiaire is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Voulez vous vraiment supprimer cette adhesion {{ id }}?"
+      },
+      "detail": {
+        "title": "Beneficiaire"
+      },
+      "id": "ID",
+      "code": "Code",
+      "nom": "Nom",
+      "prenom": "Prenom",
+      "adresse": "Adresse",
+      "dateNaissance": "Date Naissance",
+      "lieuNaissance": "Lieu Naissance",
+      "telephone": "Telephone",
+      "email": "Email",
+      "sexe": "Sexe",
+      "photo": "Photo",
+      "numeroPiece": "Numero Piece",
+      "activitePrincipal": "Activite Principal",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update",
+      "typeBeneficiaire": "Type Beneficiaire",
+      "typePiece": "Type Piece"
+    }
+  }
+}

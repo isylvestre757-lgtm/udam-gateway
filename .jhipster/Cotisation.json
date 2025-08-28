@@ -1,0 +1,65 @@
+{
+  "name": "Cotisation",
+  "fields": [
+    {
+      "fieldName": "nbrMembre",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "montantUnitaire",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "totalAPayer",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "dateDebut",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "dateFin",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "structureId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "userInsertId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "userUpdateId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "dateInsert",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "dateUpdate",
+      "fieldType": "Instant"
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipType": "many-to-one",
+      "otherEntityName": "typeCotisation",
+      "otherEntityRelationshipName": "cotisation",
+      "relationshipName": "typeCotisation"
+    }
+  ],
+  "entityTableName": "cotisation",
+  "dto": "no",
+  "pagination": "pagination",
+  "service": "no",
+  "jpaMetamodelFiltering": false,
+  "fluentMethods": true,
+  "readOnly": false,
+  "embedded": false,
+  "applications": ["udamgateway"],
+  "skipServer": true,
+  "databaseType": "sql",
+  "changelogDate": "20211018100205"
+}

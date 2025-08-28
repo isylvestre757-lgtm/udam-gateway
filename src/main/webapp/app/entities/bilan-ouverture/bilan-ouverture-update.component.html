@@ -1,0 +1,242 @@
+<div class="row justify-content-center">
+  <div class="col-8 custom-card">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+      <div class="form-group" [hidden]="bilanOuverture.id" style="text-align: center">
+        <h2 id="jhi-bilan-ouverture-heading">Faire un Bilan d'Ouverture</h2>
+      </div>
+      <div class="form-group" [hidden]="!bilanOuverture.id" style="text-align: center">
+        <h2 id="jhi-bilan-ouverture-heading">
+          Modifier ce Bilan d'Ouverture: <b>{{ bilanOuverture?.exercice?.annee }}</b>
+        </h2>
+      </div>
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="justify-content-center" style="border: 1px solid lightgray; padding: 2%">
+          <fieldset>
+            <div class="row col-md-12">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="form-control-label" for="field_exercice">Exercice</label> <span style="color: red">*</span>
+                  <select class="form-control" id="field_exercice" name="exercice" [(ngModel)]="bilanOuverture.exercice" readonly>
+                    <option
+                      [ngValue]="exerciceOption.id === bilanOuverture?.exercice?.id ? bilanOuverture?.exercice : exerciceOption"
+                      *ngFor="let exerciceOption of exercices; trackBy: trackExerciceById"
+                    >
+                      {{ exerciceOption?.annee }}
+                    </option>
+                  </select>
+                  <div [hidden]="!(editForm.controls.exercice?.dirty && editForm.controls.exercice?.invalid)">
+                    <small class="form-text text-danger" [hidden]="!editForm.controls.exercice?.errors?.required">
+                      Champ obligatoire.
+                    </small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="form-control-label" for="field_dateOuverture">Date Ouverture</label> <span style="color: red">*</span>
+                  <div class="d-flex">
+                    <input
+                      id="field_dateOuverture"
+                      type="text"
+                      class="form-control"
+                      name="dateOuverture"
+                      ngbDatepicker
+                      #dateOuvertureDp="ngbDatepicker"
+                      [(ngModel)]="bilanOuverture.dateOuverture"
+                      required
+                    />
+                    <span class="input-group-append">
+                      <button type="button" class="btn btn-secondary" (click)="dateOuvertureDp.toggle()">
+                        <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-control-label" for="field_typeRessource">Type Ressource</label> <span style="color: red">*</span>
+                <select
+                  class="form-control"
+                  name="typeRessource"
+                  [(ngModel)]="codeTypeRessource"
+                  (change)="getCompteByTypeRessource()"
+                  id="field_typeRessource"
+                  required
+                >
+                  <option [ngValue]="null"></option>
+                  <option
+                    [ngValue]="
+                      typeRessourcesOption.id === bilanOuverture.compte?.typeRessource?.id
+                        ? bilanOuverture.compte!.typeRessource
+                        : typeRessourcesOption
+                    "
+                    *ngFor="let typeRessourcesOption of typeRessources; trackBy: trackCompteById"
+                  >
+                    {{ typeRessourcesOption.libelle }}
+                  </option>
+                </select>
+                <div [hidden]="!(editForm.controls.typeRessource?.dirty && editForm.controls.typeRessource?.invalid)">
+                  <small class="form-text text-danger" [hidden]="!editForm.controls.typeRessource?.errors?.required">
+                    Champ obligatoire.
+                  </small>
+                </div>
+              </div>
+            </div>
+
+            <!-- <div class="row col-md-12" style="margin-top: 1%">
+              <div class="col-md-6">
+                <label class="form-control-label" for="field_typeRessource">Type Ressource</label> <span style="color: red">*</span>
+                <select
+                  class="form-control"
+                  name="typeRessource"
+                  [(ngModel)]="codeTypeRessource"
+                  (change)="getCompteByTypeRessource()"
+                  id="field_typeRessource"
+                  required
+                >
+                  <option [ngValue]="null"></option>
+                  <option
+                    [ngValue]="
+                      typeRessourcesOption.id === bilanOuverture.compte?.typeRessource?.id
+                        ? bilanOuverture.compte!.typeRessource
+                        : typeRessourcesOption
+                    "
+                    *ngFor="let typeRessourcesOption of typeRessources; trackBy: trackCompteById"
+                  >
+                    {{ typeRessourcesOption.libelle }}
+                  </option>
+                </select>
+                <div [hidden]="!(editForm.controls.typeRessource?.dirty && editForm.controls.typeRessource?.invalid)">
+                  <small class="form-text text-danger" [hidden]="!editForm.controls.typeRessource?.errors?.required">
+                    Champ obligatoire.
+                  </small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-control-label" for="field_compte">Compte</label> <span style="color: red">*</span>
+                <select class="form-control" id="field_compte" name="compte" [(ngModel)]="bilanOuverture.compte">
+                  <option [ngValue]="null"></option>
+                  <option
+                    [ngValue]="compteOption.id === bilanOuverture.compte?.id ? bilanOuverture.compte : compteOption"
+                    *ngFor="let compteOption of comptesStructure; trackBy: trackCompteById"
+                  >
+                    {{ compteOption.numero }} - {{ compteOption.libelle }}
+                  </option>
+                </select>
+                <div [hidden]="!(editForm.controls.compte?.dirty && editForm.controls.compte?.invalid)">
+                  <small class="form-text text-danger" [hidden]="!editForm.controls.compte?.errors?.required"> Champ obligatoire. </small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row col-md-12">
+              <div class="col-md-6">
+              <label class="form-control-label" for="field_montant">Montant</label> <span style="color: red">*</span>
+              <input
+                type="number"
+                class="form-control"
+                name="montant"
+                min="0"
+                id="field_montant"
+                [(ngModel)]="bilanOuverture.montant"
+                required
+              />
+              <div [hidden]="!(editForm.controls.montant?.dirty && editForm.controls.montant?.invalid)">
+                <small class="form-text text-danger" [hidden]="!editForm.controls.montant?.errors?.required"> Champ obligatoire. </small>
+              </div>
+              </div>
+            </div>-->
+          </fieldset>
+          <div class="table-responsive" *ngIf="comptesStructure && comptesStructure.length > 0">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th><span>Numéro</span></th>
+                  <th><span> Libellé</span></th>
+                  <th><span> Montant</span></th>
+                  <th><span> Choisir </span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let compteOption of comptesStructure">
+                  <td>
+                    {{ compteOption?.numero }}
+                  </td>
+                  <td>
+                    {{ compteOption?.libelle }}
+                  </td>
+                  <td>
+                    <!--  <div class="col-md-6">
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="montant"
+                      min="0"
+                      id="field_montant"
+                      [(ngModel)]="bilanOuverture.montant"
+                      required
+                    />
+                    <div [hidden]="!(editForm.controls.montant?.dirty && editForm.controls.montant?.invalid)">
+                      <small class="form-text text-danger" [hidden]="!editForm.controls.montant?.errors?.required"> Champ obligatoire. </small>
+                    </div>
+                  </div>-->
+                    <div class="col-md-6">
+                      <input
+                        type="number"
+                        maxlength="3"
+                        min="0"
+                        name="montant"
+                        id="field_montant"
+                        [(ngModel)]="compteOption.montant"
+                        required
+                        [disabled]="isSaving || !compteOption.isChecked"
+                        [attr.required]="compteOption.isChecked ? true : null"
+                        [ngModelOptions]="{ standalone: true }"
+                      />
+                    </div>
+                  </td>
+                  <td>
+                    <input type="checkbox" [ngModel]="compteOption?.isChecked" (change)="add($event, compteOption)" />
+                  </td>
+                  <td>
+                    <ng-container *ngIf="compteOption?.isChecked; else notChecked">
+                      <span style="color: green">&#x2714;</span>
+                    </ng-container>
+                    <ng-template #notChecked>&nbsp;</ng-template>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div *ngIf="comptesStructure && comptesStructure.length > 0">
+            <div class="d-flex justify-content-center">
+              <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"> </jhi-item-count>
+            </div>
+            <div class="d-flex justify-content-center">
+              <ngb-pagination
+                [collectionSize]="totalItems"
+                [(page)]="ngbPaginationPage"
+                [pageSize]="itemsPerPage"
+                [maxSize]="5"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                (pageChange)="getCompteByTypeRessource($event)"
+              ></ngb-pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br />
+      <div style="float: right">
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+        <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+          <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

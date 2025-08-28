@@ -1,0 +1,46 @@
+<!--<form name="deleteForm" (ngSubmit)="confirmDelete(personne)">
+    <div class="modal-header">
+        <h4 class="modal-title">Confirmation de la suppression</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
+                (click)="clear()">&times;</button>
+    </div>
+    <div class="modal-body">
+        <jhi-alert-error></jhi-alert-error>
+        <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''"
+            >{{ successMessage }}
+        </ngb-alert>
+        <p id="jhi-delete-personne-heading">Voulez-vous vraiment supprimer cette personne? <b>{{personne?.prenom }} {{personne?.nom }}</b></p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="clear()">
+            <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+        <button id="jhi-confirm-delete-personne" type="submit" class="btn btn-danger">
+            <fa-icon [icon]="'times'"></fa-icon>&nbsp;<span>Supprimer</span>
+        </button>
+    </div>
+</form>-->
+<form name="deleteForm" (ngSubmit)="confirmDelete(compte, personne)">
+  <div class="modal-header">
+    <h4 class="modal-title">Confirmez la suppression</h4>
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" (click)="clear()">&times;</button>
+  </div>
+  <div class="modal-body">
+    <jhi-alert-error></jhi-alert-error>
+    <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''"
+      >{{ successMessage }}
+    </ngb-alert>
+    <p id="jhi-delete-compte-assureur-heading">
+      Etes-vous sûr de vouloir supprimer le compte "{{ compte?.login }}" de cette Personne
+      <b> "{{ personne?.prenom }} {{ personne?.nom }}"</b>
+    </p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="clear()">
+      <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+    </button>
+    <button id="jhi-confirm-delete-compte-assureur" type="submit" class="btn btn-danger">
+      <fa-icon [icon]="'times'"></fa-icon>&nbsp;<span>Supprimer</span>
+    </button>
+  </div>
+</form>

@@ -1,0 +1,212 @@
+<div>
+  <!-- <h2 id="page-heading">
+        <span>Compte Résultat Allegé</span>
+    </h2> -->
+  <div class="table" id="TabCompteResultat" #TabCompteResultat>
+    <table id="compte-resultat" class="table table-sm">
+      <thead>
+        <tr>
+          <th colspan="5">
+            <h4><a>COMPTE DE RESULTAT ALLEGE</a></h4>
+          </th>
+          <th style="visibility: hidden; border-right: hidden; border-top: hidden"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td colspan="3">
+            Dénomination sociale de l'entreprise:
+            <span
+              ><a>{{ lib_structure_connect }}</a></span
+            ><br />
+            MUTUELLE:
+            <span
+              ><a>{{ lib_structure_connect }}</a></span
+            >
+            <br />
+            Adresse:
+            <span
+              ><a>{{ adr_structure_connect }}</a></span
+            ><br /><br />
+            N° d'Identification au Registre des Mutuelles Sociales :
+          </td>
+          <td colspan="2">
+            <br />
+            Sigle usuel:
+            <span
+              ><a>{{ code_structure_connect }}</a></span
+            >
+            <br />
+            Durée de l'exercice N-1 <br /><br />
+            Exercice clos le: &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; Durée (en mois) : 12
+          </td>
+          <td style="border-right: hidden; border-top: hidden"></td>
+        </tr>
+        <tr>
+          <td>Réf.</td>
+          <td colspan="2">POSTES</td>
+          <td>Exercice N</td>
+          <td>Exercice N-1</td>
+          <td style="border-right: hidden; border-top: hidden"></td>
+        </tr>
+        <!--             
+            <tr *ngFor="let cptRes of comptesclasse7 ;" style="border-bottom:hidden;">
+                <td>{{cptRes.numero}}</td>
+                <td colspan="2">{{cptRes.libelle}}</td>
+                <td></td>
+                <td></td>
+
+            </tr>
+            <tr style="border-bottom:hidden;">
+              <td></td>
+              <td colspan="2"></td>
+              <td></td>
+              <td></td>
+            </tr> 
+          -->
+
+        <tr *ngFor="let cptRes of comptesresultat7" style="border-bottom: hidden">
+          <!-- <div style="width: 100%"> -->
+          <td>{{ cptRes?.comptePrincipal?.numero }}</td>
+          <td colspan="2">{{ cptRes?.comptePrincipal?.libelle }}</td>
+          <td>{{ cptRes?.montantTotalN?.toLocaleString('fr-FR') }}</td>
+          <td>{{ cptRes?.montantTotalNmoins1?.toLocaleString('fr-FR') }}</td>
+          <td style="border-right: hidden; border-top: hidden"></td>
+        </tr>
+
+        <tr style="border-bottom: hidden">
+          <td></td>
+          <td><a> ACTIVITES ORDINAIRES</a></td>
+          <td style="width: 30%; border-left: hidden"><a>(A)</a></td>
+          <td>
+            <a>{{ montantAExoN?.toLocaleString('fr-FR') }}</a>
+          </td>
+          <td>
+            <a>{{ montantAExoNmoins1?.toLocaleString('fr-FR') }}</a>
+          </td>
+          <td style="border-right: hidden; border-top: hidden"></td>
+        </tr>
+
+        <tr style="border-bottom: hidden">
+          <td></td>
+          <td></td>
+          <td style="border-left: hidden"></td>
+          <td></td>
+          <td></td>
+          <td style="border-right: hidden; border-top: hidden"></td>
+        </tr>
+
+        <tr *ngFor="let cptRes of comptesresultat6" style="border-bottom: hidden">
+          <!-- <div style="width: 100%"> -->
+          <td>{{ cptRes?.comptePrincipal?.numero }}</td>
+          <td colspan="2">{{ cptRes?.comptePrincipal?.libelle }}</td>
+          <td>{{ cptRes?.montantTotalN?.toLocaleString('fr-FR') }}</td>
+          <td>{{ cptRes?.montantTotalNmoins1?.toLocaleString('fr-FR') }}</td>
+          <td style="border-right: hidden; border-top: hidden"></td>
+        </tr>
+
+        <tr style="border-bottom: hidden">
+          <td></td>
+          <td><a> CHARGES ACTIVITES ORDINAIRES</a></td>
+          <td style="border-left: hidden"><a>(B)</a></td>
+          <td>
+            <a>{{ montantBExoN?.toLocaleString('fr-FR') }}</a>
+          </td>
+          <td>
+            <a>{{ montantBExoNmoins1?.toLocaleString('fr-FR') }}</a>
+          </td>
+          <td style="border-right: hidden; border-top: hidden"></td>
+        </tr>
+
+        <tr style="border-bottom: hidden">
+          <td></td>
+          <td></td>
+          <td style="border-left: hidden"></td>
+          <td></td>
+          <td></td>
+          <td style="border-right: hidden; border-top: hidden"></td>
+        </tr>
+
+        <tr *ngFor="let cptRes of comptesresultat8; let i = index" style="border-bottom: hidden">
+          <!-- <div style="width: 100%"> -->
+          <td>{{ cptRes?.comptePrincipal?.numero }}</td>
+          <td>{{ cptRes?.comptePrincipal?.libelle }} <span style="text-align: right"></span></td>
+          <td style="border-left: hidden">({{ alphabet[i] }})</td>
+          <td>{{ cptRes?.montantTotalN?.toLocaleString('fr-FR') }}</td>
+          <td>{{ cptRes?.montantTotalNmoins1?.toLocaleString('fr-FR') }}</td>
+          <td style="border-right: hidden; border-top: hidden"></td>
+        </tr>
+
+        <tr style="border-bottom: hidden">
+          <td></td>
+          <td></td>
+          <td style="border-left: hidden"></td>
+          <td></td>
+          <td></td>
+          <td style="border-right: hidden; border-top: hidden"></td>
+        </tr>
+
+        <tr>
+          <td></td>
+          <td>
+            <!--                  
+                Cotisations <br/>Variation des provisions techniques sur Cotisations<br/>Subventions d'exploitation<br/>
+                Autres produits d'exploitation<br/>Revenus financiers<br/>Transfert de charges<br/>Reprise de provisions<br/>
+                <a> ACTIVITES ORDINAIRES</a><br/>
+              
+                <br/>Charges de prestations<br/>Variation des provisions techniques sur prestations<br/>
+                  Matieres et fournitures<br/>Transports<br/>Services exterieurs<br/>Charges de personnel<br/>Autres charges d'exploitation<br/>
+                  Charges provisionnées fin. placements<br/>Dotations aux Amortissements et aux provisions<br/>
+                  <a> CHARGES ACTIVITES ORDINAIRES</a><br/>
+                
+                <br/>Produits hors activités ordinaires (H.A.O) &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;  <a>(C)</a>
+                <br/>Subventions d'Equilibre&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;  <a>(D)</a><br/>
+                <br/>Charges hors activités ordinaires(H.A.O)&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;  <a>(E)</a><br/><br/> 
+                -->
+            <a> EXCEDENT OU INSUFFISANCE NET DE LA PERIODE</a>
+          </td>
+          <td style="border-left: hidden"><a>A-B+C+D-E</a></td>
+          <td>
+            <a>{{ montantNetExoN?.toLocaleString('fr-FR') }}</a>
+          </td>
+          <td>
+            <a>{{ montantNetExoNmoins1?.toLocaleString('fr-FR') }}</a>
+          </td>
+          <td style="border-right: hidden; border-top: hidden; border-bottom: hidden"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <button
+      type="submit"
+      class="btn btn-primary"
+      data-cy="entityDetailsButton"
+      style="float: right; margin-right: 1em"
+      (click)="Imprimer()"
+    >
+      <fa-icon icon="save"></fa-icon>
+      <span class="d-none d-md-inline">IMPRIMER</span>
+    </button>
+
+    <button
+      type="submit"
+      class="btn btn-success"
+      data-cy="entityDetailsButton"
+      style="float: right; margin-right: 2em"
+      (click)="fireEvent()"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+        <path
+          d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"
+        />
+        <path
+          d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"
+        />
+      </svg>
+      <span class="d-none d-md-inline">EXPORTER</span>
+    </button>
+    <br /><br />
+  </div>
+</div>

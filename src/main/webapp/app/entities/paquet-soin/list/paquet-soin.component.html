@@ -1,0 +1,128 @@
+<div style="margin-left: 2%; margin-right: 2%">
+  <h2 id="page-heading" data-cy="PaquetSoinHeading">
+    <span class="title-page" class="title-page">Paquets de Bénéfices</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadPage()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Raffraîchir</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-paquet-soin"
+        [routerLink]="['/paquet-soin/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Nouveau</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert></jhi-alert>
+  <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''">{{
+    successMessage
+  }}</ngb-alert>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+  <div class="row">
+    <div class="col-md-8">
+      <div class="input-group" id="adv-search">
+        <input type="text" class="form-control" name="motCles" id="field_motCles" [(ngModel)]="motCles" placeholder="Code, libellé" />
+        <div class="input-group-btn">
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-secondary" (click)="recherche()" title="Rechercher">
+              <fa-icon [icon]="'search'"></fa-icon>
+            </button>
+          </div>
+
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-danger" (click)="effacer()" title="Effacer"><fa-icon [icon]="'times'"></fa-icon></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <br />
+
+  <div class="alert alert-warning" id="no-result" *ngIf="paquetSoins?.length === 0">
+    <span>Aucun paquet de Bénéfices trouvé</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="paquetSoins && paquetSoins.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="code"><span>Code</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="libelle"><span>Libellé</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="libelle"><span>Taux (%)</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let paquetSoin of paquetSoins; trackBy: trackId" data-cy="entityTable">
+          <td>{{ paquetSoin.code }}</td>
+          <td>{{ paquetSoin.libelle }}</td>
+          <td>{{ paquetSoin.taux }}</td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/paquet-soin', paquetSoin.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Details "
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/paquet-soin', paquetSoin.id, 'edit']"
+                class="btn btn-outline-primary btn-sm"
+                data-cy="entityEditButton"
+                title="Modifier"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <button
+                type="submit"
+                (click)="delete(paquetSoin)"
+                class="btn btn-outline-danger btn-sm"
+                data-cy="entityDeleteButton"
+                title="Supprimer"
+              >
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="paquetSoins && paquetSoins.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

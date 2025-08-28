@@ -1,0 +1,25 @@
+{
+  "udamgatewayApp": {
+    "typePiece": {
+      "home": {
+        "title": "Type Pieces",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Type Piece",
+        "createOrEditLabel": "Create or edit a Type Piece",
+        "notFound": "No Type Pieces found"
+      },
+      "created": "A new Type Piece is created with identifier {{ param }}",
+      "updated": "A Type Piece is updated with identifier {{ param }}",
+      "deleted": "A Type Piece is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Type Piece {{ id }}?"
+      },
+      "detail": {
+        "title": "Type Piece"
+      },
+      "id": "ID",
+      "code": "Code",
+      "libelle": "Libelle"
+    }
+  }
+}

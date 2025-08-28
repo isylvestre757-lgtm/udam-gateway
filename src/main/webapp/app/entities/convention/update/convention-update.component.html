@@ -1,0 +1,528 @@
+<div class="row justify-content-center">
+  <div class="col-12">
+    <div>
+      <h3 id="jhi-adhesion-heading">
+        <span class="title-page">{{ this.title }} d'une Convention </span>
+        <div class="float-right">
+          <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+            <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+          </button>
+        </div>
+      </h3>
+    </div>
+
+    <div>
+      <!--  <jhi-alert-error></jhi-alert-error> -->
+      <!-- <jhi-alert></jhi-alert> -->
+      <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''"
+        >{{ successMessage }}
+      </ngb-alert>
+      <div class="row" style="margin-top: 2%; margin-bottom: 1%">
+        <div class="col-md-6">
+          <div class="card">
+            <span class="card-header header-list" style="font-size: medium">Informations convention</span>
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-11" style="margin-top: 1%">
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_typeFacturation"
+                          >Type facturation <span class="text-required">*</span></label
+                        >
+                        <select
+                          *ngIf="convention == undefined"
+                          class="form-control form-control-sm"
+                          id="field_typeFacturation"
+                          name="typeFacturation"
+                          (change)="loadForOrPaq($event)"
+                          required
+                          [(ngModel)]="infosConvention.typeFacturation"
+                        >
+                          <option value="null"></option>
+                          <option value="PARACTE">{{ 'udamgatewayApp.TypeFacturation.PARACTE' | translate }}</option>
+                          <option valuegg="FORFAITAIRE">{{ 'udamgatewayApp.TypeFacturation.FORFAITAIRE' | translate }}</option>
+                        </select>
+
+                        <input
+                          *ngIf="convention != undefined"
+                          class="form-control form-control-sm"
+                          id="field_typeFacturation"
+                          type="text"
+                          name="typeFacturation"
+                          [(ngModel)]="infosConvention.typeFacturation"
+                          disabled
+                        />
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_denomination"
+                          >Dénomination <span class="text-required">*</span></label
+                        >
+                        <input
+                          type="text"
+                          class="form-control form-control-sm"
+                          pattern="[A-Za-z]{20}"
+                          name="denomination"
+                          id="field_denomination"
+                          [(ngModel)]="infosConvention.denomination"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_dateDebutPeriode"
+                          >Début Période <span class="text-required">*</span></label
+                        >
+                        <div class="input-group">
+                          <input
+                            id="field_dateDebutPeriode"
+                            type="date"
+                            class="form-control form-control-sm"
+                            name="dateDebutPeriode"
+                            [(ngModel)]="infosConvention.dateDebutPeriode"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_dateFinPeriode"
+                          >Fin Période <span class="text-required">*</span></label
+                        >
+                        <div class="input-group">
+                          <input
+                            id="field_dateFinPeriode"
+                            type="date"
+                            class="form-control form-control-sm"
+                            name="dateFinPeriode"
+                            [(ngModel)]="infosConvention.dateFinPeriode"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_caution">Caution/pré paiement </label>
+                        <input
+                          type="number"
+                          min="0"
+                          class="form-control form-control-sm"
+                          name="caution"
+                          id="field_caution"
+                          [(ngModel)]="infosConvention.caution"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group" style="margin-top: 10%">
+                        <div class="custom-control custom-switch">
+                          <input
+                            type="checkbox"
+                            class="custom-control-input form-control-sm"
+                            name="etat"
+                            id="field_etat"
+                            [(ngModel)]="infosConvention.etat"
+                          />
+                          <label class="custom-control-label" for="field_etat"> [cliquez sur ce bouton pour activer l'état] </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <div [hidden]="!(editForm.controls.structureAssureurId?.dirty && editForm.controls.structureAssureurId?.invalid)">
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.structureAssureurId?.errors?.required">
+                            Champ obligatoire.
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <div
+                          [hidden]="
+                            !(
+                              editForm.controls.structurestructurePrestataireId?.dirty &&
+                              editForm.controls.structurestructurePrestataireId?.invalid
+                            )
+                          "
+                        >
+                          <small
+                            class="form-text text-danger"
+                            [hidden]="!editForm.controls.structurestructurePrestataireId?.errors?.required"
+                          >
+                            Champ obligatoire.
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <div [hidden]="!(editForm.controls.structureAssureurId?.dirty && editForm.controls.structureAssureurId?.invalid)">
+                          <small class="form-text text-danger" [hidden]="!editForm.controls.structureAssureurId?.errors?.required">
+                            Champ obligatoire.
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- </div> -->
+        </div>
+
+        <div class="col-md-6">
+          <div class="card">
+            <span class="card-header header-list" style="font-size: medium">Informations: Localisation & Pièces administratifs</span>
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-11" style="margin-top: 1%">
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_region">Région</label>
+                        <span style="color: red">*</span>
+                        <select
+                          class="form-control form-control-sm"
+                          id="field_region"
+                          name="region"
+                          [(ngModel)]="v_region"
+                          (change)="getDepartementsByRegion(v_region?.id)"
+                          required
+                        >
+                          <option [ngValue]="null"></option>
+                          <option
+                            [ngValue]="regionOption.id === v_region?.id ? v_region : regionOption"
+                            *ngFor="let regionOption of regions; trackBy: trackRegionById"
+                          >
+                            {{ regionOption.libelle }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_departement">Département</label>
+                        <span style="color: red">*</span>
+                        <select class="form-control form-control-sm" id="field_departement" name="departement" [(ngModel)]="v_departement">
+                          <option [ngValue]="null"></option>
+                          <option
+                            [ngValue]="departementOption.id === v_departement?.id ? v_departement : departementOption"
+                            *ngFor="let departementOption of departements"
+                          >
+                            {{ departementOption.libelle }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_typeStructure">Type Structure</label>
+                        <span style="color: red">*</span>
+                        <select
+                          class="form-control form-control-sm"
+                          id="field_typeStructure"
+                          name="Structure"
+                          [(ngModel)]="typeStructure"
+                          required
+                          (change)="getPrestataireByTypeStructureAndRegion(typeStructure?.id, v_departement?.id)"
+                        >
+                          <option
+                            [ngValue]="typeStructureOption.id === typeStructure?.id ? typeStructure : typeStructureOption"
+                            *ngFor="let typeStructureOption of typeStructuresPrestataire"
+                          >
+                            {{ typeStructureOption.libelle }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group">
+                        <label class="form-control-label form-control-label-sm" for="field_structurePrestataireId">Prestataire</label>
+                        <span style="color: red">*</span>
+                        <select
+                          class="form-control form-control-sm"
+                          name="structurePrestataireId"
+                          id="field_structurePrestataireId"
+                          [(ngModel)]="infosConvention.structurePrestataireId"
+                          required
+                        >
+                          <!-- <option [ngValue]="null"></option> -->
+                          <option
+                            [ngValue]="
+                              prestataireOption.id === infosConvention.structurePrestataireId
+                                ? infosConvention.structurePrestataireId
+                                : prestataireOption.id
+                            "
+                            *ngFor="let prestataireOption of prestataires; trackBy: trackPrestataireById"
+                          >
+                            {{ prestataireOption.structure?.libelle }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="card-block">
+                    <div class="row justify-content-center">
+                      <div class="col-11">
+                        <div>
+                          <br />
+                          <button
+                            type="button"
+                            id="ajout-piece"
+                            class="btn btn-primary"
+                            (click)="ajoutPiece()"
+                            [disabled]="convention === undefined || convention.id === null || isSaving"
+                          >
+                            <fa-icon icon="plus"></fa-icon>&nbsp;<span>Ajouter une pièce</span>
+                          </button>
+                          <br /><br />
+                          <div
+                            class="table-responsive"
+                            id="entities"
+                            *ngIf="
+                              documentsAdministratif !== undefined && documentsAdministratif.length > 0 && documentsAdministratif !== null
+                            "
+                          >
+                            <table class="table table-striped" aria-describedby="page-heading">
+                              <thead>
+                                <tr>
+                                  <th scope="col"><span>Type Pièce</span></th>
+                                  <th scope="col"><span>Nom</span></th>
+                                  <th scope="col"><span>Actions</span></th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr *ngFor="let documentAdministratif of documentsAdministratif" data-cy="entityTable">
+                                  <td>{{ documentAdministratif.typeDocument }}</td>
+                                  <td>{{ documentAdministratif.nomDocument }}</td>
+                                  <td class="text-right">
+                                    <div class="btn-group">
+                                      <button
+                                        type="button"
+                                        (click)="
+                                          openFile(
+                                            documentAdministratif.nomDocument,
+                                            documentAdministratif?.fichier,
+                                            documentAdministratif?.fichierContentType
+                                          )
+                                        "
+                                        class="btn btn-outline-dark"
+                                        data-cy="entityDetailsButton"
+                                        title="Ouvrir ce document administratif"
+                                      >
+                                        <fa-icon icon="eye"></fa-icon>
+                                        <span class="d-none d-md-inline"></span>
+                                      </button>
+
+                                      <button
+                                        type="button"
+                                        (click)="deleteDocument(documentAdministratif)"
+                                        class="btn btn-outline-danger"
+                                        data-cy="entityDeleteButton"
+                                        title="Supprimer ce document administratif"
+                                      >
+                                        <fa-icon icon="times"></fa-icon>
+                                        <span class="d-none d-md-inline"></span>
+                                      </button>
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <br />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 2%">
+        <div class="col-12">
+          <div
+            class="custom-control custom-switch card"
+            *ngIf="typeFact === 'FORFAITAIRE' || this.infosConvention.typeFacturation === 'FORFAITAIRE'"
+          >
+            <dt style="margin-top: 0.5%; margin-bottom: 0.5%"><span> Liste des forfaits</span></dt>
+            <div class="table-responsive" *ngIf="infosConvention?.infosConventionForfait">
+              <table class="table table-striped">
+                <thead>
+                  <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPageF.bind(this)">
+                    <th></th>
+                    <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                    <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                    <th jhiSortBy="montant"><span>Montant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                    <th jhiSortBy="taux"><span>Taux (%)</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                    <th jhiSortBy="ticket_moderateur"><span>Ticket modérateur</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                    <th jhiSortBy="tiers_payant"><span>Tiers payant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let infoConventionForfait of infosConvention.infosConventionForfait">
+                    <td>
+                      <input type="checkbox" [(ngModel)]="infoConventionForfait.isChecked" (change)="add($event, infoConventionForfait)" />
+                    </td>
+                    <td>{{ infoConventionForfait?.code }}</td>
+                    <td>{{ infoConventionForfait?.libelle }}</td>
+                    <td>{{ infoConventionForfait?.montant?.toLocaleString('fr-FR') }}</td>
+                    <td>{{ infoConventionForfait?.taux }}</td>
+                    <td>{{ infoConventionForfait?.ticketModerateur?.toLocaleString('fr-FR') }}</td>
+                    <td>{{ infoConventionForfait?.tiersPayant?.toLocaleString('fr-FR') }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div *ngIf="infosConvention?.infosConventionForfait && infosConvention?.infosConventionForfait?.length! > 0">
+              <div class="row justify-content-center">
+                <jhi-item-count [params]="{ page: page, totalItems: totalItemsF, itemsPerPage: itemsPerPage }"></jhi-item-count>
+              </div>
+
+              <div class="row justify-content-center">
+                <ngb-pagination
+                  [collectionSize]="totalItemsF"
+                  [(page)]="ngbPaginationPage"
+                  [pageSize]="3"
+                  [maxSize]="5"
+                  [rotate]="true"
+                  [boundaryLinks]="true"
+                  (pageChange)="loadPageF($event)"
+                ></ngb-pagination>
+              </div>
+            </div>
+
+            <br />
+          </div>
+
+          <div
+            class="custom-control custom-switch card"
+            *ngIf="typeFact === 'PARACTE' || this.infosConvention.typeFacturation === 'PARACTE'"
+          >
+            <dt style="margin-top: 0.5%; margin-bottom: 0.5%"><span>Liste des paquets de bénéfices</span></dt>
+
+            <div class="table-responsive" *ngIf="infosConvention?.infosConventionPaquetBen">
+              <table class="table table-striped">
+                <thead>
+                  <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPageA.bind(this)">
+                    <th>
+                      <input type="checkbox" checked (change)="addAll($event)" />
+                    </th>
+                    <!-- <th><input type="checkbox" [disabled]="isSaving" [(ngModel)]="allItemsSelected" (change)="selectAll($event)" /></th>  -->
+                    <th jhiSortBy="TypeBenef"><span>Type bénéficiaire</span></th>
+                    <th jhiSortBy="code"><span>Code</span></th>
+                    <th jhiSortBy="libelle"><span>Libellé</span></th>
+                    <th jhiSortBy="taux"><span>Taux (%)</span></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let infosConventionPaquetBen of infosConvention.infosConventionPaquetBen">
+                    <td>
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="infosConventionPaquetBen.isChecked"
+                        (change)="add1($event, infosConventionPaquetBen)"
+                      />
+                    </td>
+                    <td>{{ infosConventionPaquetBen?.libelleTypeBenef }}</td>
+                    <td>{{ infosConventionPaquetBen?.code }}</td>
+                    <td>{{ infosConventionPaquetBen?.libelle }}</td>
+                    <td>{{ infosConventionPaquetBen?.taux }}</td>
+                    <td class="text-center">
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-secondary"
+                        style="border-radius: 5px"
+                        title="Voir les unités et les prestations"
+                        *ngIf="infosConventionPaquetBen.isChecked"
+                        [hidden]="convention !== null && convention !== undefined"
+                        (click)="voirUniteEtPresta(infosConventionPaquetBen)"
+                      >
+                        <fa-icon icon="eye"></fa-icon>
+                        <span style="color: black"> Détails </span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div *ngIf="infosConvention?.infosConventionPaquetBen && infosConvention?.infosConventionPaquetBen?.length! > 0">
+              <div class="row justify-content-center">
+                <jhi-item-count [params]="{ page: page, totalItems: totalItemsA, itemsPerPage: itemsPerPage }"></jhi-item-count>
+              </div>
+
+              <div class="row justify-content-center">
+                <ngb-pagination
+                  [collectionSize]="infosConvention.infosConventionPaquetBen!.length"
+                  [(page)]="ngbPaginationPage"
+                  [maxSize]="5"
+                  [rotate]="true"
+                  [boundaryLinks]="true"
+                  (pageChange)="loadPageA($event)"
+                ></ngb-pagination>
+              </div>
+            </div>
+
+            <br />
+          </div>
+        </div>
+      </div>
+
+      <div class="float-left">
+        <button type="button" onclick="myFunction()" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+        </button>
+
+        <button
+          type="button"
+          id="save-entity"
+          (click)="saveF()"
+          data-cy="entityCreateSaveButton"
+          *ngIf="typeFact === 'FORFAITAIRE' || (infosConvention.typeFacturation === 'FORFAITAIRE' && infosConvention.id !== undefined)"
+          [disabled]="!validationf()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+
+        <button
+          type="button"
+          id="save-entity"
+          (click)="saveA()"
+          data-cy="entityCreateSaveButton"
+          *ngIf="typeFact === 'PARACTE' || (infosConvention.typeFacturation === 'PARACTE' && infosConvention.id !== undefined)"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

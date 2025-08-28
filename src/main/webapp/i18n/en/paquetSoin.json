@@ -1,0 +1,28 @@
+{
+  "udamgatewayApp": {
+    "paquetSoin": {
+      "home": {
+        "title": "Paquet Soins",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Paquet Soin",
+        "createOrEditLabel": "Create or edit a Paquet Soin",
+        "notFound": "No Paquet Soins found"
+      },
+      "created": "Un nouveau paquet de bénéfice est créé avec l'identifiant {{ param }}",
+      "updated": "Un nouveau paquet de bénéfice est mis a jour avec l'identifiant {{ param }}",
+      "deleted": "Le paquet de bénéfice avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Are you sure you want to delete Paquet Soin {{ id }}?"
+      },
+      "detail": {
+        "title": "Paquet Soin"
+      },
+      "id": "ID",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update"
+    }
+  }
+}

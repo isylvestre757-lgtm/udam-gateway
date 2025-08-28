@@ -1,0 +1,131 @@
+<div>
+  <h2 id="page-heading" class="title-page">
+    <span>Parrainages traités</span>
+  </h2>
+
+  <div class="row">
+    <div class="col-md-3">
+      <div class="input-group mb-4">
+        <div class="input-group-prepend">
+          <span class="input-group-text">Parrain</span>
+        </div>
+        <input type="text" class="form-control" name="nomPrenomParrain" placeholder="Prenom Nom" [(ngModel)]="nomPrenomParrain" />
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      <div class="input-group mb-4">
+        <div class="input-group-prepend">
+          <span class="input-group-text">Date debut</span>
+        </div>
+        <input type="date" [(ngModel)]="fromDate" class="form-control" name="start" />
+
+        <div class="input-group-append">
+          <span class="input-group-text">Date fin</span>
+        </div>
+        <input type="date" [(ngModel)]="toDate" class="form-control" name="end" />
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <button type="submit" class="btn btn-info btn-md" (click)="querySearch()">
+        <fa-icon [icon]="'search'"></fa-icon>
+        <span class="d-none d-md-inline">Rechercher</span>
+      </button>
+
+      <button type="submit" class="btn btn-danger btn-md" (click)="clear()">
+        <fa-icon [icon]="'times'"></fa-icon>
+        <span class="d-none d-md-inline">Effacer</span>
+      </button>
+    </div>
+  </div>
+
+  <jhi-alert></jhi-alert>
+  <br />
+  <div class="table-responsive" *ngIf="parrainages">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort>
+          <th jhiSortBy="parrain.id"><span>Parrain</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="nombreBeneficiaire"><span>Nombre Beneficiaire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="etatParrainage"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="dateParrainage"><span>Date Parrainage</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <!-- 
+            <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="montantAdhesion"><span>Montant Adhesion</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="montantCotisation"><span>Montant Cotisation</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="moyenPaiement"><span>Moyen Paiement</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="numeroTransaction"><span>Numero Transaction</span> <fa-icon [icon]="'sort'"></fa-icon></th>-->
+
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let parrainage of parrainages; trackBy: trackId">
+          <td>
+            <div *ngIf="parrainage.parrain">
+              <a>{{ parrainage.parrain?.prenom }} {{ parrainage.parrain?.nom }}</a>
+            </div>
+          </td>
+          <td>{{ parrainage.nombreBeneficiaire }}</td>
+          <td>
+            <div *ngIf="parrainage.etatParrainage === 'ENREGISTRE'">
+              <span class="badge badge-secondary">{{ parrainage.etatParrainage }} </span>
+            </div>
+            <div *ngIf="parrainage.etatParrainage === 'TRAITE'">
+              <span class="badge badge-success">{{ parrainage.etatParrainage }} </span>
+            </div>
+          </td>
+          <td>{{ parrainage.dateParrainage | date: 'dd/mm/yyyy' }}</td>
+
+          <!--  <td><a [routerLink]="['/parrainage', parrainage.id, 'view' ]">{{parrainage.id}}</a></td>
+                    <td>{{parrainage.montantAdhesion}}</td>
+                <td>{{parrainage.montantCotisation}}</td>
+                <td>{{parrainage.moyenPaiement}}</td>
+                <td>{{parrainage.numeroTransaction}}</td>            
+              
+                <td>{{parrainage.codeMutuelle}}</td>-->
+
+          <td class="text-right">
+            <div class="btn-group flex-btn-group-container">
+              <button type="submit" [routerLink]="['/parrainage/traitement', parrainage.id, 'view']" class="btn btn-info btn-sm">
+                <fa-icon [icon]="'eye'"></fa-icon>
+                <span class="d-none d-md-inline">Detail</span>
+              </button>
+              <!-- <button type="submit"
+                                [routerLink]="['/parrainage', parrainage.id, 'edit']"
+                                class="btn btn-primary btn-sm">
+                            <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                            <span class="d-none d-md-inline">Edit</span>
+                        </button>
+                        <button type="submit"
+                                [routerLink]="['/', 'parrainage', { outlets: { popup: parrainage.id + '/delete'} }]"
+                                replaceUrl="true"
+                                queryParamsHandling="merge"
+                                class="btn btn-danger btn-sm">
+                            <fa-icon [icon]="'times'"></fa-icon>
+                            <span class="d-none d-md-inline">Delete</span>
+                        </button>-->
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="parrainages && parrainages.length">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage(page)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

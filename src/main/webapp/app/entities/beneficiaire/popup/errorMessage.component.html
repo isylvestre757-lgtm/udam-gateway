@@ -1,0 +1,19 @@
+<div class="card" style="width: 50rem; color: black; text-align: center; font-weight: bold; padding: 0px 0em 0 0em">
+  <div class="card-body">
+    <h5 class="card-title" style="font-weight: bold; font-size: 20px; color: red">Erreur</h5>
+    <p class="card-text">
+      {{ message }}
+
+      <button
+        type="button"
+        id="save-entity1"
+        data-cy="entityCreateSaveButton"
+        class="btn btn-secondary"
+        (click)="close()"
+        style="margin-left: 2em"
+      >
+        OK
+      </button>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,202 @@
+<div class="animated fadeIn">
+  <!-- <div class="col-8"> -->
+  <form class="form-horizontal" name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+    <div>
+      <div class="form-group" [hidden]="!registreAchat.id">
+        <h2 id="jhi-registre-achat-heading">
+          Modification de cette Facture: <b>{{ registreAchat.libelle }}</b>
+        </h2>
+      </div>
+      <div class="form-group" [hidden]="registreAchat.id">
+        <h2 id="jhi-registre-achat-heading">Ajout d'une nouvelle Facture</h2>
+      </div>
+    </div>
+
+    <jhi-alert-error></jhi-alert-error>
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header header-list"><strong>Informations</strong> Facture</div>
+          <!-- <br /> -->
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-8">
+                <div>
+                  <div class="form-row mb-4">
+                    <div class="col">
+                      <label class="form-control-label" for="field_referenceFacture">Numéro Facture</label>
+                      <span style="color: red">*</span>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="referenceFacture"
+                        id="field_referenceFacture"
+                        [(ngModel)]="registreAchat.referenceFacture"
+                        required
+                      />
+                      <div [hidden]="!(editForm.controls.referenceFacture?.dirty && editForm.controls.referenceFacture?.invalid)">
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.referenceFacture?.errors?.required">
+                          Champ obligatoire.
+                        </small>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <label class="form-control-label" for="field_montant">Montant</label> <span style="color: red">*</span>
+                      <input
+                        type="number"
+                        class="form-control"
+                        name="montant"
+                        id="field_montant"
+                        [(ngModel)]="registreAchat.montant"
+                        required
+                      />
+                      <div [hidden]="!(editForm.controls.montant?.dirty && editForm.controls.montant?.invalid)">
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.montant?.errors?.required">
+                          Champ obligatoire.
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-row mb-4">
+                    <div class="col">
+                      <!-- Date Facture (Enregistrement) -->
+                      <label class="form-control-label" for="field_dateEnregistrement">Date Facture</label>
+                      <span style="color: red">*</span>
+                      <div class="input-group">
+                        <input
+                          id="field_dateEnregistrement"
+                          type="text"
+                          class="form-control"
+                          name="dateEnregistrement"
+                          ngbDatepicker
+                          #dateEnregistrementDp="ngbDatepicker"
+                          [(ngModel)]="registreAchat.dateEnregistrement"
+                          required
+                        />
+                        <span class="input-group-append">
+                          <button type="button" class="btn btn-secondary" (click)="dateEnregistrementDp.toggle()">
+                            <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                          </button>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <!-- Date Réception -->
+                      <label class="form-control-label" for="field_dateReception">Date Réception</label> <span style="color: red">*</span>
+                      <div class="input-group">
+                        <input
+                          id="field_dateReception"
+                          type="text"
+                          class="form-control"
+                          name="dateReception"
+                          ngbDatepicker
+                          #dateReceptionDp="ngbDatepicker"
+                          [(ngModel)]="registreAchat.dateReception"
+                          required
+                        />
+                        <span class="input-group-append">
+                          <button type="button" class="btn btn-secondary" (click)="dateReceptionDp.toggle()">
+                            <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                          </button>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header header-list"><strong>Informations</strong> Complémentaires</div>
+          <!-- <br /> -->
+          <div class="card-block">
+            <div class="row justify-content-center">
+              <div class="col-8">
+                <div>
+                  <div class="form-row mb-4">
+                    <div class="col">
+                      <label class="form-control-label" for="field_libelle">Libellé</label>
+                      <input type="text" class="form-control" name="libelle" id="field_libelle" [(ngModel)]="registreAchat.libelle" />
+                    </div>
+
+                    <div class="col">
+                      <label class="form-control-label" for="field_fournisseur">Fournisseur</label> <span style="color: red">*</span>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="fournisseur"
+                        id="field_fournisseur"
+                        [(ngModel)]="registreAchat.fournisseur"
+                        required
+                      />
+                      <div [hidden]="!(editForm.controls.fournisseur?.dirty && editForm.controls.fournisseur?.invalid)">
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.fournisseur?.errors?.required">
+                          Champ obligatoire.
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-row mb-4">
+                    <div class="col">
+                      <label class="form-control-label" for="field_categorieDepense">Catégorie Dépense</label>
+                      <select
+                        class="form-control"
+                        id="field_categorieDepense"
+                        name="categorieDepense"
+                        [(ngModel)]="registreAchat.categorieDepense"
+                        required
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="
+                            categorieDepenseOption.id === registreAchat.categorieDepense?.id
+                              ? registreAchat.categorieDepense
+                              : categorieDepenseOption
+                          "
+                          *ngFor="let categorieDepenseOption of categoriedepenses; trackBy: trackCategorieDepenseById"
+                        >
+                          {{ categorieDepenseOption.libelle }}
+                        </option>
+                      </select>
+                      <div [hidden]="!(editForm.controls.categorieDepense?.dirty && editForm.controls.categorieDepense?.invalid)">
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.categorieDepense?.errors?.required">
+                          Ce champ est obligatoire.
+                        </small>
+                      </div>
+                    </div>
+
+                    <div class="col">
+                      <label class="form-control-label" for="field_description">Description</label> <span style="color: red">*</span>
+                      <textarea
+                        type="text"
+                        class="md-textarea form-control"
+                        name="description"
+                        id="field_description"
+                        [(ngModel)]="registreAchat.description"
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer outer">
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+        <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+          <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

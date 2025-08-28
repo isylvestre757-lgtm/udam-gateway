@@ -1,0 +1,30 @@
+<div class="row justify-content-center">
+  <div class="col-8 custom-card">
+    <div *ngIf="exercice">
+      <h2>
+        <span>Visualisation de l'Exercice</span> [<b>{{ exercice.annee }}</b
+        >]
+      </h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <dl class="row-md jh-entity-details detail-card">
+        <dt><span>Année</span></dt>
+        <dd>
+          <span>{{ exercice?.annee }}</span>
+        </dd>
+        <dt><span>Date Début</span></dt>
+        <dd>
+          <span>{{ datepipe.transform(exercice?.dateDebut?.toString(), 'dd/MM/yyyy') }}</span>
+        </dd>
+        <dt><span>Date Fin</span></dt>
+        <dd>
+          <span>{{ datepipe.transform(exercice?.dateFin?.toString(), 'dd/MM/yyyy') }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+    </div>
+  </div>
+</div>

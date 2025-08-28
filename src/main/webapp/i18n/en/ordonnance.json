@@ -1,0 +1,32 @@
+{
+  "udamgatewayApp": {
+    "ordonnance": {
+      "home": {
+        "title": "Ordonnances",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Ordonnance",
+        "createOrEditLabel": "Create or edit a Ordonnance",
+        "notFound": "No Ordonnances found"
+      },
+      "created": "A new Ordonnance is created with identifier {{ param }}",
+      "updated": "A Ordonnance is updated with identifier {{ param }}",
+      "deleted": "A Ordonnance is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Ordonnance {{ id }}?"
+      },
+      "detail": {
+        "title": "Ordonnance"
+      },
+      "id": "ID",
+      "dateOrdonnance": "Date Ordonnance",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update",
+      "beneficiaire": "Beneficiaire",
+      "prestataireSoin": "Prestataire Soin",
+      "visite": "Visite"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="typeCotisation">
+      <h2 data-cy="typeCotisationDetailsHeading"><span jhiTranslate="udamgatewayApp.typeCotisation.detail.title">Type Cotisation</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ typeCotisation.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.typeCotisation.code">Code</span></dt>
+        <dd>
+          <span>{{ typeCotisation.code }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.typeCotisation.structureId">Structure Id</span></dt>
+        <dd>
+          <span>{{ typeCotisation.structureId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.typeCotisation.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ typeCotisation.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.typeCotisation.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ typeCotisation.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.typeCotisation.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ typeCotisation.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.typeCotisation.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ typeCotisation.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.typeCotisation.intervalle">Intervalle</span></dt>
+        <dd>
+          <div *ngIf="typeCotisation.intervalle">
+            <a [routerLink]="['/intervalle', typeCotisation.intervalle?.id, 'view']">{{ typeCotisation.intervalle?.id }}</a>
+          </div>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.typeCotisation.option">Option</span></dt>
+        <dd>
+          <div *ngIf="typeCotisation.option">
+            <a [routerLink]="['/option', typeCotisation.option?.id, 'view']">{{ typeCotisation.option?.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/type-cotisation', typeCotisation.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

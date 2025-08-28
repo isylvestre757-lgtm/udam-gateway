@@ -1,0 +1,44 @@
+<div>
+  <div class="row">
+    <div class="col-12 text-right" style="border-bottom: 1px solid green; margin-bottom: 0.5px; height: 20%">
+      <span>
+        <button type="button" class="btn btn-sm btn-danger" (click)="closeError()" title="close">X</button>
+      </span>
+    </div>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item list-group-item-dark" *ngFor="let unite of unitePs">
+      <div class="row">
+        <div class="col-8 text-left">
+          <input type="checkbox" class="form-check-input" [(ngModel)]="unite.isChecked" (change)="addUnite($event, unite)" />
+          <span style="font-size: 12px">{{ unite.unitePrestation?.unite }} </span>
+        </div>
+        <div class="col-4 text-right">
+          <button type="button" class="btn btn-sm btn-light" (click)="loadPrestation($event, unite)">
+            <img src="../../../content/images/down-arrow.png" alt="down" width="20" height="20" />
+          </button>
+        </div>
+      </div>
+      <div class="row" *ngIf="unite.showPrestation">
+        <div class="col-1"></div>
+        <div class="col-11" style="overflow-y: scroll; height: 200px">
+          <ul class="list-group">
+            <li *ngFor="let prest of unite.prestations" class="list-group-item list-group-item-light">
+              <div class="row">
+                <div class="col-8" style="margin-left: 1%">
+                  <input type="checkbox" class="form-check-input" [(ngModel)]="prest.isChecked" (change)="addPrest($event, prest)" />
+                  <span style="font-size: 10px">{{ prest.libelle }}</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </li>
+  </ul>
+  <div class="row">
+    <div class="col-12 text-right">
+      <button type="button" class="btn btn-success btn-sm" (click)="savePrestation()">Enregistrer</button>
+    </div>
+  </div>
+</div>

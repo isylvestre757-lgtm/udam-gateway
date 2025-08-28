@@ -1,0 +1,67 @@
+<div>
+  <h2 id="page-heading" class="title-page">
+    <span>Parrainage Beneficiaires</span>
+  </h2>
+  <jhi-alert></jhi-alert>
+  <br />
+  <div class="table-responsive" *ngIf="parrainageBeneficiaires">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort>
+          <th jhiSortBy="beneficiaireSunu.codeAssure"><span>Code Assuré</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="beneficiaireSunu.prenom"><span>Prénom(s)</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="beneficiaireSunu.nom"><span>Nom</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th><span>Cotisations</span></th>
+          <th jhiSortBy="parrainage.dateParrainage"><span>Date Parrainage</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let parrainageBeneficiaire of parrainageBeneficiaires; trackBy: trackId">
+          <td>{{ parrainageBeneficiaire.beneficiaireSunu!.codeAssure }}</td>
+          <td>{{ parrainageBeneficiaire.beneficiaireSunu!.prenom }}</td>
+          <td>{{ parrainageBeneficiaire.beneficiaireSunu!.nom }}</td>
+          <td>
+            <div *ngIf="parrainageBeneficiaire.beneficiaireSunu!.cotisationAJour === false">
+              <span class="badge badge-secondary">Pas à jour </span>
+            </div>
+            <div *ngIf="parrainageBeneficiaire.beneficiaireSunu!.cotisationAJour === true">
+              <span class="badge badge-success">A jour </span>
+            </div>
+          </td>
+          <td>{{ parrainageBeneficiaire.parrainage!.dateParrainage | date: 'dd/mm/yyyy' }}</td>
+
+          <td class="text-right">
+            <div class="btn-group flex-btn-group-container">
+              <button
+                type="submit"
+                [routerLink]="['/parrainage-beneficiaire', parrainageBeneficiaire.id, 'view']"
+                class="btn btn-info btn-sm"
+              >
+                <fa-icon [icon]="'eye'"></fa-icon>
+                <span class="d-none d-md-inline">Détail</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="parrainageBeneficiaires && parrainageBeneficiaires.length">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage(page)"
+        [(page)]="page"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,241 @@
+<h2 id="page-heading">
+  <span>Indicateurs</span>
+</h2>
+<div class="jumbotron">
+  <div class="row w-100">
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-money" aria-hidden="true"></span></div>
+        <div class="text-info text-center mt-3">
+          <h4>Solde Caisse</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ soldeCaisse?.toLocaleString('fr-FR') }}</h2>
+          XOF
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-money" aria-hidden="true"></span></div>
+        <div class="text-info text-center mt-3">
+          <h4>Solde Banque</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ soldeBanque?.toLocaleString('fr-FR') }}</h2>
+          XOF
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-money" aria-hidden="true"></span></div>
+        <div class="text-info text-center mt-3">
+          <h4>Taux de recouvrement</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ tauxRecouvrement }}%</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-money" aria-hidden="true"></span></div>
+        <div class="text-info text-center mt-3">
+          <h4>Taux de sinistralité</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ tauxSinistralite }}%</h2>
+        </div>
+      </div>
+    </div>
+    <br />
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-users" aria-hidden="true"></span></div>
+        <div class="text-info text-center mt-3">
+          <h4>Population Couverte</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ populationCouverte?.toLocaleString('fr-FR') }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-users" aria-hidden="true"></span></div>
+        <div class="text-info text-center mt-3">
+          <h4>Population Cible</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ populationCible?.toLocaleString('fr-FR') }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-users" aria-hidden="true"></span></div>
+        <div class="text-info text-center mt-3">
+          <h4>Taux de pénétration</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ tauxPenetration }}%</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-users" aria-hidden="true"></span></div>
+        <div class="text-info text-center mt-3">
+          <h4>Taux de couverture</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ tauxCouverture }}%</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card">
+          <span class="fa fa-user-circle" aria-hidden="true"></span>
+        </div>
+        <div class="text-info text-center mt-3">
+          <h4>Nombre d'adhérents</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ totalAdherentsValides?.toLocaleString('fr-FR') }}</h2>
+        </div>
+      </div>
+    </div>
+    <!--   <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+          <div class="card border-info shadow text-center text-info p-3 my-card"><span
+                  class="fa fa-user-circle" aria-hidden="true"></span></div>
+          <div class="text-info text-center mt-3">
+              <h4>Nombre de bénéficiaires à jour</h4>
+          </div>
+          <div class="text-info text-center mt-2">
+              <h2>{{totalBenefAjour?.toLocaleString('fr-FR')}}</h2>
+          </div>
+      </div>
+  </div> -->
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card">
+          <span class="fa fa-user-circle" aria-hidden="true"></span>
+        </div>
+        <div class="text-info text-center mt-3">
+          <h4>Nombre total de bénéficiaires</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ totalBeneficiaires?.toLocaleString('fr-FR') }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card">
+          <span class="fa fa-user-circle" aria-hidden="true"></span>
+        </div>
+        <div class="text-info text-center mt-3">
+          <h4>Total Renouvellement</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>{{ totalRenouv?.toLocaleString('fr-FR') }}</h2>
+        </div>
+      </div>
+    </div>
+    <br />
+    <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-info mx-sm-1 p-3">
+        <div class="card border-info shadow text-center text-info p-3 my-card"><span class="fa fa-money" aria-hidden="true"></span></div>
+        <div class="text-info text-center mt-3">
+          <h4>Ratio de sinistralité</h4>
+        </div>
+        <div class="text-info text-center mt-2">
+          <h2>--</h2>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="col-lg-3 col-md-6 col-sm-6 mt-5">
+      <div class="card border-warning mx-sm-1 p-3">
+          <div class="card border-warning shadow text-center text-warning p-3 my-card"><span
+                  class="fa fa-user-circle" aria-hidden="true"></span></div>
+          <div class="text-warning text-center mt-3">
+              <h4>Ratio par Sexe</h4>
+          </div>
+          <div class="text-warning text-center mt-2">
+              <h2>{{totatlAssureurs}}%</h2>
+          </div>
+      </div>
+  </div> -->
+    <!-- Gauche -->
+    <!-- <div class="col-6 mt-3">
+      
+
+      <div class="table-responsive" >
+          <table class="table table-striped">
+              <thead>
+                  <tr>
+                      <td colspan="3" align="center"><h5>Liste des dernières factures recues</h5></td>
+                  </tr>
+                  <tr >
+                      <th><span>Code</span></th>
+                      <th><span>Montant</span></th>
+                      <th><span>Période</span> </th> 
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let factureGlobale of factureGlobales ">
+                      <td>
+                              {{factureGlobale.code}}
+                      </td>
+                      <td>
+                              {{factureGlobale.montant}}
+                      </td>
+                      <td>
+                              Du {{factureGlobale.dateDebut | date:'dd/MM/yyyy'}} au {{factureGlobale.dateFin | date:'dd/MM/yyyy'}}
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+      </div>
+  </div> -->
+    <div class="col-12 mt-3">
+      <!-- Droite -->
+
+      <!--    <div class="table-responsive" >
+          <table class="table table-striped">
+              <thead>
+                  <tr>
+                      <td colspan="3" align="center"><h5>Liste des dernières opérations</h5></td>
+                  </tr>
+                  <tr>
+                      <th><span>Libelle</span></th>
+                      <th><span>Montant</span></th>
+                      <th><span>Nature de l'opération</span></th>
+                      <th><span>Date et Heure</span> </th>          
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let operation of operations">
+                      <td>
+                          <span>{{operation.libelle}}</span>
+
+                      </td>
+                      <td>
+                          <span>{{operation.montant?.toLocaleString('fr-FR')}}</span>
+                      </td>
+                      <td>
+                          <span>{{operation.natureOperation?.libelle}}</span>
+                      </td>
+                      <td>
+                          {{operation.dateHeureInsert | date:'dd/MM/yyyy HH:mm:ss'}}
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+      </div> -->
+    </div>
+  </div>
+</div>

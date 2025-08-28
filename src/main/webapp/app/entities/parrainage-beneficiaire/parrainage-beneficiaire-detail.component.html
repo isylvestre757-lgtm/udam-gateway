@@ -1,0 +1,173 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="parrainageBeneficiaire">
+      <h2 id="jhi-parrainage-beneficiaire-heading"><span class="title-page">DETAILS INSCRIPTION</span></h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+
+      <h3 id="jhi-parrainage-heading">
+        <span>Fiche bénéficiaire</span>
+        <span class="float-right"
+          >Etat cotisation:
+
+          <span class="badge badge-secondary">Pas à jour </span>
+        </span>
+      </h3>
+
+      <table style="width: 100%">
+        <tr>
+          <th></th>
+          <th></th>
+          <th></th>
+        </tr>
+        <tr>
+          <td>
+            <div class="form-group">
+              <label class="form-control-label" for="field_prenomParrain">Prenom</label>
+
+              <input
+                type="text"
+                [value]="parrainageBeneficiaire.beneficiaireSunu?.prenom"
+                class="form-control"
+                name="prenomParrain"
+                id="field_prenomParrain"
+                readonly
+              />
+            </div>
+          </td>
+
+          <td>
+            <div class="form-group">
+              <label class="form-control-label" for="field_nomParrain">Nom</label>
+
+              <input
+                type="text"
+                class="form-control"
+                [value]="parrainageBeneficiaire.beneficiaireSunu?.nom"
+                name="nomParrain"
+                id="field_nomParrain"
+                readonly
+              />
+            </div>
+          </td>
+
+          <td>
+            <div class="form-group">
+              <label class="form-control-label" for="field_dateInscription">Date d'inscription</label>
+
+              <input
+                type="text"
+                class="form-control"
+                [value]="parrainageBeneficiaire.parrainage?.dateParrainage"
+                name="dateInscription"
+                id="field_dateInscription"
+                readonly
+              />
+            </div>
+          </td>
+        </tr>
+      </table>
+      <br />
+      <hr />
+
+      <div *ngIf="mutuelle">
+        <h3 id="jhi-parrainage-heading">
+          Mutuelle <span class="h3">{{ mutuelle!.structure!.libelle }}</span>
+        </h3>
+
+        <table style="width: 100%">
+          <h6 id="jhi-parrainage-heading">Localisation</h6>
+
+          <tr>
+            <th></th>
+            <th></th>
+            <th></th>
+          </tr>
+          <tr>
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_commune">Commune</label>
+
+                <input
+                  type="text"
+                  [value]="mutuelle.structure?.commune?.libelle"
+                  class="form-control"
+                  name="commune"
+                  id="field_commune"
+                  readonly
+                />
+              </div>
+            </td>
+
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_departement">Département</label>
+
+                <input
+                  type="text"
+                  [value]="mutuelle.structure?.departement?.libelle"
+                  class="form-control"
+                  name="departement"
+                  id="field_departement"
+                  readonly
+                />
+              </div>
+            </td>
+
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_region">Région</label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  [value]="mutuelle.structure?.region?.libelle"
+                  name="region"
+                  id="field_region"
+                  readonly
+                />
+              </div>
+            </td>
+          </tr>
+          <h6 id="jhi-parrainage-heading">Caractéristiques</h6>
+          <tr>
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_type">Type</label>
+
+                <input type="text" class="form-control" [value]="mutuelle.structure?.type?.libelle" name="type" id="field_type" readonly />
+              </div>
+            </td>
+
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_nature">Nature</label>
+
+                <input type="text" class="form-control" name="nature" id="field_nature" [value]="mutuelle.structure?.libelle" readonly />
+              </div>
+            </td>
+
+            <td>
+              <div class="form-group">
+                <label class="form-control-label" for="field_categorie">Categorie</label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  name="categorie"
+                  id="field_categorie"
+                  [value]="mutuelle.structure?.contactNom"
+                  readonly
+                />
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+    </div>
+  </div>
+</div>

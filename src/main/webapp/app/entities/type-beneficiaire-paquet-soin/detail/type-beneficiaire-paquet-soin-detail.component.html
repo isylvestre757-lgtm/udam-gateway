@@ -1,0 +1,48 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="paquetSoinServiceOffert">
+      <h2 data-cy="paquetSoinServiceOffertDetailsHeading"><span>Paquet Soin Service Offert</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ paquetSoinServiceOffert.id }}</span>
+        </dd>
+        <dt><span>Duree Plafond</span></dt>
+        <dd>
+          <span>{{ paquetSoinServiceOffert.dureePlafond }}</span>
+        </dd>
+        <dt><span>Plafond Acte</span></dt>
+        <dd>
+          <span>{{ paquetSoinServiceOffert.plafondActe }}</span>
+        </dd>
+        <dt><span>Plafond Par Periode</span></dt>
+        <dd>
+          <span>{{ paquetSoinServiceOffert.plafondParPeriode }}</span>
+        </dd>
+        <dt><span>Paquet Soin</span></dt>
+        <dd>
+          <div *ngIf="paquetSoinServiceOffert.paquetSoin">
+            <a [routerLink]="['/paquet-soin', paquetSoinServiceOffert.paquetSoin?.id, 'view']">{{
+              paquetSoinServiceOffert.paquetSoin?.id
+            }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/paquet-soin-service-offert', paquetSoinServiceOffert.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

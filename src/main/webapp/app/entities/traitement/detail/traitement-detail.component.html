@@ -1,0 +1,54 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="traitement">
+      <h2 data-cy="traitementDetailsHeading"><span jhiTranslate="udamgatewayApp.traitement.detail.title">Traitement</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ traitement.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitement.structureId">Structure Id</span></dt>
+        <dd>
+          <span>{{ traitement.structureId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitement.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ traitement.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitement.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ traitement.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitement.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ traitement.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitement.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ traitement.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitement.typeTraitement">Type Traitement</span></dt>
+        <dd>
+          <div *ngIf="traitement.typeTraitement">
+            <a [routerLink]="['/type-traitement', traitement.typeTraitement?.id, 'view']">{{ traitement.typeTraitement?.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/traitement', traitement.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

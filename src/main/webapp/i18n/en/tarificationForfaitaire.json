@@ -1,0 +1,28 @@
+{
+  "udamgatewayApp": {
+    "tarificationForfaitaire": {
+      "home": {
+        "title": "Tarification Forfaitaires",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Tarification Forfaitaire",
+        "createOrEditLabel": "Create or edit a Tarification Forfaitaire",
+        "notFound": "No Tarification Forfaitaires found"
+      },
+      "created": "A new Tarification Forfaitaire is created with identifier {{ param }}",
+      "updated": "A Tarification Forfaitaire is updated with identifier {{ param }}",
+      "deleted": "A Tarification Forfaitaire is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Tarification Forfaitaire {{ id }}?"
+      },
+      "detail": {
+        "title": "Tarification Forfaitaire"
+      },
+      "id": "ID",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update"
+    }
+  }
+}

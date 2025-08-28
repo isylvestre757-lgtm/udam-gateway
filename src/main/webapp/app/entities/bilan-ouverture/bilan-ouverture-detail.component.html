@@ -1,0 +1,57 @@
+<div class="row justify-content-center">
+  <div class="col-8 custom-card">
+    <div *ngIf="bilanOuverture">
+      <h4>
+        <span>Visualisation du Bilan d'Ouverture de l'année </span>
+        <span
+          ><b>{{ bilanOuverture?.exercice?.annee }}</b> pour le compte</span
+        >
+        <span *ngIf="bilanOuverture.compte">
+          <a [routerLink]="['/compte', bilanOuverture.compte?.id, 'view']"
+            >{{ bilanOuverture?.compte?.numero }} - {{ bilanOuverture?.compte?.libelle }}</a
+          >
+        </span>
+      </h4>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <dl class="row-md jh-entity-details detail-card">
+        <dt><span>Exercice</span></dt>
+        <dd>
+          <div *ngIf="bilanOuverture.exercice">
+            <a [routerLink]="['/exercice', bilanOuverture.exercice?.id, 'view']">{{ bilanOuverture?.exercice?.annee }}</a>
+          </div>
+        </dd>
+        <dt><span>Type Ressource</span></dt>
+        <dd>
+          <span>{{ bilanOuverture?.typeRessource }}</span>
+        </dd>
+        <dt><span>Compte</span></dt>
+        <dd>
+          <div *ngIf="bilanOuverture.compte">
+            <a [routerLink]="['/compte', bilanOuverture.compte?.id, 'view']"
+              >{{ bilanOuverture?.compte?.numero }} - {{ bilanOuverture?.compte?.libelle }}</a
+            >
+          </div>
+        </dd>
+        <dt><span>Date Ouverture</span></dt>
+        <dd>
+          <span>{{ bilanOuverture?.dateOuverture | date: 'dd/MM/yyyy' }}</span>
+        </dd>
+        <dt><span>Montant</span></dt>
+        <dd>
+          <span>{{ bilanOuverture?.montant?.toLocaleString('fr-FR') }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+
+      <!-- <button type="button"
+                    [routerLink]="['/bilan-ouverture', bilanOuverture.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span>Modifier</span>
+            </button> -->
+    </div>
+  </div>
+</div>

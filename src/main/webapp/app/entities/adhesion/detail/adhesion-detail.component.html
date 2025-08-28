@@ -1,0 +1,114 @@
+<div>
+  <div class="row justify-content-start">
+    <div class="col-11">
+      <h5>
+        <span class="title-page">Details Adhesion : {{ adhesion?.denomination }}</span>
+      </h5>
+
+      <div class="row justify-content-end">
+        <button
+          type="button"
+          class="btn btn-outline-primary fa fa-save"
+          [disabled]="isSaving"
+          (click)="acompte(1)"
+          *ngIf="currentStructure?.codeTypeStructure !== 'SRMSD'"
+        >
+          <span>Enregistrer un acompte</span>
+        </button>
+        &nbsp;
+        <button
+          type="button"
+          *ngIf="currentStructure?.codeTypeStructure !== 'SRMSD'"
+          class="btn btn-outline-primary fa fa-remove"
+          [disabled]="isSaving"
+          (click)="acompte(2)"
+        >
+          <span>Annuler un acompte</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-8" style="margin-top: 2%; padding: 1%; border: 1.5px solid rgb(150, 147, 147); border-radius: 1.5%">
+      <div *ngIf="adhesion">
+        <jhi-alert></jhi-alert>
+        <div class="row">
+          <div class="col-3">
+            <dt><span>Dénomination</span></dt>
+          </div>
+          <div class="col-7">
+            <dd>
+              <span>{{ adhesion.denomination }}</span>
+            </dd>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col-3">
+            <dt><span>Date Adhésion</span></dt>
+          </div>
+          <div class="col-7">
+            <span>{{ adhesion.dateAdhesion | date: 'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col-3">
+            <dt><span>Nombre Membre</span></dt>
+          </div>
+          <div class="col-7">
+            <dd>
+              <span>{{ adhesion.nbrMembre }}</span>
+            </dd>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col-3">
+            <dt><span>Est Payé</span></dt>
+          </div>
+          <div class="col-7">
+            <div *ngIf="adhesion.estPaye == true; else elseBlock">
+              <span class="badge badge-success">Payé </span>
+            </div>
+            <ng-template #elseBlock><span class="badge badge-secondary">Non payé </span></ng-template>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col-3">
+            <dt><span>Type adhésion</span></dt>
+          </div>
+          <div class="col-7">
+            <dd>
+              <div>
+                {{ adhesion.adhesionType }}
+              </div>
+            </dd>
+          </div>
+        </div>
+        <hr />
+      </div>
+    </div>
+  </div>
+
+  <div class="row justify-content-start" style="margin-left: 2%; margin-top: 2%">
+    <button type="submit" (click)="previousState()" class="btn btn-secondary" data-cy="entityDetailsBackButton">
+      <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+    </button>
+    <!--     <button type="submit" [routerLink]="['/beneficiaire', adhesion?.cotisation?.id, 'groupe']" class="btn btn-primary bouton">
+      <fa-icon [icon]="'user-plus'"></fa-icon>
+      <span class="d-none d-md-inline">Ajouter Adhérant</span>
+    </button>-->
+    &nbsp;&nbsp;&nbsp;
+    <button
+      *ngIf="currentStructure?.codeTypeStructure !== 'SRMSD'"
+      type="button"
+      [routerLink]="['/adhesion', adhesion!.id, 'edit']"
+      class="btn btn-primary"
+    >
+      <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+    </button>
+  </div>
+</div>

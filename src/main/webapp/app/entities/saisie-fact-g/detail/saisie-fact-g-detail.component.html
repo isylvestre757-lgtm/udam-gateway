@@ -1,0 +1,135 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <!-- <div *ngIf="factureGlobale"> -->
+    <div>
+      <h2 data-cy="saisieFactGDetailsHeading"><span class="title-page">Détail Facture globale</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <!--/.row-->
+      <div class="row">
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+          <div class="card">
+            <div class="card-header header-list"><strong>Informations</strong> Générales</div>
+
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-10">
+                  <div>
+                    <br />
+
+                    <dt><span>N° Facture</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.numero }}</span>
+                    </dd>
+
+                    <dt><span>Code</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.code }}</span>
+                    </dd>
+
+                    <dt><span>Date Emission</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.dateEmission | date: 'dd/MM/yyyy' }}</span>
+                    </dd>
+
+                    <dt><span>Date Début</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.dateDebut | date: 'dd/MM/yyyy' }}</span>
+                    </dd>
+
+                    <dt><span>Date Réception</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.dateReception | date: 'dd/MM/yyyy' }}</span>
+                    </dd>
+                    <dt><span>Date Fin</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.dateFin | date: 'dd/MM/yyyy' }}</span>
+                    </dd>
+
+                    <!--   <dt><span>Type Bénéficiare</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.typeBeneficiaire?.libelle }}</span>
+                    </dd> -->
+
+                    <dt><span>Montant</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.montant?.toLocaleString('fr-FR') }}</span>
+                    </dd>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+          <div class="card">
+            <div class="card-header header-list"><strong>Informations</strong> Complémentaires</div>
+
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-10">
+                  <div>
+                    <br />
+
+                    <dt><span>Nombre de factures individuelles</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.nbrFacturesIndiv }}</span>
+                    </dd>
+                    <dt><span>Type structure</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.prestataire?.structure?.type?.libelle }}</span>
+                    </dd>
+
+                    <dt><span>Région</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.prestataire?.region?.libelle }}</span>
+                    </dd>
+
+                    <dt><span>Département</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.prestataire?.departement?.libelle }}</span>
+                    </dd>
+
+                    <dt><span>Prestataire</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.prestataire?.structure?.libelle }}</span>
+                    </dd>
+
+                    <dt><span>Observation</span></dt>
+                    <dd>
+                      <span>{{ factureGlobale?.description }}</span>
+                    </dd>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <br />
+        </div>
+      </div>
+      <!--/.row-->
+
+      <!--  <button type="submit" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/saisie-fact-g', factureGlobale?.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button> -->
+      <br />
+
+      <button type="submit" (click)="previousState()" class="btn btn-secondary" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;Retour
+      </button>
+
+      <button type="button" [routerLink]="['/saisie-fact-g', factureGlobale?.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;Modifier
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="compteBancaire">
+      <h2>
+        <span>Compte Bancaire</span> <b>{{ compteBancaire.numeroCompte }}</b>
+      </h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <dl class="row-md jh-entity-details">
+        <dt><span>Code Agence</span></dt>
+        <dd>
+          <span>{{ compteBancaire.codeAgence }}</span>
+        </dd>
+        <dt><span>Numero Compte</span></dt>
+        <dd>
+          <span>{{ compteBancaire.numeroCompte }}</span>
+        </dd>
+        <dt><span>Cle Rib</span></dt>
+        <dd>
+          <span>{{ compteBancaire.cleRib }}</span>
+        </dd>
+        <dt><span>Intitule Compte</span></dt>
+        <dd>
+          <span>{{ compteBancaire.intituleCompte }}</span>
+        </dd>
+        <dt><span>Adresse Agence</span></dt>
+        <dd>
+          <span>{{ compteBancaire.adresseAgence }}</span>
+        </dd>
+        <dt><span>Sous Compte</span></dt>
+        <dd>
+          <span>{{ compteBancaire.sousCompte }}</span>
+        </dd>
+        <!-- <dt><span>Structure Id</span></dt>
+                <dd>
+                    <span>{{compteBancaire.structureId}}</span>
+                </dd> -->
+        <dt><span>Etablissement Bancaire</span></dt>
+        <dd>
+          <div *ngIf="compteBancaire.etablissementBancaire">
+            <a [routerLink]="['/etablissement-bancaire', compteBancaire.etablissementBancaire?.id, 'view']">{{
+              compteBancaire.etablissementBancaire?.libelle
+            }}</a>
+          </div>
+        </dd>
+        <dt><span>Compte</span></dt>
+        <dd>
+          <div *ngIf="compteBancaire.compte">
+            <a [routerLink]="['/compte', compteBancaire.compte?.id, 'view']">{{ compteBancaire.compte?.libelle }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+
+      <button type="button" [routerLink]="['/compte-bancaire', compteBancaire.id, 'edit']" class="btn btn-primary">
+        <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier </span>
+      </button>
+    </div>
+  </div>
+</div>

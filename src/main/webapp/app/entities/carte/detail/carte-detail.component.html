@@ -1,0 +1,62 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="carte">
+      <h2 data-cy="carteDetailsHeading"><span jhiTranslate="udamgatewayApp.carte.detail.title">Carte</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ carte.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.carte.statut">Statut</span></dt>
+        <dd>
+          <span>{{ carte.statut }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.carte.dateCreation">Date Creation</span></dt>
+        <dd>
+          <span>{{ carte.dateCreation | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.carte.structureId">Structure Id</span></dt>
+        <dd>
+          <span>{{ carte.structureId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.carte.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ carte.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.carte.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ carte.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.carte.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ carte.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.carte.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ carte.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.carte.beneficiaire">Beneficiaire</span></dt>
+        <dd>
+          <div *ngIf="carte.beneficiaire">
+            <a [routerLink]="['/beneficiaire', carte.beneficiaire?.id, 'view']">{{ carte.beneficiaire?.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/carte', carte.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

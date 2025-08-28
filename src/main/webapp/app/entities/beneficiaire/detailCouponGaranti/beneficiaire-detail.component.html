@@ -1,0 +1,62 @@
+<div class="row justify-content-center">
+  <div class="col-8 card">
+    <div *ngIf="beneficiaire">
+      <div>
+        <button type="submit" (click)="downloadPdf()" class="btn btn-outline-success fa fa-eye" data-cy="entityDetailsBackButton"></button>
+        <button
+          type="submit"
+          (click)="previousState()"
+          class="btn btn-info"
+          data-cy="entityDetailsBackButton"
+          style="background-color: #fc856c; float: right"
+        >
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+        </button>
+      </div>
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <div class="card-block">
+        <div class="card-block" id="content" #content>
+          <span class="col-sm-6" style="text-align: center">Coupon de garantie :</span>
+          <hr />
+          <div class="row">
+            <div class="col row">
+              <dt><span class="col-sm-6">Nom :</span></dt>
+              &nbsp;
+              <dd>
+                <span>{{ beneficiaire.prenom }} {{ beneficiaire.nom }}</span>
+              </dd>
+            </div>
+            <hr />
+            <div class="col row">
+              <dt><span class="col-sm-6">Code Bénéficiaire :</span></dt>
+              &nbsp;
+              <dd>
+                <span>{{ beneficiaire.code }}</span>
+              </dd>
+            </div>
+            <hr />
+            <br />
+          </div>
+          <div class="col row">
+            Merci de prendre en charge le beneficiaire à jour identifié dans la carte conformément à la convention signée
+            <br />
+            avec votre structure sanitaire.
+          </div>
+          <br />
+          <div class="col row">
+            Validité du coupon : du &nbsp;{{ beneficiaire?.cotisation?.dateDebut | date: 'dd/MM/yyyy' }} &nbsp; au &nbsp;
+            {{ beneficiaire?.cotisation?.dateFin | date: 'dd/MM/yyyy' }}
+          </div>
+        </div>
+        <!-- <button type="button" [routerLink]="['/beneficiaire', beneficiaire.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Modifier</span>
+      </button>-->
+      </div>
+    </div>
+  </div>
+</div>

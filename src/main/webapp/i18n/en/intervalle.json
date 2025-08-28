@@ -1,0 +1,31 @@
+{
+  "udamgatewayApp": {
+    "intervalle": {
+      "home": {
+        "title": "Cotisations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Intervalle",
+        "createOrEditLabel": "Create or edit a Intervalle",
+        "notFound": "No Intervalles found"
+      },
+      "created": "Cotisation ajoutée avec succés",
+      "updated": "Cotisation {{ param }} mis à jour avec succés",
+      "deleted": "Cotisation {{ param }} supprimée avec succés",
+      "delete": {
+        "question": "Voulez vous supprimé la cotisation {{ id }}?"
+      },
+      "detail": {
+        "title": "Parametrage-cotisation"
+      },
+      "id": "ID",
+      "nbrMembreMin": "Nbr Membre Min",
+      "nbrMembreMax": "Nbr Membre Max",
+      "prixUnitraire": "Prix Unitraire",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update"
+    }
+  }
+}

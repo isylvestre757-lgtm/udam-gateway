@@ -1,0 +1,54 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="profilPrestataire">
+      <h2 data-cy="profilPrestataireDetailsHeading">
+        <span jhiTranslate="udamgatewayApp.profilPrestataire.detail.title">Profil Prestataire</span>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ profilPrestataire.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.profilPrestataire.libelle">Libelle</span></dt>
+        <dd>
+          <span>{{ profilPrestataire.libelle }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.profilPrestataire.structureId">Structure Id</span></dt>
+        <dd>
+          <span>{{ profilPrestataire.structureId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.profilPrestataire.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ profilPrestataire.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.profilPrestataire.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ profilPrestataire.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.profilPrestataire.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ profilPrestataire.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.profilPrestataire.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ profilPrestataire.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/profil-prestataire', profilPrestataire.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

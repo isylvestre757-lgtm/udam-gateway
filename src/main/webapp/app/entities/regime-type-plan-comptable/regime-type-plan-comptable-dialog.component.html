@@ -1,0 +1,54 @@
+<form name="regimeTypePlanComptableForm" (ngSubmit)="confirmRegimeTypePanComptable()">
+  <div class="modal-header">
+    <h4 class="modal-title">Confirmation choix type plan comptable</h4>
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" (click)="clear()">&times;</button>
+  </div>
+  <div class="modal-body">
+    <jhi-alert-error></jhi-alert-error>
+    <br />
+    <div class="table-responsive" *ngIf="typePlanComptables">
+      <table class="table table-striped">
+        <tr>
+          <td></td>
+          <td>
+            <b><label for="field_typeStructure">Régime</label> </b>
+          </td>
+          <td>
+            <select
+              class="form-control"
+              id="field_typeStructure"
+              name="typeStructure"
+              [(ngModel)]="typeStructure"
+              required
+              (change)="choixTypeAssureur(typeStructure!)"
+            >
+              <option [ngValue]="null"></option>
+              <option *ngFor="let ts of typeStructures" [ngValue]="ts">{{ ts.libelle }}</option>
+            </select>
+          </td>
+        </tr>
+        <tr *ngFor="let typePlanComptable of typePlanComptables">
+          <td>
+            <input
+              type="radio"
+              id="typePlanComptableSelected"
+              name="typePlanComptableSelected"
+              [checked]="typePlanComptableSelected"
+              (change)="getSelectedTypePlanComptable(typePlanComptable!)"
+            />
+          </td>
+          <td>{{ typePlanComptable.code }}</td>
+          <td>{{ typePlanComptable.libelle }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="clear()">
+      <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+    </button>
+    <button id="jhi-confirm-list-regimeTypePlanComptable" type="submit" [disabled]="isSaving" class="btn btn-info">
+      <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Valider</span>
+    </button>
+  </div>
+</form>

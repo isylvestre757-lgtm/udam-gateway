@@ -1,0 +1,100 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <div class="form-group" [hidden]="!user.id">
+        <h2 id="myUserLabel">
+          Modification de l'utilisateur: <b>{{ user.firstName }} {{ user.lastName }}</b>
+        </h2>
+      </div>
+
+      <div class="form-group" [hidden]="user.id">
+        <h2 id="myUserLabel">Ajout d'un utilisateur</h2>
+      </div>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="form-group">
+          <label class="form-control-label">Login</label>
+          <input type="text" class="form-control" name="login" formControlName="login" />
+
+          <div *ngIf="editForm.get('login')!.invalid && (editForm.get('login')!.dirty || editForm.get('login')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('login')?.errors?.required"> Ce champ est obligatoire. </small>
+
+            <small class="form-text text-danger" *ngIf="editForm.get('login')?.errors?.maxlength">
+              Ce champ ne peut pas dépasser 50 caractères.
+            </small>
+
+            <small class="form-text text-danger" *ngIf="editForm.get('login')?.errors?.pattern">
+              Ce champ ne peut contenir que des lettres, des chiffres et des adresses électroniques.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label">Prenom</label>
+          <input type="text" class="form-control" name="firstName" formControlName="firstName" />
+
+          <div *ngIf="editForm.get('firstName')!.invalid && (editForm.get('firstName')!.dirty || editForm.get('firstName')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('firstName')?.errors?.maxlength">
+              Ce champ ne peut pas dépasser 50 caractères.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" class="form-control" name="lastName" formControlName="lastName" />
+
+          <div *ngIf="editForm.get('lastName')!.invalid && (editForm.get('lastName')!.dirty || editForm.get('lastName')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('lastName')?.errors?.maxlength">
+              Ce champ ne peut pas dépasser 50 caractères.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-control-label">Email</label>
+          <input type="email" class="form-control" name="email" formControlName="email" />
+
+          <div *ngIf="editForm.get('email')!.invalid && (editForm.get('email')!.dirty || editForm.get('email')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('email')?.errors?.required"> Ce champs est obligatoire </small>
+
+            <small class="form-text text-danger" *ngIf="editForm.get('email')?.errors?.maxlength">
+              Ce champ ne peut pas dépasser 100 caractères.
+            </small>
+
+            <small class="form-text text-danger" *ngIf="editForm.get('email')?.errors?.minlength">
+              Ce champ doit comporter au moins 5 caractères.
+            </small>
+
+            <small class="form-text text-danger" *ngIf="editForm.get('email')?.errors?.email"> Your email is invalid. </small>
+          </div>
+        </div>
+
+        <div class="form-check">
+          <label class="form-check-label" for="activated">
+            <input
+              class="form-check-input"
+              [attr.disabled]="user.id === undefined ? 'disabled' : null"
+              type="checkbox"
+              id="activated"
+              name="activated"
+              formControlName="activated"
+            />
+            <span>Activé</span>
+          </label>
+        </div>
+      </div>
+      <div *ngIf="user">
+        <button type="button" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+
+        <button type="submit" [disabled]="editForm.invalid || isSaving" class="btn btn-primary">
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

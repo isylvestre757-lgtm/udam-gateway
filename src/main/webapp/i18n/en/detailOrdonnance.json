@@ -1,0 +1,30 @@
+{
+  "udamgatewayApp": {
+    "detailOrdonnance": {
+      "home": {
+        "title": "Detail Ordonnances",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Detail Ordonnance",
+        "createOrEditLabel": "Create or edit a Detail Ordonnance",
+        "notFound": "No Detail Ordonnances found"
+      },
+      "created": "A new Detail Ordonnance is created with identifier {{ param }}",
+      "updated": "A Detail Ordonnance is updated with identifier {{ param }}",
+      "deleted": "A Detail Ordonnance is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Detail Ordonnance {{ id }}?"
+      },
+      "detail": {
+        "title": "Detail Ordonnance"
+      },
+      "id": "ID",
+      "pososlogie": "Pososlogie",
+      "nbrMecicament": "Nbr Mecicament",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update",
+      "ordonnance": "Ordonnance"
+    }
+  }
+}

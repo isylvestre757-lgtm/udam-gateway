@@ -1,0 +1,34 @@
+{
+  "udamgatewayApp": {
+    "adhesion": {
+      "home": {
+        "title": "Adhesions",
+        "refreshListLabel": "Rafraichir list",
+        "createLabel": "Create a new Adhesion",
+        "createOrEditLabel": "Create or edit a Adhesion",
+        "notFound": "No Adhesions found"
+      },
+      "created": "Une nouvelle adhésion est créée avec l identifiant {{ param }}",
+      "updated": "Adhesion mise à jour avec l'identifiant {{ param }}",
+      "deleted": "Adhesion {{ param }} supprimé avec succés",
+      "delete": {
+        "question": "Voulez vous supprimer cette adhesion {{ id }}?"
+      },
+      "detail": {
+        "title": "Adhesion"
+      },
+      "id": "ID",
+      "typeAdhesion": "Type Adhesion",
+      "dateAdhesion": "Date Adhesion",
+      "montantAdhesion": "Montant Adhesion",
+      "estPaye": "Est Paye",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update",
+      "groupe": "Groupe",
+      "cotisation": "Cotisation"
+    }
+  }
+}

@@ -1,0 +1,281 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <!-- <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm"> -->
+    <!--  <h2 id="jhi-paquet-soin-heading" data-cy="PaquetSoinCreateUpdateHeading">Paquet Soins</h2> -->
+
+    <div>
+      <h2 id="jhi-adhesion-heading">
+        <span class="title-page"
+          >{{ this.title }} <strong>{{ infosTypeBeneficiaire.libelle }} </strong>
+        </span>
+
+        <div class="float-right">
+          <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+            <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+          </button>
+
+          <button
+            type="button"
+            id="save-entity"
+            (click)="save()"
+            data-cy="entityCreateSaveButton"
+            [disabled]="!validation()"
+            class="btn btn-primary"
+          >
+            <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+          </button>
+        </div>
+      </h2>
+    </div>
+
+    <div
+      style="border: 2px solid rgb(206, 202, 202); padding: 2%; margin-top: 2%; margin-bottom: 2%; margin-left: 7%; margin-right: 10%"
+      class="col-md-10 justify-content-center"
+    >
+      <div class="row" style="padding-top: 0.5%; padding-bottom: 0.5%; margin-bottom: 1%">
+        <div class="col-4">
+          <div class="form-group">
+            <label for="field_categorie">Categorie <span style="color: red">*</span></label>
+            <select
+              class="form-control"
+              id="field_categorieTB"
+              data-cy="categorieTB"
+              name="categorieTB"
+              [(ngModel)]="infosTypeBeneficiaire.categorieTB"
+              required
+            >
+              <option [ngValue]="null"></option>
+
+              <option
+                [ngValue]="
+                  categorieOption.id === editForm.get('categorieTB')!.value?.id ? editForm.get('categorieTB')!.value : categorieOption
+                "
+                *ngFor="let categorieOption of categorieTBsSharedCollection; trackBy: trackCategorieById"
+              >
+                {{ categorieOption.libelle }}
+              </option>
+            </select>
+
+            <!-- <input
+            type="text"
+            class="form-control"
+            name="code"
+            id="field_code"
+            [(ngModel)]="infosTypeBeneficiaire.code"
+            formControlName="code"
+            required
+            maxlength="10"
+            placeholder="code type bénéficiaire"
+          />
+          <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editForm.controls.code?.errors?.required"> Champ obligatoire. </small>
+          </div> -->
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="form-group">
+            <label class="form-control-label" for="field_code">Code</label> <span style="color: red">*</span>
+            <input type="text" class="form-control" name="code" id="field_code" data-cy="code" [(ngModel)]="infosTypeBeneficiaire.code" />
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="form-group">
+            <label class="form-control-label" for="field_libelle">Libellé</label> <span style="color: red">*</span>
+            <input
+              type="text"
+              class="form-control"
+              name="libelle"
+              id="field_libelle"
+              data-cy="libelle"
+              [(ngModel)]="infosTypeBeneficiaire.libelle"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="padding-top: 0.5%; padding-bottom: 0.5%; margin-bottom: 1%; margin-top: 0.5%">
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="field_paquetSoin">Paquet bénéfice <span style="color: red">*</span></label>
+            <select
+              class="form-control"
+              id="field_paquetSoin"
+              data-cy="paquetSoin"
+              name="paquetSoin"
+              [(ngModel)]="paquetSoinField"
+              required
+            >
+              <option [ngValue]="null"></option>
+              <option
+                [ngValue]="
+                  paquetSoinOption.id === editForm.get('paquetSoin')!.value?.id ? editForm.get('paquetSoin')!.value : paquetSoinOption
+                "
+                *ngFor="let paquetSoinOption of paquetSoinSharedCollection; trackBy: trackPaquetSoinById"
+              >
+                {{ paquetSoinOption.libelle }} ---- {{ paquetSoinOption.taux }} %
+              </option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="field_montantDroitAdhesion">Montant Droit Adhésion <span style="color: red">*</span></label>
+            <input
+              type="number"
+              class="form-control"
+              name="montantDroitAdhesion"
+              id="field_montantDroitAdhesion"
+              data-cy="montantDroitAdhesion"
+              [(ngModel)]="infosTypeBeneficiaire.montantDroitAdhesion"
+              min="0"
+              required
+              maxlength="10"
+              placeholder="montant droit d'adhésion"
+            />
+
+            <div [hidden]="!(editForm.controls.montantDroitAdhesion?.dirty && editForm.controls.montantDroitAdhesion?.invalid)">
+              <small class="form-text text-danger" [hidden]="!editForm.controls.montantDroitAdhesion?.errors?.required">
+                Champ obligatoire.
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="field_montantCotisation">Montant Cotisation <span style="color: red">*</span></label>
+            <input
+              type="number"
+              class="form-control"
+              name="montantCotisation"
+              id="field_montantCotisation"
+              [(ngModel)]="infosTypeBeneficiaire.montantCotisation"
+              data-cy="montantCotisation"
+              min="0"
+              required
+              maxlength="10"
+              placeholder="montant cotisation"
+            />
+            <div [hidden]="!(editForm.controls.montantCotisation?.dirty && editForm.controls.montantCotisation?.invalid)">
+              <small class="form-text text-danger" [hidden]="!editForm.controls.montantCotisation?.errors?.required">
+                Champ obligatoire.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4" *ngIf="userInfo?.codeRoleMetier !== 'ASSUREURCSU'">
+          <label for="field_photo">Logo</label>
+          <div>
+            <div *ngIf="editForm.get('photo')!.value" class="form-text text-danger clearfix">
+              <img
+                src="{{ 'data:' + editForm.get('photoContentType')!.value + ';base64,' + editForm.get('photo')!.value }}"
+                width="200px"
+                height="200px"
+              />
+              <a class="pull-left" (click)="openFichier(editForm.get('photo')!.value, editForm.get('photoContentType')!.value)">open</a
+              ><br />
+              <span class="pull-left">{{ editForm.get('photoContentType')!.value }}, {{ byteSize(editForm.get('photo')!.value) }}</span>
+              <button
+                type="button"
+                (click)="editForm.patchValue({ photo: null }); editForm.patchValue({ photoContentType: null })"
+                class="btn btn-secondary btn-xs pull-right"
+              >
+                <fa-icon icon="times"></fa-icon>
+              </button>
+            </div>
+            <input type="file" id="file_photo" data-cy="photo" (change)="setFileData($event, 'photo', false)" accept=".PNG, .JPG, .JPEG" />
+          </div>
+          <input
+            type="hidden"
+            class="form-control"
+            name="photo"
+            id="field_photo"
+            data-cy="photo"
+            [(ngModel)]="infosTypeBeneficiaire.photo"
+          />
+          <input
+            type="hidden"
+            class="form-control"
+            name="photoContentType"
+            id="field_photoContentType"
+            [(ngModel)]="infosTypeBeneficiaire.photoContentType"
+          />
+        </div>
+        <div class="col-md-1"></div>
+        <div class="col-md-4" style="margin-top: 3.5%" *ngIf="userInfo?.codeRoleMetier !== 'ASSUREURCSU'">
+          <div class="form-group">
+            <label for="field_estFe">
+              <input type="checkbox" name="estFe" [(ngModel)]="infosTypeBeneficiaire.estFe" id="field_estFe" />
+              <strong>Femme enceinte</strong>
+            </label>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <label for="field_estGratuit">
+              <input type="checkbox" [(ngModel)]="infosTypeBeneficiaire.estGratuit" name="estGratuit" id="field_estGratuit" />
+              <strong>Gratuité</strong>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <dt><span>Liste des paquets de bénéfices</span></dt>
+    <div class="table-responsive" *ngIf="infosTypeBeneficiaire?.infosTypeBeneficiairePaquetSoin">
+      <table class="table table-striped">
+        <thead>
+          <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+            <th></th>
+            <th jhiSortBy="code"><span>Code</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+            <th jhiSortBy="libelle"><span>Libellé</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          
+            <th jhiSortBy="taux"><span>Taux</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let paquetSoin of infosTypeBeneficiaire.infosTypeBeneficiairePaquetSoin">
+            <td><input type="checkbox" [(ngModel)]="paquetSoin.isChecked" (change)="add($event, paquetSoin)" /></td>
+            <td>{{ paquetSoin.code }}</td>
+            <td>{{ paquetSoin.libelle }}</td>
+            <td>taux</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="infosTypeBeneficiaire?.infosTypeBeneficiairePaquetSoin">
+      <div class="row justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+      </div>
+      <div class="row justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [(page)]="ngbPaginationPage"
+          [pageSize]="itemsPerPage"
+          [maxSize]="itemsPerPage"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="loadPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div> -->
+
+    <div>
+      <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+
+      <button
+        type="button"
+        id="save-entity"
+        (click)="save()"
+        data-cy="entityCreateSaveButton"
+        [disabled]="!validation()"
+        class="btn btn-primary"
+      >
+        <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+      </button>
+    </div>
+    <!-- </form> -->
+  </div>
+</div>

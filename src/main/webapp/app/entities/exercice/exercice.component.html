@@ -1,0 +1,69 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Exercices</span>
+    <br />
+    <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-exercice" [routerLink]="['/exercices/new']">
+      <fa-icon [icon]="'plus'"></fa-icon>
+      <span> Nouveau </span>
+    </button>
+    <br />
+  </h2>
+  <!-- <jhi-alert-error></jhi-alert-error> -->
+
+  <jhi-alert></jhi-alert>
+  <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''">{{
+    successMessage
+  }}</ngb-alert>
+  <br />
+  <div class="table-responsive" *ngIf="exercices">
+    <table class="table table-bordered table-condensed table-hover">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+          <th jhiSortBy="annee"><span>Année</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="dateDebut"><span>Date Début</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="dateFin"><span>Date Fin</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="etat"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let exercice of exercices; trackBy: trackId">
+          <!-- <td><a [routerLink]="['/exercice', exercice.id, 'view' ]">{{exercice.id}}</a></td> -->
+          <td>{{ exercice.annee }}</td>
+          <td>{{ datepipe.transform(exercice?.dateDebut?.toString(), 'dd/MM/yyyy') }}</td>
+          <td>{{ datepipe.transform(exercice?.dateFin?.toString(), 'dd/MM/yyyy') }}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="setOpen(exercice)" *ngIf="exercice.etat === 'FERME'">Ouvrir</button>
+            <button class="btn btn-success btn-sm" (click)="setClose(exercice)" *ngIf="exercice.etat === 'OUVERT'">Fermer</button>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button type="submit" [routerLink]="['/exercices', exercice.id, 'view']" class="btn btn-outline-info btn-sm" title="Details">
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="exercices && exercices.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

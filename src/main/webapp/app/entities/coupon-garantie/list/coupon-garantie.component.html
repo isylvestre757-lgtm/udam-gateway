@@ -1,0 +1,138 @@
+<div>
+  <h2 id="page-heading" data-cy="CouponGarantieHeading">
+    <span class="title-page" jhiTranslate="udamgatewayApp.couponGarantie.home.title">Coupon Garanties</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadPage()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="udamgatewayApp.couponGarantie.home.refreshListLabel">Refresh List</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-coupon-garantie"
+        [routerLink]="['/coupon-garantie/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="udamgatewayApp.couponGarantie.home.createLabel"> Create a new Coupon Garantie </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="couponGaranties?.length === 0">
+    <span jhiTranslate="udamgatewayApp.couponGarantie.home.notFound">No couponGaranties found</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="couponGaranties && couponGaranties.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="id"><span jhiTranslate="global.field.id">ID</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="libelle">
+            <span jhiTranslate="udamgatewayApp.couponGarantie.libelle">Libelle</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="description">
+            <span jhiTranslate="udamgatewayApp.couponGarantie.description">Description</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateDebut">
+            <span jhiTranslate="udamgatewayApp.couponGarantie.dateDebut">Date Debut</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateFin">
+            <span jhiTranslate="udamgatewayApp.couponGarantie.dateFin">Date Fin</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="structureId">
+            <span jhiTranslate="udamgatewayApp.couponGarantie.structureId">Structure Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="userInsertId">
+            <span jhiTranslate="udamgatewayApp.couponGarantie.userInsertId">User Insert Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="userUpdateId">
+            <span jhiTranslate="udamgatewayApp.couponGarantie.userUpdateId">User Update Id</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateInsert">
+            <span jhiTranslate="udamgatewayApp.couponGarantie.dateInsert">Date Insert</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateUpdate">
+            <span jhiTranslate="udamgatewayApp.couponGarantie.dateUpdate">Date Update</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="beneficiaire.id">
+            <span jhiTranslate="udamgatewayApp.couponGarantie.beneficiaire">Beneficiaire</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let couponGarantie of couponGaranties; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/coupon-garantie', couponGarantie.id, 'view']">{{ couponGarantie.id }}</a>
+          </td>
+          <td>{{ couponGarantie.libelle }}</td>
+          <td>{{ couponGarantie.description }}</td>
+          <td>{{ couponGarantie.dateDebut | formatMediumDate }}</td>
+          <td>{{ couponGarantie.dateFin | formatMediumDate }}</td>
+          <td>{{ couponGarantie.structureId }}</td>
+          <td>{{ couponGarantie.userInsertId }}</td>
+          <td>{{ couponGarantie.userUpdateId }}</td>
+          <td>{{ couponGarantie.dateInsert | formatMediumDatetime }}</td>
+          <td>{{ couponGarantie.dateUpdate | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="couponGarantie.beneficiaire">
+              <a [routerLink]="['/beneficiaire', couponGarantie.beneficiaire?.id, 'view']">{{ couponGarantie.beneficiaire?.id }}</a>
+            </div>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/coupon-garantie', couponGarantie.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/coupon-garantie', couponGarantie.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(couponGarantie)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="couponGaranties && couponGaranties.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

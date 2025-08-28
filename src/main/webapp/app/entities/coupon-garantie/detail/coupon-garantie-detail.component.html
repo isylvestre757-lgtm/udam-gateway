@@ -1,0 +1,70 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="couponGarantie">
+      <h2 data-cy="couponGarantieDetailsHeading"><span jhiTranslate="udamgatewayApp.couponGarantie.detail.title">Coupon Garantie</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ couponGarantie.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.couponGarantie.libelle">Libelle</span></dt>
+        <dd>
+          <span>{{ couponGarantie.libelle }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.couponGarantie.description">Description</span></dt>
+        <dd>
+          <span>{{ couponGarantie.description }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.couponGarantie.dateDebut">Date Debut</span></dt>
+        <dd>
+          <span>{{ couponGarantie.dateDebut | formatMediumDate }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.couponGarantie.dateFin">Date Fin</span></dt>
+        <dd>
+          <span>{{ couponGarantie.dateFin | formatMediumDate }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.couponGarantie.structureId">Structure Id</span></dt>
+        <dd>
+          <span>{{ couponGarantie.structureId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.couponGarantie.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ couponGarantie.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.couponGarantie.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ couponGarantie.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.couponGarantie.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ couponGarantie.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.couponGarantie.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ couponGarantie.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.couponGarantie.beneficiaire">Beneficiaire</span></dt>
+        <dd>
+          <div *ngIf="couponGarantie.beneficiaire">
+            <a [routerLink]="['/beneficiaire', couponGarantie.beneficiaire?.id, 'view']">{{ couponGarantie.beneficiaire?.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/coupon-garantie', couponGarantie.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+{
+  "name": "DetailConvention",
+  "fields": [],
+  "relationships": [
+    {
+      "relationshipType": "many-to-one",
+      "otherEntityName": "convention",
+      "otherEntityRelationshipName": "detailConvention",
+      "relationshipName": "convention"
+    }
+  ],
+  "entityTableName": "detail_convention",
+  "dto": "no",
+  "pagination": "pagination",
+  "service": "no",
+  "jpaMetamodelFiltering": false,
+  "fluentMethods": true,
+  "readOnly": false,
+  "embedded": false,
+  "applications": ["udamgateway"],
+  "skipServer": true,
+  "databaseType": "sql",
+  "changelogDate": "20211018100705"
+}

@@ -1,0 +1,82 @@
+<div class="row justify-content-center">
+  <div class="col-6">
+    <form name="editCptAssForm" role="form" novalidate (ngSubmit)="save()" #editCptAssForm="ngForm">
+      <div class="form-group">
+        <h2 id="jhi-compte-heading">
+          Ajouter un nouveau Compte pour
+          <span
+            >[<b>{{ compte?.typePlanComptable?.code }}</b
+            >]</span
+          >
+        </h2>
+      </div>
+      <!-- <h2 id="jhi-compte-heading">Create or edit a Compte</h2> -->
+      <div>
+        <jhi-alert></jhi-alert>
+
+        <div class="form-group">
+          <label class="form-control-label" for="field_classe">Classe</label>
+          <input type="text" class="form-control" name="classe" id="field_classe" [(ngModel)]="classe.libelle" required disabled />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_typeCompte">Type Compte</label>
+          <input
+            type="text"
+            class="form-control"
+            name="typeCompte"
+            id="field_typeCompte"
+            [(ngModel)]="typeCompte.libelle"
+            required
+            disabled
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_compteAffilie">Compte Affilié</label>
+          <input
+            type="text"
+            class="form-control"
+            name="compteAffilie"
+            id="field_compteAffilie"
+            [(ngModel)]="compteAffilie.libelle"
+            required
+            disabled
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_numero">Numéro</label>
+          <input type="text" class="form-control" name="numero" id="field_numero" [(ngModel)]="compte.numero" required />
+          <div [hidden]="!(editCptAssForm.controls.numero?.dirty && editCptAssForm.controls.numero?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editCptAssForm.controls.numero?.errors?.required">
+              Ce champ est obligatoire.
+            </small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_libelle">Libellé</label>
+          <input type="text" class="form-control" name="libelle" id="field_libelle" [(ngModel)]="compte.libelle" required />
+          <div [hidden]="!(editCptAssForm.controls.libelle?.dirty && editCptAssForm.controls.libelle?.invalid)">
+            <small class="form-text text-danger" [hidden]="!editCptAssForm.controls.libelle?.errors?.required">
+              Ce champ est obligatoire.
+            </small>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="custom-control custom-switch">
+            <input type="checkbox" class="custom-control-input" name="feuille" id="field_feuille" [(ngModel)]="compte.feuille" />
+            <label class="custom-control-label" for="field_feuille">Est Feuille</label>
+          </div>
+        </div>
+        <br />
+        <div class="row justify-content-center">
+          <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+            <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+          </button>
+          &nbsp;
+          <button type="submit" id="save-entity" [disabled]="editCptAssForm.form.invalid || isSaving" class="btn btn-primary">
+            <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

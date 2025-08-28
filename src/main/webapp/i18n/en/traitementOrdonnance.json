@@ -1,0 +1,30 @@
+{
+  "udamgatewayApp": {
+    "traitementOrdonnance": {
+      "home": {
+        "title": "Traitement Ordonnances",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Traitement Ordonnance",
+        "createOrEditLabel": "Create or edit a Traitement Ordonnance",
+        "notFound": "No Traitement Ordonnances found"
+      },
+      "created": "A new Traitement Ordonnance is created with identifier {{ param }}",
+      "updated": "A Traitement Ordonnance is updated with identifier {{ param }}",
+      "deleted": "A Traitement Ordonnance is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Traitement Ordonnance {{ id }}?"
+      },
+      "detail": {
+        "title": "Traitement Ordonnance"
+      },
+      "id": "ID",
+      "structureId": "Structure Id",
+      "userInsertId": "User Insert Id",
+      "userUpdateId": "User Update Id",
+      "dateInsert": "Date Insert",
+      "dateUpdate": "Date Update",
+      "traitement": "Traitement",
+      "ordonnance": "Ordonnance"
+    }
+  }
+}

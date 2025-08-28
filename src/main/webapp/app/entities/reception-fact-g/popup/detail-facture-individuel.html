@@ -1,0 +1,67 @@
+<div class="modal-header">
+  <h6
+    class="modal-title"
+    style="text-align: center; font-weight: 800; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif"
+  >
+    Detail Facture [{{facture?.numero}}]
+  </h6>
+  <button type="button" class="close" aria-label="Close" (click)="close()">
+    <fa-icon icon="times"></fa-icon>
+  </button>
+</div>
+
+<br />
+
+<div class="container">
+  <div class="row" style="padding: 0.5%; overflow-y: scroll; height: 250px">
+    <div class="col-md-12">
+      <div class="card text-bg-secondary">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-11">
+              <div class="row">
+                <div class="col-6">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><span style="font-weight: 900">Numéro : </span>{{facture?.numero}}</li>
+                    <li class="list-group-item"><span style="font-weight: 900">Date emission : </span>{{facture?.dateEmission }}</li>
+                    <li class="list-group-item"><span style="font-weight: 900">Date réception : </span>{{facture?.dateReception }}</li>
+                    <li class="list-group-item"><span style="font-weight: 900">Montant : </span>{{facture?.montant}}</li>
+                    <li class="list-group-item"><span style="font-weight: 900">Service traitant : </span>{{facture?.serviceTraitant}}</li>
+                    <li class="list-group-item"><span style="font-weight: 900">Ticket modérateur : </span>{{facture?.ticketModerateur}}</li>
+                    <li class="list-group-item"><span style="font-weight: 900">Tiers payant : </span>{{facture?.tiersPayant}}</li>
+                    <li class="list-group-item"><span style="font-weight: 900">Nature facture : </span>{{facture?.natureFacture}}</li>
+                  </ul>
+                </div>
+                <div class="col-6">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><span style="font-weight: 900">Code assuré : </span>{{beneficiaire!.code}}</li>
+
+                    <li class="list-group-item">
+                      <span style="font-weight: 900">Nom : </span>
+                      {{facture?.personnePhysique?.nom}}
+                    </li>
+                    <li class="list-group-item"><span style="font-weight: 900">Prenom : </span>{{facture?.personnePhysique?.prenom}}</li>
+                    <li class="list-group-item"><span style="font-weight: 900">Type piéce : </span>{{beneficiaire?.typePiece}}</li>
+                    <li class="list-group-item"><span style="font-weight: 900">Numéro piéce : </span>{{beneficiaire?.numeroPiece}}</li>
+                    <li class="list-group-item"><span style="font-weight: 900">sexe : </span>{{beneficiaire?.sexe}}</li>
+                    <li class="list-group-item">
+                      <span style="font-weight: 900">Type Bénéficiaire : </span>{{beneficiaire?.typeBeneficiaire?.libelle}}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-dark" (click)="close()">
+    <fa-icon icon="ban"></fa-icon>
+
+    <span class="d-none d-md-inline">Fermer</span>
+  </button>
+</div>

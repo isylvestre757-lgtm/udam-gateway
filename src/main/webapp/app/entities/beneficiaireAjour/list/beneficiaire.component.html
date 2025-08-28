@@ -1,0 +1,1749 @@
+<div>
+  <h2 id="page-heading" data-cy="BeneficiaireHeading">
+    <div class="d-flex justify-content-end">
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton"
+        style="background-color: #fc856c">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Retour</span>
+      </button>
+      &nbsp;
+      <button class="btn btn-info mr-2" (click)="reload()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Rafraichir la liste</span>
+      </button>
+    </div>
+  </h2>
+  <jhi-alert-error></jhi-alert-error>
+  <jhi-alert></jhi-alert>
+  <ul ngbNav #nav="ngbNav" class="nav-tabs" (navChange)="beforeChange($event)">
+    <li ngbNavItem id="beneficiaire"
+      *ngIf="roleMetier === 'ROLE_ASSUREUR_UDAM' || roleMetier === 'ASSUREURCSU' || roleMetier === 'SR' || roleMetier === 'SR'">
+      <a ngbNavLink>Bénéficiaires </a>
+      <ng-template ngbNavContent>
+        <div class="row" style="gap: 10px; margin-bottom: 10px;">
+          <!-- Departement / Region -->
+          <div class="col-md-3" *ngIf="currentstructure?.codeTypeStructure === 'SRMSD'">
+            <label>Departement</label>
+            <select [(ngModel)]="departementselected" class="form-control form-control-sm"
+              (ngModelChange)="getCommunesByDepartement($event)">
+              <option [ngValue]="null"></option>
+              <option *ngFor="let reg of departements" [ngValue]="reg.id">{{ reg.libelle }}</option>
+            </select>
+          </div>
+
+          <div class="col-md-3" *ngIf="currentstructure?.codeStructure === 'CSU'">
+            <label>Region</label>
+            <select [(ngModel)]="regionselected" class="form-control form-control-sm"
+              (ngModelChange)="getDepartementByRegion($event)">
+              <option [ngValue]="null"></option>
+              <option *ngFor="let reg of regions" [ngValue]="reg.id">{{ reg.libelle }}</option>
+            </select>
+          </div>
+
+          <div class="col-md-3" *ngIf="currentstructure?.codeStructure === 'CSU'">
+            <label>Departement</label>
+            <select [(ngModel)]="departementselected" class="form-control form-control-sm" [disabled]="!regionselected"
+              (ngModelChange)="getCommunesByDepartement($event)">
+              <option [ngValue]="null"></option>
+              <option *ngFor="let reg of departements" [ngValue]="reg.id">{{ reg.libelle }}</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Type bénéficiaire</label>
+            <select [(ngModel)]="typeBeneficiaireAll" class="form-control form-control-sm">
+              <option [ngValue]="null"></option>
+              <option *ngFor="let typebenef of typeBeneficiaireList" [ngValue]="typebenef.libelle">
+                {{ typebenef.libelle }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Commune</label>
+            <select [(ngModel)]="communeAll" class="form-control form-control-sm">
+              <option [ngValue]="null"></option>
+              <option *ngFor="let communel of communes" [ngValue]="communel.libelle">{{ communel.libelle }}</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Mot clés</label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="motClesAll"
+              placeholder="Nom, Prénom, Code... ">
+          </div>
+
+          <div class="col-md-3">
+            <label>Type assureur</label>
+            <select class="form-control form-control-sm" [(ngModel)]="typeAssureurAll">
+              <option value="" disabled selected>-- Sélectionner --</option>
+              <option *ngFor="let typeAssureur of typeAssureurList" [value]="typeAssureur.id">
+                {{ typeAssureur.libelle }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-3 align-self-end">
+            <button type="button" class="btn btn-primary btn-sm" (click)="loadAllBeneficiaire()">
+              <fa-icon icon="search"></fa-icon> Recherche
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" (click)="effacerRechercheAll()">
+              <fa-icon icon="times"></fa-icon> Effacer
+            </button>
+          </div>
+        </div>
+        <div class="card padding-cadre">
+          <div id="page-file" data-cy="AdhesionHeading">
+            <!--  <button type="button" class="btn btn-lg btn-success" (click)="exportexcel()">
+              <span>Export</span>
+              <fa-icon [icon]="'save'"></fa-icon>
+            </button> -->
+
+            <div class="input-group-btn float-right" style="margin-bottom: 1%">
+              <div class="btn-group" role="group">
+                <button (click)="exportAllBeneficiaireXlsxmethod()" type="button" class="btn btn-lg btn-success"
+                  data-toggle="tooltip" data-placement="top" title="Exporter le rapport" [disabled]="clickExport">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-download" viewBox="0 0 16 16">
+                    <path
+                      d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
+                    <path
+                      d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
+                  </svg>
+                  <span>Export</span>
+                </button>
+              </div>
+            </div>
+            <!--  <div class="float-right" [hidden]="this.beneficiaire?.isChecked === false || this.beneficiaire?.isChecked === null">
+              <input
+                class="btn btn-primary"
+                type="file"
+                style="display: inline-block"
+                placeholder="Charger fichier excel"
+                (change)="chargementFichier($event)"
+                accept=".xlsx"
+                [disabled]="isImport"
+              />
+              <img src="../../../../content/images/chargement.gif" *ngIf="isImport" />
+              <button
+                id="jh-create-entity"
+                data-cy="entityCreateButton"
+                [disabled]="isImport"
+                class="btn btn-primary jh-create-entity create-adhesion"
+                (click)="saveMany()"
+              >
+                <fa-icon icon="plus"></fa-icon>
+                <span> Importer données </span>
+              </button>
+            </div> -->
+          </div>
+        </div>
+        <div class="table-responsive" *ngIf="allBeneficiaires!.length === 0">
+          <div class="row">
+            <div class="col-md-11 justify-content-center">
+              <div class="alerts" role="alert">
+                <div>
+                  <ngb-alert type="danger">
+                    <pre [innerHTML]="errorsMsg"></pre>
+                  </ngb-alert>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive table-container" *ngIf="
+            (roleMetier === 'ROLE_ASSUREUR_UDAM' || roleMetier === 'ASSUREURCSU' || roleMetier === 'SR' || roleMetier === 'SR') &&
+            allBeneficiaires &&
+            allBeneficiaires.length > 0
+          ">
+          <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading">
+            <thead>
+              <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending"
+                [callback]="loadAllBeneficiaire.bind(this)">
+                <th scope="col" jhiSortBy="code">
+                  <span>Code Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="typeBeneficiaire.id">
+                  <span>Type Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="nom">
+                  <span>Nom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="prenom">
+                  <span>Prénom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <!-- <th scope="col" jhiSortBy="dateNaissance">
+                  <span>Date Naissance</span>
+ 
+                </th> -->
+                <th scope="col" jhiSortBy="sexe">
+                  <span>Sexe</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="sexe">
+                  <span>Commune</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="adherent">
+                  <span>Adhérent</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <!-- <th scope="col" jhiSortBy="numeroPiece">
+                  <span>Numéro Piece</span>
+
+                </th> -->
+                <th scope="col">
+                  <span>Téléphone</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col">
+                  <span>Date Adhesion</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody style="height: 10px; overflow-y: scroll">
+              <tr *ngFor="let b of allBeneficiaires">
+                <td>
+                  <strong>{{ b.code }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="b.typeBeneficiaire">
+                    {{ b.typeBeneficiaire.libelle }}
+                  </div>
+                </td>
+                <td>
+                  <strong>{{ b.nom }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.prenom }}</strong>
+                </td>
+                <!-- <td>
+                  <strong>{{ b.dateNaissance | date: 'dd/MM/yyyy' }}</strong>
+                </td> -->
+                <td>
+                  <strong>{{ b.sexe }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.commune }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="b?.adherent == true; else elseBlock">
+                    <span class="badge badge-success">OUI</span>
+                  </div>
+                  <ng-template #elseBlock><span class="badge badge-secondary">NON </span></ng-template>
+                </td>
+                <!--   <td>
+                  <strong>{{ b.numeroPiece }}</strong>
+                </td> -->
+
+                <td>
+                  <!-- <span class="badge badge-success" *ngIf="b?.etat?.toUpperCase() == 'ACTIVE'">Active</span>
+                  <span class="badge badge-warning" *ngIf="b?.etat?.toUpperCase() == 'SUSPENDRE'">Suspendu(e)</span>
+                  <span class="badge badge-danger" *ngIf="b?.etat?.toUpperCase() == 'BLOQUER'">Bloqué(e)</span>
+                  <span class="badge badge-danger" *ngIf="b?.etat?.toUpperCase() == 'EXCLUS'">Exclu(e)</span>
+                  <span class="badge badge-warning" *ngIf="b?.etat?.toUpperCase() == 'RADIATION'">Radié(e)</span> -->
+                  {{ b?.telephone }}
+                </td>
+                <td>
+                  <span>{{ b.adhesion!.dateAdhesion | date: 'dd/MM/yyyy' }}</span>
+                </td>
+                <td>
+                  <button [disabled]="b.prenom === null" type="submit" [routerLink]="['/beneficiaire', b.id, 'view']"
+                    class="btn btn-outline-info btn-sm" data-cy="entityDetailsButton" title="Details">
+                    <fa-icon icon="list"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button>
+                  <!--   <button
+                    type="submit"
+                    [routerLink]="['/beneficiaire', b.id, 'edit']"
+                    class="btn btn-outline-primary btn-sm"
+                    data-cy="entityEditButton"
+                    title="Modifier"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button> -->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <hr />
+        <div *ngIf="
+            (roleMetier === 'ROLE_ASSUREUR_UDAM' || roleMetier === 'ASSUREURCSU' || roleMetier === 'SR' || roleMetier === 'SR') &&
+            allBeneficiaires &&
+            allBeneficiaires.length > 0
+          ">
+          <div class="row justify-content-center">
+            <jhi-item-count
+              [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+          </div>
+          <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItems" [(page)]="ngbPaginationPage" [pageSize]="itemsPerPage"
+              [maxSize]="5" [rotate]="true" [boundaryLinks]="true"
+              (pageChange)="loadAllBeneficiaire($event)"></ngb-pagination>
+          </div>
+        </div>
+      </ng-template>
+    </li>
+    <li ngbNavItem id="beneficiaireAJour"
+      *ngIf="roleMetier === 'ROLE_ASSUREUR_UDAM' || roleMetier === 'ASSUREURCSU' || roleMetier === 'SR' || roleMetier === 'SR'">
+      <a ngbNavLink>Bénéficiaires à jour</a>
+      <ng-template ngbNavContent>
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-block">
+                <div class="row justify-content-start" style="padding: 0.2%">
+                  <div class="col-md-11">
+                    <div class="row" *ngIf="currentstructure?.codeTypeStructure === 'SRMSD'">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Departement</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="departementselectedAjour" class="form-control form-control-sm"
+                            name="dept" id="field_dept" (ngModelChange)="getCommunesByDepartement($event)"
+                            data-cy="dept">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of departements">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row" *ngIf="currentstructure?.codeStructure === 'CSU'">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Region</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="regionselectedAjour" class="form-control form-control-sm" name="reg"
+                            id="field_reg" data-cy="etat" (ngModelChange)="getDepartementByRegion($event)"
+                            [ngModelOptions]="{ standalone: true }">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of regions">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Departement</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="departementselectedAjour"
+                            (ngModelChange)="getCommunesByDepartement($event)" class="form-control form-control-sm"
+                            name="dept" id="field_dept" data-cy="dept" [disabled]="!regionselectedAjour"
+                            [ngModelOptions]="{ standalone: true }">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of departements">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <!-- <label class="col-sm-8 col-form-label col-form-label-sm" for="field_code">Date debut</label>
+                        <div class="col-sm-8">
+                          <input
+                            type="date"
+                            class="form-control form-control-sm"
+                            name="code"
+                            id="field_code"
+                            placeholder="Nom, Prénom, Code, Numéro Piéce......"
+                            [(ngModel)]="motCles"
+                          />
+                        </div> -->
+
+                        <div class="input-group" style="margin-top: 15px">
+                          <span class="input-group-text" id="inputGroupPrepend3" style="font-size: 12px">Date
+                            debut</span>
+                          <input type="date" class="form-control form-control-sm" id="validationServerUsername"
+                            aria-describedby="inputGroupPrepend3 " [(ngModel)]="dateDebut" />
+                        </div>
+                      </div>
+                      <div class="col-sm-3" style="margin-top: 15px">
+                        <!-- <label class="col-sm-8 col-form-label col-form-label-sm" for="field_code">Date Fin</label>
+                        <div class="col-sm-8">
+                          <input
+                            type="date"
+                            class="form-control form-control-sm"
+                            name="code"
+                            id="field_code"
+                            placeholder="Nom, Prénom, Code, Numéro Piéce......"
+                            [(ngModel)]="motCles"
+                          />
+                        </div> -->
+
+                        <div class="input-group">
+                          <span class="input-group-text" id="inputGroupPrepend3" style="font-size: 12px">Date Fin</span>
+                          <input type="date" class="form-control form-control-sm" id="validationServerUsername"
+                            aria-describedby="inputGroupPrepend3 " [(ngModel)]="dateFin" />
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Type
+                          bénéficiaire</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="typeBeneficiaireAJour" class="form-control form-control-sm" name="etat"
+                            id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="typebenef.libelle" *ngFor="let typebenef of typeBeneficiaireList">
+                              {{ typebenef.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Commune</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="communeAJour" class="form-control form-control-sm" name="etat"
+                            id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="communel.libelle" *ngFor="let communel of communes">{{ communel.libelle
+                              }}</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-5">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Mot clés</label>
+                        <div class="col-sm-12">
+                          <input type="text" class="form-control form-control-sm" name="code" id="field_code"
+                            placeholder="Nom, Prénom, Code, Numéro Piéce......" [(ngModel)]="motClesAJour" />
+                        </div>
+                      </div>
+                      <div class="col-md-4"></div>
+                      <div class="col-md-3">
+                        <div class="float-right" style="margin-top: 12%">
+                          <button type="button" class="btn btn-danger btn-sm" (click)="clearAjour()">
+                            <fa-icon icon="times"></fa-icon>
+                            <span class="d-none d-md-inline">Effacer</span>
+                          </button>
+                          <button type="button" class="btn btn-primary btn-sm" (click)="rechercheAjour()">
+                            <fa-icon icon="search"></fa-icon>
+                            <span class="d-none d-md-inline">Recherche</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card padding-cadre">
+          <div id="page-file" data-cy="AdhesionHeading">
+            <!--  <button type="button" class="btn btn-lg btn-success" (click)="exportexcel()">
+              <span>Export</span>
+              <fa-icon [icon]="'save'"></fa-icon>
+            </button> -->
+
+            <div class="input-group-btn float-right" style="margin-bottom: 1%">
+              <div class="btn-group" role="group">
+                <button (click)="exportBeneficiaireAjour()" type="button" class="btn btn-lg btn-success"
+                  data-toggle="tooltip" data-placement="top" title="Exporter le rapport" [disabled]="clickExport">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-download" viewBox="0 0 16 16">
+                    <path
+                      d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
+                    <path
+                      d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
+                  </svg>
+                  <span>Export</span>
+                </button>
+              </div>
+            </div>
+            <!--  <div class="float-right" [hidden]="this.beneficiaire?.isChecked === false || this.beneficiaire?.isChecked === null">
+              <input
+                class="btn btn-primary"
+                type="file"
+                style="display: inline-block"
+                placeholder="Charger fichier excel"
+                (change)="chargementFichier($event)"
+                accept=".xlsx"
+                [disabled]="isImport"
+              />
+              <img src="../../../../content/images/chargement.gif" *ngIf="isImport" />
+              <button
+                id="jh-create-entity"
+                data-cy="entityCreateButton"
+                [disabled]="isImport"
+                class="btn btn-primary jh-create-entity create-adhesion"
+                (click)="saveMany()"
+              >
+                <fa-icon icon="plus"></fa-icon>
+                <span> Importer données </span>
+              </button>
+            </div> -->
+          </div>
+        </div>
+        <div class="table-responsive table-container" id="entities" *ngIf="beneficiaires && beneficiaires.length > 0">
+          <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading"
+            id="excel-table">
+            <thead>
+              <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+                <th scope="col" jhiSortBy="code" style="width: 5%">
+                  <span>Code</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="typeBeneficiaire.id" style="width: 5%">
+                  <span>Type Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="nom">
+                  <span>Nom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="prenom">
+                  <span>Prénom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+
+                <th scope="col" jhiSortBy="sexe">
+                  <span>Sexe</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col">
+                  <span>Commune</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="adherent">
+                  <span>Adhérent</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+
+                <th scope="col">
+                  <span>Téléphone</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col">
+                  <span>Période Cotisation</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+
+                <th scope="col" jhiSortBy="dateAdhesion">
+                  <span>Date Adhésion</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let beneficiaire of beneficiaires; let i = index; trackBy: trackId" data-cy="entityTable">
+                <td>
+                  <strong>{{ beneficiaire.codeBenef }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="beneficiaire.typeBeneficiaire">
+                    {{ beneficiaire.typeBeneficiaire }}
+                  </div>
+                </td>
+                <td>
+                  {{ beneficiaire.nom }}
+                </td>
+                <td>
+                  {{ beneficiaire.prenom }}
+                </td>
+
+                <td>
+                  {{ beneficiaire.sexe }}
+                </td>
+                <td>
+                  <span>{{ beneficiaire.commune }}</span>
+                </td>
+                <td>
+                  <div *ngIf="beneficiaire?.adherent == true; else elseBlock">
+                    <span class="badge badge-success">OUI</span>
+                  </div>
+                  <ng-template #elseBlock><span class="badge badge-secondary">NON </span></ng-template>
+                </td>
+                <td>
+                  <!-- <span class="badge badge-success" *ngIf="beneficiaire?.etatCarte?.toUpperCase() == 'ACTIVE'">Active</span>
+                  <span class="badge badge-warning" *ngIf="beneficiaire?.etatCarte?.toUpperCase() == 'SUSPENDRE'">Suspendu(e)</span>
+                  <span class="badge badge-danger" *ngIf="beneficiaire?.etatCarte?.toUpperCase() == 'BLOQUER'">Bloqué(e)</span>
+                  <span class="badge badge-danger" *ngIf="beneficiaire?.etatCarte?.toUpperCase() == 'EXCLUS'">Exclu(e)</span>
+                  <span class="badge badge-warning" *ngIf="beneficiaire?.etatCarte?.toUpperCase() == 'RADIATION'">Radié(e)</span>
+                 -->
+                  {{ beneficiaire.etatCarte }}
+                </td>
+
+                <td>
+                  <div>
+                    <span style="color: green">
+                      {{ beneficiaire?.dateDebut | date: 'dd/MM/yyyy' }} -
+                      {{ beneficiaire?.dateFin | date: 'dd/MM/yyyy' }}
+                    </span>
+                  </div>
+                </td>
+
+                <td>
+                  <strong>{{ beneficiaire.dateAdhesion | date: 'dd/MM/yyyy' }}</strong>
+                </td>
+
+                <td>
+                  <button [disabled]="beneficiaire.prenom === null" type="submit"
+                    [routerLink]="['/beneficiaire', beneficiaire.idBeneficiaire, 'view']"
+                    class="btn btn-outline-info btn-sm" data-cy="entityDetailsButton" title="Details">
+                    <fa-icon icon="list"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button>
+                  <!--   <button
+                    type="submit"
+                    [routerLink]="['/beneficiaire', beneficiaire.idBeneficiaire, 'edit']"
+                    class="btn btn-outline-primary btn-sm"
+                    data-cy="entityEditButton"
+                    title="Modifier"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button> -->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="beneficiaires!.length === 0">
+          <div class="row">
+            <div class="col-md-11 justify-content-center">
+              <div class="alerts" role="alert">
+                <div>
+                  <ngb-alert type="danger">
+                    <pre [innerHTML]="errorsMsg"></pre>
+                  </ngb-alert>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr />
+        <div *ngIf="beneficiaires && beneficiaires.length > 0">
+          <div class="row justify-content-center">
+            <jhi-item-count
+              [params]="{ page: pageAjour, totalItems: totalItemsBenefAjour, itemsPerPage: itemsPerPage }"></jhi-item-count>
+          </div>
+          <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItemsBenefAjour" [(page)]="ngbPaginationPage"
+              [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true"
+              (pageChange)="loadPage($event)"></ngb-pagination>
+          </div>
+        </div>
+      </ng-template>
+    </li>
+    <li ngbNavItem id="beneficiaireNonAJour"
+      *ngIf="roleMetier === 'ROLE_ASSUREUR_UDAM' || roleMetier === 'ASSUREURCSU' || roleMetier === 'SR' || roleMetier === 'SR'">
+      <a ngbNavLink>Bénéficiaires non à jour </a>
+      <ng-template ngbNavContent>
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-block">
+                <div class="row justify-content-start" style="padding: 0.5%">
+                  <div class="col-md-11">
+                    <!--  <div class="row">
+                      <div class="col-md-5">
+                       
+
+                        <div class="input-group">
+                          <span class="input-group-text" id="inputGroupPrepend3" style="font-size: 12px">Date debut</span>
+                          <input
+                            type="date"
+                            class="form-control form-control-sm"
+                            id="validationServerUsername"
+                            aria-describedby="inputGroupPrepend3 "
+                            [(ngModel)]="dateDebut"
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-5">
+                       
+
+                        <div class="input-group">
+                          <span class="input-group-text" id="inputGroupPrepend3" style="font-size: 12px">Date Fin</span>
+                          <input
+                            type="date"
+                            class="form-control form-control-sm"
+                            id="validationServerUsername"
+                            aria-describedby="inputGroupPrepend3 "
+                            [(ngModel)]="dateFin"
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-2"></div>
+                    </div> -->
+                    <div class="row" *ngIf="currentstructure?.codeTypeStructure === 'SRMSD'">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Departement</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="departementselectedNonAJour"
+                            (ngModelChange)="getCommunesByDepartement($event)" class="form-control form-control-sm"
+                            name="dept" id="field_dept" data-cy="dept">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of departements">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row" *ngIf="currentstructure?.codeStructure === 'CSU'">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Region</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="regionselectedNonAJour" class="form-control form-control-sm" name="reg"
+                            id="field_reg" data-cy="etat" (ngModelChange)="getDepartementByRegion($event)"
+                            [ngModelOptions]="{ standalone: true }">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of regions">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Departement</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="departementselectedNonAJour"
+                            (ngModelChange)="getCommunesByDepartement($event)" class="form-control form-control-sm"
+                            name="dept" id="field_dept" data-cy="dept" [disabled]="!regionselectedNonAJour"
+                            [ngModelOptions]="{ standalone: true }">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of departements">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Type
+                          beneficiaire</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="typeBeneficiaireNonAJour" class="form-control form-control-sm"
+                            name="etat" id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="typebenef.libelle" *ngFor="let typebenef of typeBeneficiaireList">
+                              {{ typebenef.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Commune</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="communeNonAJour" class="form-control form-control-sm" name="etat"
+                            id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="communel.libelle" *ngFor="let communel of communes">{{ communel.libelle
+                              }}</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Mot clés</label>
+                        <div class="col-sm-12">
+                          <input type="text" class="form-control form-control-sm" name="code" id="field_code"
+                            placeholder="Nom, Prénom, Code, Numéro Piéce......" [(ngModel)]="motClesNonAJour" />
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div class="float-right" style="margin-top: 12%">
+                          <button (click)="loadBeneficiaireNonAJour()" type="button" class="btn btn-primary btn-sm">
+                            <fa-icon icon="search"></fa-icon>
+                            <span class="d-none d-md-inline">Recherche</span>
+                          </button>
+                          <button (click)="clearNonAJour()" type="button" class="btn btn-danger btn-sm">
+                            <fa-icon icon="times"></fa-icon>
+                            <span class="d-none d-md-inline">Effacer</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card padding-cadre">
+          <!-- <div id="page-file" data-cy="AdhesionHeading">
+            <div class="input-group-btn float-right">
+              <div class="btn-group" role="group">
+                <button type="button" class="btn btn-lg btn-success" data-toggle="tooltip" data-placement="top" title="Exporter le rapport">
+                  <span>Export</span>
+                  <fa-icon [icon]="'save'"></fa-icon>
+                </button>
+              </div>
+            </div>
+          </div> -->
+        </div>
+        <div class="table-responsive table-container" *ngIf="beneficiaireNonAjour && beneficiaireNonAjour.length > 0">
+          <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading">
+            <thead>
+              <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending"
+                [callback]="loadBeneficiaireNonAJour.bind(this)">
+                <th scope="col" jhiSortBy="code">
+                  <span>Code Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="typeBeneficiaire.id">
+                  <span>Type Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="nom">
+                  <span>Nom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon> -->
+                </th>
+                <th scope="col" jhiSortBy="prenom">
+                  <span>Prénom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon> -->
+                </th>
+                <th scope="col" jhiSortBy="dateNaissance">
+                  <span>Commune</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="sexe">
+                  <span>Sexe</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="commune">
+                  <span>Adhérent</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+
+                <th scope="col">
+                  <span>Téléphone</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="dateadhesion">
+                  <span>Date Adhesion</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let b of beneficiaireNonAjour">
+                <td>
+                  <strong>{{ b.code }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="b.typeBeneficiaire">
+                    {{ b.typeBeneficiaire.libelle }}
+                  </div>
+                </td>
+                <td>
+                  <strong>{{ b.nom }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.prenom }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.commune }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.sexe }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="b?.adherent == true; else elseBlock">
+                    <span class="badge badge-success">OUI</span>
+                  </div>
+                  <ng-template #elseBlock><span class="badge badge-secondary">NON </span></ng-template>
+                </td>
+
+                <td>
+                  <!-- <span class="badge badge-success" *ngIf="b?.etat?.toUpperCase() == 'ACTIVE'">Active</span>
+                  <span class="badge badge-warning" *ngIf="b?.etat?.toUpperCase() == 'SUSPENDRE'">Suspendu(e)</span>
+                  <span class="badge badge-danger" *ngIf="b?.etat?.toUpperCase() == 'BLOQUER'">Bloqué(e)</span>
+                  <span class="badge badge-danger" *ngIf="b?.etat?.toUpperCase() == 'EXCLUS'">Exclu(e)</span>
+                  <span class="badge badge-warning" *ngIf="b?.etat?.toUpperCase() == 'RADIATION'">Radié(e)</span>
+                   -->
+                  {{ b?.telephone }}
+                </td>
+                <td>
+                  <strong>{{ b.adhesion!.dateAdhesion | date: 'dd/MM/yyyy' }}</strong>
+                </td>
+
+                <td>
+                  <button [disabled]="b.prenom === null" type="submit" [routerLink]="['/beneficiaire', b.id, 'view']"
+                    class="btn btn-outline-info btn-sm" data-cy="entityDetailsButton" title="Details">
+                    <fa-icon icon="list"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button>
+                  <button type="submit" [routerLink]="['/beneficiaire', b.id, 'edit']"
+                    class="btn btn-outline-primary btn-sm" data-cy="entityEditButton" title="Modifier">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="beneficiaireNonAjour!.length === 0">
+          <div class="row">
+            <div class="col-md-11 justify-content-center">
+              <div class="alerts" role="alert">
+                <div>
+                  <ngb-alert type="danger">
+                    <pre [innerHTML]="errorsMsg"></pre>
+                  </ngb-alert>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr />
+        <div *ngIf="beneficiaireNonAjour && beneficiaireNonAjour.length > 0">
+          <div class="row justify-content-center">
+            <jhi-item-count
+              [params]="{ page: pageNonAjour, totalItems: totalItemsBenefNonAjour, itemsPerPage: itemsPerPage }"></jhi-item-count>
+          </div>
+          <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItemsBenefNonAjour" [(page)]="ngbPaginationPage"
+              [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true"
+              (pageChange)="loadBeneficiaireNonAJour($event)"></ngb-pagination>
+          </div>
+        </div>
+      </ng-template>
+    </li>
+    <li
+      *ngIf="roleMetier === 'ROLE_ASSUREUR_UDAM' || roleMetier === 'ASSUREURCSU' || roleMetier === 'SR' || roleMetier === 'SR'"
+      ngbNavItem id="beneficiaireAEcheance">
+      <a ngbNavLink>Bénéficiaires à échéance <span class="badge bg-danger">{{ countAEcheance }}</span></a>
+      <ng-template ngbNavContent>
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-block">
+                <div class="row justify-content-start" style="padding: 0.5%">
+                  <div class="col-md-11">
+                    <!--  <div class="row">
+                      <div class="col-md-5">
+                       
+
+                        <div class="input-group">
+                          <span class="input-group-text" id="inputGroupPrepend3" style="font-size: 12px">Date debut</span>
+                          <input
+                            type="date"
+                            class="form-control form-control-sm"
+                            id="validationServerUsername"
+                            aria-describedby="inputGroupPrepend3 "
+                            [(ngModel)]="dateDebut"
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-5">
+                       
+
+                        <div class="input-group">
+                          <span class="input-group-text" id="inputGroupPrepend3" style="font-size: 12px">Date Fin</span>
+                          <input
+                            type="date"
+                            class="form-control form-control-sm"
+                            id="validationServerUsername"
+                            aria-describedby="inputGroupPrepend3 "
+                            [(ngModel)]="dateFin"
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-2"></div>
+                    </div> -->
+                    <div class="row" *ngIf="currentstructure?.codeTypeStructure === 'SRMSD'">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Departement</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="departementselectedAecheance"
+                            (ngModelChange)="getCommunesByDepartement($event)" class="form-control form-control-sm"
+                            name="dept" id="field_dept" data-cy="dept">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of departements">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row" *ngIf="currentstructure?.codeStructure === 'CSU'">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Region</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="regionselectedAecheance" class="form-control form-control-sm" name="reg"
+                            id="field_reg" data-cy="etat" (ngModelChange)="getDepartementByRegion($event)"
+                            [ngModelOptions]="{ standalone: true }">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of regions">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Departement</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="departementselectedAecheance"
+                            (ngModelChange)="getCommunesByDepartement($event)" class="form-control form-control-sm"
+                            name="dept" id="field_dept" data-cy="dept" [disabled]="!regionselectedAecheance"
+                            [ngModelOptions]="{ standalone: true }">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of departements">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Type
+                          bénéficiaire</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="typeBeneficiaireAEcheance" class="form-control form-control-sm"
+                            name="etat" id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="typebenef.libelle" *ngFor="let typebenef of typeBeneficiaireList">
+                              {{ typebenef.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Commune</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="communeAEcheance" class="form-control form-control-sm" name="etat"
+                            id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="communel.libelle" *ngFor="let communel of communes">{{ communel.libelle
+                              }}</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Mot clés</label>
+                        <div class="col-sm-12">
+                          <input type="text" class="form-control form-control-sm" name="code" id="field_code"
+                            placeholder="Nom, Prénom, Code, Numéro Piéce......" [(ngModel)]="motClesAEcheance" />
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div class="float-right" style="margin-top: 12%">
+                          <button (click)="loadBeneficiaireAEcheance()" type="button" class="btn btn-primary btn-sm">
+                            <fa-icon icon="search"></fa-icon>
+                            <span class="d-none d-md-inline">Recherche</span>
+                          </button>
+                          <button (click)="clearAEchance()" type="button" class="btn btn-danger btn-sm">
+                            <fa-icon icon="times"></fa-icon>
+                            <span class="d-none d-md-inline">Effacer</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card padding-cadre">
+          <!-- <div id="page-file" data-cy="AdhesionHeading">
+            <div class="input-group-btn float-right">
+              <div class="btn-group" role="group">
+                <button type="button" class="btn btn-lg btn-success" data-toggle="tooltip" data-placement="top" title="Exporter le rapport">
+                  <span>Export</span>
+                  <fa-icon [icon]="'save'"></fa-icon>
+                </button>
+              </div>
+            </div>
+          </div> -->
+        </div>
+        <div class="table-responsive table-container" *ngIf="beneficiaireAEcheance && beneficiaireAEcheance.length > 0">
+          <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading">
+            <thead>
+              <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending"
+                [callback]="loadBeneficiaireAEcheance.bind(this)">
+                <th scope="col" jhiSortBy="code">
+                  <span>Code Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="typeBeneficiaire.id">
+                  <span>Type Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="nom">
+                  <span>Nom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="prenom">
+                  <span>Prénom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="commune">
+                  <span>Commune</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="sexe">
+                  <span>Sexe</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="adherent">
+                  <span>Adhérent</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+
+                <th scope="col">
+                  <span>Téléphone</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+
+                <th scope="col" jhiSortBy="numeroPiece">
+                  <span>Date adhésion</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let b of beneficiaireAEcheance">
+                <td>
+                  <strong>{{ b.code }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="b.typeBeneficiaire">
+                    {{ b.typeBeneficiaire.libelle }}
+                  </div>
+                </td>
+                <td>
+                  <strong>{{ b.nom }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.prenom }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.commune }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.sexe }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="b?.adherent == true; else elseBlock">
+                    <span class="badge badge-success">OUI</span>
+                  </div>
+                  <ng-template #elseBlock><span class="badge badge-secondary">NON </span></ng-template>
+                </td>
+
+                <td>
+                  <!--  <span class="badge badge-success" *ngIf="b?.etat?.toUpperCase() == 'ACTIVE'">Active</span>
+                  <span class="badge badge-warning" *ngIf="b?.etat?.toUpperCase() == 'SUSPENDRE'">Suspendu(e)</span>
+                  <span class="badge badge-danger" *ngIf="b?.etat?.toUpperCase() == 'BLOQUER'">Bloqué(e)</span>
+                  <span class="badge badge-danger" *ngIf="b?.etat?.toUpperCase() == 'EXCLUS'">Exclu(e)</span>
+                  <span class="badge badge-warning" *ngIf="b?.etat?.toUpperCase() == 'RADIATION'">Radié(e)</span>
+                 -->
+                  {{ b?.telephone }}
+                </td>
+
+                <td>
+                  <strong>{{ b.adhesion!.dateAdhesion | date: 'dd/MM/yyyy' }}</strong>
+                </td>
+
+                <td>
+                  <button [disabled]="b.prenom === null" type="submit" [routerLink]="['/beneficiaire', b.id, 'view']"
+                    class="btn btn-outline-info btn-sm" data-cy="entityDetailsButton" title="Details">
+                    <fa-icon icon="list"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button>
+                  <!--  <button
+                    type="submit"
+                    [routerLink]="['/beneficiaire', b.id, 'edit']"
+                    class="btn btn-outline-primary btn-sm"
+                    data-cy="entityEditButton"
+                    title="Modifier"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button> -->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row justify-content-center" *ngIf="beneficiaireAEcheance?.length == 0">
+          <br />
+          <div class="col-md-11">
+            <div class="alerts" role="alert">
+              <div>
+                <ngb-alert type="danger">
+                  <pre [innerHTML]="errorsMsg"></pre>
+                </ngb-alert>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr />
+        <div *ngIf="beneficiaireAEcheance && beneficiaireAEcheance.length > 0">
+          <div class="row justify-content-center">
+            <jhi-item-count
+              [params]="{ page: pageAEcheance, totalItems: totalItemsBenefAEcheance, itemsPerPage: itemsPerPage }"></jhi-item-count>
+          </div>
+          <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItemsBenefAEcheance" [(page)]="ngbPaginationPage"
+              [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true"
+              (pageChange)="loadBeneficiaireAEcheance($event)"></ngb-pagination>
+          </div>
+        </div>
+      </ng-template>
+    </li>
+    <li ngbNavItem id="beneficiaireEnAttente">
+      <a ngbNavLink>Bénéficiaires en attente <span class="badge bg-primary">{{ countEnAttente }}</span></a>
+      <ng-template ngbNavContent>
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-block">
+                <div class="row justify-content-start" style="padding: 0.5%">
+                  <div class="col-md-11">
+                    <div class="row" *ngIf="currentstructure?.codeTypeStructure === 'SRMSD'">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Departement</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="departementselectedEnAttente"
+                            (ngModelChange)="getCommunesByDepartement($event)" class="form-control form-control-sm"
+                            name="dept" id="field_dept" data-cy="dept">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of departements">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row" *ngIf="currentstructure?.codeStructure === 'CSU'">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Region</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="regionselectedEnAttente" class="form-control form-control-sm" name="reg"
+                            id="field_reg" data-cy="etat" (ngModelChange)="getDepartementByRegion($event)"
+                            [ngModelOptions]="{ standalone: true }">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of regions">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Departement</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="departementselectedEnAttente"
+                            (ngModelChange)="getCommunesByDepartement($event)" class="form-control form-control-sm"
+                            name="dept" id="field_dept" data-cy="dept" [disabled]="!regionselectedEnAttente"
+                            [ngModelOptions]="{ standalone: true }">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of departements">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Type
+                          bénéficiaire</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="typeBeneficiaireEnAttente" class="form-control form-control-sm"
+                            name="etat" id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="typebenef.libelle" *ngFor="let typebenef of typeBeneficiaireList">
+                              {{ typebenef.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Commune</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="communeEnAttente" class="form-control form-control-sm" name="etat"
+                            id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="communel.libelle" *ngFor="let communel of communes">{{ communel.libelle
+                              }}</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Mot clés</label>
+                        <div class="col-sm-12">
+                          <input type="text" class="form-control form-control-sm" name="code" id="field_code"
+                            placeholder="Nom, Prénom, Code, Numéro Piéce......" [(ngModel)]="motClesEnAttente" />
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div class="float-right" style="margin-top: 12%">
+                          <button (click)="loadBeneficiaireEnAttente()" type="button" class="btn btn-primary btn-sm">
+                            <fa-icon icon="search"></fa-icon>
+                            <span class="d-none d-md-inline">Recherche</span>
+                          </button>
+                          <button (click)="clearEnAttente()" type="button" class="btn btn-danger btn-sm">
+                            <fa-icon icon="times"></fa-icon>
+                            <span class="d-none d-md-inline">Effacer</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card padding-cadre"></div>
+        <div class="table-responsive table-container" *ngIf="beneficiaireEnAttente && beneficiaireEnAttente.length > 0">
+          <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading">
+            <thead>
+              <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending"
+                [callback]="loadBeneficiaireEnAttente.bind(this)">
+                <th scope="col" jhiSortBy="code">
+                  <span>Code Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="typeBeneficiaire.id">
+                  <span>Type Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="nom">
+                  <span>Nom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="prenom">
+                  <span>Prénom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="commune">
+                  <span>Commune</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="sexe">
+                  <span>Sexe</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="adherent">
+                  <span>Adhérent</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+
+                <th scope="col">
+                  <span>Téléphone </span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+
+                <th scope="col" jhiSortBy="numeroPiece">
+                  <span>Date adhésion</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let b of beneficiaireEnAttente">
+                <td>
+                  <strong>{{ b.code }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="b.typeBeneficiaire">
+                    {{ b.typeBeneficiaire.libelle }}
+                  </div>
+                </td>
+                <td>
+                  <strong>{{ b.nom }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.prenom }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.commune }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.sexe }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="b?.adherent == true; else elseBlock">
+                    <span class="badge badge-success">OUI</span>
+                  </div>
+                  <ng-template #elseBlock><span class="badge badge-secondary">NON </span></ng-template>
+                </td>
+
+                <td>
+                  <!--  <span class="badge badge-success" *ngIf="b?.etat?.toUpperCase() == 'ACTIVE'">Active</span>
+                  <span class="badge badge-warning" *ngIf="b?.etat?.toUpperCase() == 'SUSPENDRE'">Suspendu(e)</span>
+                  <span class="badge badge-danger" *ngIf="b?.etat?.toUpperCase() == 'BLOQUER'">Bloqué(e)</span>
+                  <span class="badge badge-danger" *ngIf="b?.etat?.toUpperCase() == 'EXCLUS'">Exclu(e)</span>
+                  <span class="badge badge-warning" *ngIf="b?.etat?.toUpperCase() == 'RADIATION'">Radié(e)</span>
+                 -->
+                  {{ b?.telephone }}
+                </td>
+
+                <td>
+                  <strong>{{ b.adhesion!.dateAdhesion | date: 'dd/MM/yyyy' }}</strong>
+                </td>
+
+                <td>
+                  <button [disabled]="b.prenom === null" type="submit" [routerLink]="['/beneficiaire', b.id, 'view']"
+                    class="btn btn-outline-primary btn-sm" data-cy="entityDetailsButton" title="Traitement">
+                    <fa-icon icon="list"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button>
+
+                  <button *ngIf="roleMetier === 'COLLECTEUR_UDAM'" type="submit"
+                    [routerLink]="['/beneficiaire', b.id, 'edit']" class="btn btn-outline-info btn-sm"
+                    data-cy="entityEditButton" title="Modifier">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row justify-content-center" *ngIf="beneficiaireEnAttente?.length == 0">
+          <br />
+          <div class="col-md-11">
+            <div class="alerts" role="alert">
+              <div>
+                <ngb-alert type="danger">
+                  <pre [innerHTML]="errorsMsg"></pre>
+                </ngb-alert>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr />
+        <div *ngIf="beneficiaireEnAttente && beneficiaireEnAttente.length > 0">
+          <div class="row justify-content-center">
+            <jhi-item-count
+              [params]="{ page: pageEnAttente, totalItems: totalItemsBenefEnAttente, itemsPerPage: itemsPerPage }"></jhi-item-count>
+          </div>
+          <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItemsBenefEnAttente" [(page)]="ngbPaginationPage"
+              [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true"
+              (pageChange)="loadBeneficiaireEnAttente($event)"></ngb-pagination>
+          </div>
+        </div>
+      </ng-template>
+    </li>
+
+    <li ngbNavItem id="beneficiaireRejete" *ngIf="roleMetier === 'COLLECTEUR_UDAM'">
+      <a ngbNavLink>Beneficiaires rejetés <span class="badge bg-primary">{{ countRejete }}</span></a>
+      <ng-template ngbNavContent>
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-block">
+                <div class="row justify-content-start" style="padding: 0.5%">
+                  <div class="col-md-11">
+                    <div class="row" *ngIf="currentstructure?.codeTypeStructure === 'SRMSD'">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Departement</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="departementselectedRejeter"
+                            (ngModelChange)="getCommunesByDepartement($event)" class="form-control form-control-sm"
+                            name="dept" id="field_dept" data-cy="dept">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of departements">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row" *ngIf="currentstructure?.codeStructure === 'CSU'">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Region</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="regionselectedRejeter" class="form-control form-control-sm" name="reg"
+                            id="field_reg" data-cy="etat" (ngModelChange)="getDepartementByRegion($event)"
+                            [ngModelOptions]="{ standalone: true }">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of regions">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Departement</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="departementselectedRejeter"
+                            (ngModelChange)="getCommunesByDepartement($event)" class="form-control form-control-sm"
+                            name="dept" id="field_dept" data-cy="dept" [disabled]="!regionselectedRejeter"
+                            [ngModelOptions]="{ standalone: true }">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="reg.id" *ngFor="let reg of departements">
+                              {{ reg.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Type
+                          bénéficiaire</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="typeBeneficiaireRejete" class="form-control form-control-sm" name="etat"
+                            id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="typebenef.libelle" *ngFor="let typebenef of typeBeneficiaireList">
+                              {{ typebenef.libelle }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Commune</label>
+                        <div class="col-sm-12">
+                          <select [(ngModel)]="communeRejete" class="form-control form-control-sm" name="etat"
+                            id="field_etat" data-cy="etat">
+                            <option [ngValue]="null"></option>
+                            <option [ngValue]="communel.libelle" *ngFor="let communel of communes">{{ communel.libelle
+                              }}</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <label class="col-sm-12 col-form-label col-form-label-sm" for="field_code">Mot clés</label>
+                        <div class="col-sm-12">
+                          <input type="text" class="form-control form-control-sm" name="code" id="field_code"
+                            placeholder="Nom, Prénom, Code, Numéro Piéce......" [(ngModel)]="motClesRejete" />
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div class="float-right" style="margin-top: 12%">
+                          <button (click)="loadBeneficiaireRejete()" type="button" class="btn btn-primary btn-sm">
+                            <fa-icon icon="search"></fa-icon>
+                            <span class="d-none d-md-inline">Recherche</span>
+                          </button>
+                          <button (click)="clearRejete()" type="button" class="btn btn-danger btn-sm">
+                            <fa-icon icon="times"></fa-icon>
+                            <span class="d-none d-md-inline">Effacer</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card padding-cadre"></div>
+        <div class="table-responsive table-container" *ngIf="beneficiaireRejete && beneficiaireRejete.length > 0">
+          <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading">
+            <thead>
+              <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending"
+                [callback]="loadBeneficiaireRejete.bind(this)">
+                <th scope="col" jhiSortBy="code">
+                  <span>Code Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="typeBeneficiaire.id">
+                  <span>Type Bénéficiaire</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="nom">
+                  <span>Nom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="prenom">
+                  <span>Prénom</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="commune">
+                  <span>Commune</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="sexe">
+                  <span>Sexe</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col" jhiSortBy="adherent">
+                  <span>Adhérent</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+
+                <th scope="col">
+                  <span>Etat carte</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+
+                <th scope="col" jhiSortBy="numeroPiece">
+                  <span>Date adhésion</span>
+                  <!--                   <fa-icon icon="sort"></fa-icon>
+ -->
+                </th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let b of beneficiaireRejete">
+                <td>
+                  <strong>{{ b.code }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="b.typeBeneficiaire">
+                    {{ b.typeBeneficiaire.libelle }}
+                  </div>
+                </td>
+                <td>
+                  <strong>{{ b.nom }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.prenom }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.commune }}</strong>
+                </td>
+                <td>
+                  <strong>{{ b.sexe }}</strong>
+                </td>
+                <td>
+                  <div *ngIf="b?.adherent == true; else elseBlock">
+                    <span class="badge badge-success">OUI</span>
+                  </div>
+                  <ng-template #elseBlock><span class="badge badge-secondary">NON </span></ng-template>
+                </td>
+
+                <td>
+                  <!--  <span class="badge badge-success" *ngIf="b?.etat?.toUpperCase() == 'ACTIVE'">Active</span>
+                  <span class="badge badge-warning" *ngIf="b?.etat?.toUpperCase() == 'SUSPENDRE'">Suspendu(e)</span>
+                  <span class="badge badge-danger" *ngIf="b?.etat?.toUpperCase() == 'BLOQUER'">Bloqué(e)</span>
+                  <span class="badge badge-danger" *ngIf="b?.etat?.toUpperCase() == 'EXCLUS'">Exclu(e)</span>
+                  <span class="badge badge-warning" *ngIf="b?.etat?.toUpperCase() == 'RADIATION'">Radié(e)</span>
+                 -->
+                  <span style="color: red">N/A</span>
+                </td>
+
+                <td>
+                  <strong>{{ b.adhesion!.dateAdhesion | date: 'dd/MM/yyyy' }}</strong>
+                </td>
+
+                <td>
+                  <button [disabled]="b.prenom === null" type="submit" [routerLink]="['/beneficiaire', b.id, 'view']"
+                    class="btn btn-outline-primary btn-sm" data-cy="entityDetailsButton" title="Details">
+                    <fa-icon icon="list"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button>
+
+                  <button *ngIf="roleMetier === 'COLLECTEUR_UDAM'" type="submit"
+                    [routerLink]="['/beneficiaire', b.id, 'edit']" class="btn btn-outline-info btn-sm"
+                    data-cy="entityEditButton" title="Modifier">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline"></span>
+                  </button>
+
+                  <!-- <button
+                  type="submit"
+                  [routerLink]="['/beneficiaire', b.id, 'edit']"
+                  class="btn btn-outline-danger btn-sm"
+                  data-cy="entityEditButton"
+                  title="Rejeter"
+                >
+                <fa-icon icon="times"></fa-icon>
+                  <span class="d-none d-md-inline"></span>
+                </button>  -->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row justify-content-center" *ngIf="beneficiaireRejete?.length == 0">
+          <br />
+          <div class="col-md-11">
+            <div class="alerts" role="alert">
+              <div>
+                <ngb-alert type="danger">
+                  <pre [innerHTML]="errorsMsg"></pre>
+                </ngb-alert>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr />
+        <div *ngIf="beneficiaireRejete && beneficiaireRejete.length > 0">
+          <div class="row justify-content-center">
+            <jhi-item-count
+              [params]="{ page: pageRejete, totalItems: totalItemsBenefRejete, itemsPerPage: itemsPerPage }"></jhi-item-count>
+          </div>
+          <div class="row justify-content-center">
+            <ngb-pagination [collectionSize]="totalItemsBenefRejete" [(page)]="ngbPaginationPage"
+              [pageSize]="itemsPerPage" [maxSize]="5" [rotate]="true" [boundaryLinks]="true"
+              (pageChange)="loadBeneficiaireRejete($event)"></ngb-pagination>
+          </div>
+        </div>
+      </ng-template>
+    </li>
+  </ul>
+  <div [ngbNavOutlet]="nav"></div>
+</div>

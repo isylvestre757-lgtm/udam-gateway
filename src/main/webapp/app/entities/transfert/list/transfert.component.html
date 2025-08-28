@@ -1,0 +1,119 @@
+<div>
+  <h2 id="page-heading" data-cy="TransfertHeading">
+    <span class="title-page" jhiTranslate="udamgatewayApp.transfert.home.title">Transferts</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info mr-2" (click)="loadPage()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Rafraichir la liste</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-transfert"
+        [routerLink]="['/transfert/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Modifier Transfert</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="transferts?.length === 0">
+    <span jhiTranslate="udamgatewayApp.transfert.home.notFound">No transferts trouvé(s)</span>
+  </div>
+
+  <div class="table-responsive" id="entities" *ngIf="transferts && transferts.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th scope="col" jhiSortBy="motif">
+            <span jhiTranslate="udamgatewayApp.transfert.motif">Motif</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="statut">
+            <span jhiTranslate="udamgatewayApp.transfert.statut">Statut</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="dateTransfert">
+            <span jhiTranslate="udamgatewayApp.transfert.dateTransfert">Date Transfert</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col" jhiSortBy="beneficiaire.id"><span>Bénéficiaire</span> <fa-icon icon="sort"></fa-icon></th>
+          <th scope="col" jhiSortBy="groupe.id">
+            <span jhiTranslate="udamgatewayApp.transfert.groupe">Groupe</span> <fa-icon icon="sort"></fa-icon>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let transfert of transferts; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/transfert', transfert.id, 'view']">{{ transfert.id }}</a>
+          </td>
+          <td>{{ transfert.motif }}</td>
+          <td>{{ transfert.statut }}</td>
+          <td>{{ transfert.dateTransfert | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="transfert.beneficiaire">
+              <a [routerLink]="['/beneficiaire', transfert.beneficiaire?.id, 'view']">{{ transfert.beneficiaire?.nom }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="transfert.groupe">
+              <a [routerLink]="['/groupe', transfert.groupe?.id, 'view']">{{ transfert.groupe?.denomination }}</a>
+            </div>
+          </td>
+          <td class="text-right">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/transfert', transfert.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline">Details</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/transfert', transfert.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline">Modifier</span>
+              </button>
+
+              <button type="submit" (click)="delete(transfert)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline">Supprimer</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="transferts && transferts.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

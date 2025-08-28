@@ -1,0 +1,86 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+      <div>
+        <div class="form-group" [hidden]="!schemaComptable?.id">
+          <h2 id="jhi-schema-comptable-heading">
+            Modification de ce Schéma Comptable:
+            <b>{{ schemaComptable?.natureOperation?.code }} - {{ schemaComptable?.compteSchema?.code }}</b>
+          </h2>
+        </div>
+        <div class="form-group" [hidden]="schemaComptable?.id">
+          <h2 id="jhi-schema-comptable-heading">Ajout d'un nouveau Schéma Comptable</h2>
+        </div>
+      </div>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+        <!-- <div class="form-group" [hidden]="!schemaComptable.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="schemaComptable.id" readonly />
+                </div> -->
+        <div class="form-group">
+          <label class="form-control-label" for="field_natureOperation">Nature Opération</label>
+          <select class="form-control" id="field_natureOperation" name="natureOperation" [(ngModel)]="schemaComptable?.natureOperation!">
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="
+                natureOperationOption.id === schemaComptable?.natureOperation?.id ? schemaComptable?.natureOperation : natureOperationOption
+              "
+              *ngFor="let natureOperationOption of natureoperations; trackBy: trackNatureOperationById"
+            >
+              {{ natureOperationOption?.code }} - {{ natureOperationOption?.libelle }}
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_compteSchema">Compte Schéma</label>
+          <select class="form-control" id="field_compteSchema" name="compteSchema" [(ngModel)]="schemaComptable?.compteSchema!">
+            <option [ngValue]="null"></option>
+            <option
+              [ngValue]="compteSchemaOption.id === schemaComptable?.compteSchema?.id ? schemaComptable?.compteSchema : compteSchemaOption"
+              *ngFor="let compteSchemaOption of compteschemas; trackBy: trackCompteSchemaById"
+            >
+              {{ compteSchemaOption?.code }} - {{ compteSchemaOption?.libelle }}
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-control-label" for="field_mouvement">Mouvement</label>
+          <input type="text" class="form-control" name="mouvement" id="field_mouvement" [(ngModel)]="schemaComptable?.mouvement!" />
+        </div>
+        <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label>
+                    <input type="text" class="form-control" name="code" id="field_code"
+                        [(ngModel)]="schemaComptable.code" required/>
+                    <div [hidden]="!(editForm.controls.code?.dirty && editForm.controls.code?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.code?.errors?.required">
+                        Ce champ est obligatoire.
+                        </small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libellé</label>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle"
+                        [(ngModel)]="schemaComptable.libelle" required/>
+                    <div [hidden]="!(editForm.controls.libelle?.dirty && editForm.controls.libelle?.invalid)">
+                        <small class="form-text text-danger"
+                        [hidden]="!editForm.controls.libelle?.errors?.required">
+                        Ce champ est obligatoire.
+                        </small>
+                    </div>
+                </div> -->
+      </div>
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+        <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+          <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+.form-group input[type='checkbox'] {
+  display: none;
+}
+
+.form-group input[type='checkbox'] + .btn-group > label span {
+  width: 20px;
+}
+
+.form-group input[type='checkbox'] + .btn-group > label span:first-child {
+  display: none;
+}
+.form-group input[type='checkbox'] + .btn-group > label span:last-child {
+  display: inline-block;
+}
+
+.form-group input[type='checkbox']:checked + .btn-group > label span:first-child {
+  display: inline-block;
+}
+.form-group input[type='checkbox']:checked + .btn-group > label span:last-child {
+  display: none;
+}
+
+.funkyradio-success input[type='radio']:checked ~ label:before,
+.funkyradio-success input[type='checkbox']:checked ~ label:before {
+  color: #fff;
+  background-color: #5cb85c;
+}
+
+.text-required {
+  color: red;
+}
+
+.min-height {
+  height: 500px;
+}
+.affichage {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-variant: normal;
+}

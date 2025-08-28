@@ -1,0 +1,118 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page">Opérations financières</span><br />
+    <button id="jh-create-entity" class="btn btn-primary float-right jh-create-entity create-operation" [routerLink]="['/operation/new']">
+      <fa-icon [icon]="'plus'"></fa-icon>
+      <span> Nouveau</span></button
+    ><br />
+  </h2>
+  <jhi-alert></jhi-alert>
+  <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''">{{
+    successMessage
+  }}</ngb-alert>
+  <div class="row" style="padding: 1%">
+    <div class="col-md-9" style="display: flex">
+      <div class="input-group">
+        <div class="input-group-append">
+          <span class="input-group-text">Nature oprération</span>
+        </div>
+        <select class="form-control" id="field_natureOperation" [(ngModel)]="nature" name="natureOperation" required>
+          <option [ngValue]="null"></option>
+          <option [ngValue]="natureOperationOption.id" *ngFor="let natureOperationOption of natureOperations">
+            {{ natureOperationOption.libelle }}
+          </option>
+        </select>
+      </div>
+      <div class="input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text">Date debut</span>
+        </div>
+        <input type="date" class="form-control" name="start" [(ngModel)]="fromDate" />
+      </div>
+      <div class="input-group">
+        <div class="input-group-append">
+          <span class="input-group-text">Date fin</span>
+        </div>
+        <input type="date" class="form-control" name="end" [(ngModel)]="toDate" />
+      </div>
+    </div>
+    <div class="col-md-3">
+      <button type="submit" class="btn btn-info btn-md" (click)="querySearch()">
+        <fa-icon [icon]="'search'"></fa-icon>
+        <span class="d-none d-md-inline">Rechercher</span>
+      </button>
+
+      <button type="submit" class="btn btn-danger btn-md" (click)="clear()">
+        <fa-icon [icon]="'times'"></fa-icon>
+        <span class="d-none d-md-inline">Effacer</span>
+      </button>
+    </div>
+  </div>
+  <div class="table-responsive" *ngIf="operations">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th jhiSortBy="natureOperation.id"><span>Nature de l'opération</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="montant"><span>Montant</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+
+          <th jhiSortBy="numeroPiece"><span>Numéro Pièce</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="sousComptePrinc.id"><span>Compte Principal</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="sousCompteSecond.id"><span>Compte Secondaire</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="dateHeureInsert"><span>Date et Heure d'insertion</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let operation of operations; trackBy: trackId">
+          <td>
+            <div *ngIf="operation.natureOperation">
+              <a [routerLink]="['../nature-operation', operation.natureOperation?.id, 'view']">{{ operation?.natureOperation?.libelle }}</a>
+            </div>
+          </td>
+          <td class="text-right">{{ operation?.montant?.toLocaleString('fr-FR') }}</td>
+
+          <td>{{ operation?.numeroPiece }}</td>
+          <td>
+            <div *ngIf="operation.sousComptePrinc">
+              <a [routerLink]="['../compte', operation.sousComptePrinc?.id, 'view']"
+                >{{ operation?.sousComptePrinc?.numero }}-{{ operation?.sousComptePrinc?.libelle }}</a
+              >
+            </div>
+          </td>
+          <td>
+            <div *ngIf="operation.sousCompteSecond">
+              <a [routerLink]="['../compte', operation.sousCompteSecond?.id, 'view']"
+                >{{ operation?.sousCompteSecond?.numero }}-{{ operation?.sousCompteSecond?.libelle }}</a
+              >
+            </div>
+          </td>
+          <td>{{ datepipe.transform(operation?.dateHeureInsert?.toString(), 'dd-MM-yyyy') }}</td>
+          <td class="text-right">
+            <div class="btn-group flex-btn-group-container">
+              <button type="submit" [routerLink]="['/operation', operation.id, 'view']" class="btn btn-outline-info btn-sm" title="Details">
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="operations && operations.length > 0">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

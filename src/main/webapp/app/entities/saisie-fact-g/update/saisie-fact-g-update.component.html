@@ -1,0 +1,350 @@
+<div class="row justify-content-center">
+  <div class="col-12">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+      <div class="form-group" [hidden]="factureGlobale.id">
+        <h2 id="jhi-facture-globale-heading" class="title-page">Ajouter une nouvelle Facture Globale</h2>
+      </div>
+      <div class="form-group" [hidden]="!factureGlobale.id">
+        <h2 id="jhi-facture-globale-heading">
+          Modifier la Facture Globale n° <b>{{ factureGlobale.numero }}</b>
+        </h2>
+      </div>
+      <br />
+
+      <jhi-alert-error></jhi-alert-error>
+      <jhi-alert></jhi-alert>
+
+      <!--/.row-->
+      <div class="row">
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+          <div class="card">
+            <div class="card-header header-list"><strong>Informations</strong> Générales</div>
+
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-10">
+                  <div>
+                    <br />
+
+                    <div class="form-group">
+                      <label class="form-control-label" for="field_numero">N° Facture</label> <span style="color: red">*</span>
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="numero"
+                        id="field_numero"
+                        [(ngModel)]="factureGlobale.numero"
+                        required
+                      />
+                      <div [hidden]="!(editForm.controls.numero?.dirty && editForm.controls.numero?.invalid)">
+                        <small class="form-text text-danger" [hidden]="!editForm.controls.numero?.errors?.required">
+                          Ce champ est obligatoire.
+                        </small>
+                      </div>
+                    </div>
+
+                    <div class="form-row mb-4">
+                      <div class="col">
+                        <!-- Date Emission -->
+                        <label class="form-control-label" for="field_dateEmission">Date Emission</label> <span style="color: red">*</span>
+                        <div class="input-group">
+                          <input
+                            id="field_dateEmission"
+                            type="text"
+                            class="form-control"
+                            name="dateEmission"
+                            ngbDatepicker
+                            #dateEmissionDp="ngbDatepicker"
+                            [(ngModel)]="factureGlobale.dateEmission"
+                            required
+                          />
+                          <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateEmissionDp.toggle()">
+                              <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                            </button>
+                          </span>
+                        </div>
+                      </div>
+
+                      <div class="col">
+                        <!-- Date Début -->
+                        <label class="form-control-label" for="field_dateDebut">Date Début</label> <span style="color: red">*</span>
+                        <div class="input-group">
+                          <input
+                            id="field_dateDebut"
+                            type="text"
+                            class="form-control"
+                            name="dateDebut"
+                            ngbDatepicker
+                            #dateDebutDp="ngbDatepicker"
+                            [(ngModel)]="dateDebut"
+                            (ngModelChange)="updateDateDebut()"
+                            required
+                          />
+                          <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateDebutDp.toggle()">
+                              <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                            </button>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-row mb-4">
+                      <div class="col">
+                        <!-- Date Reception -->
+                        <label class="form-control-label" for="field_dateReception">Date Réception</label> <span style="color: red">*</span>
+                        <div class="input-group">
+                          <input
+                            id="field_dateReception"
+                            type="text"
+                            class="form-control"
+                            name="dateReception"
+                            ngbDatepicker
+                            #dateReceptionDp="ngbDatepicker"
+                            [(ngModel)]="factureGlobale.dateReception"
+                            required
+                          />
+                          <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateReceptionDp.toggle()">
+                              <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                            </button>
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col">
+                        <!-- Date Fin -->
+                        <label class="form-control-label" for="field_dateFin">Date Fin</label> <span style="color: red">*</span>
+                        <div class="input-group">
+                          <input
+                            id="field_dateFin"
+                            type="text"
+                            class="form-control"
+                            name="dateFin"
+                            ngbDatepicker
+                            #dateFinDp="ngbDatepicker"
+                            [(ngModel)]="dateFin"
+                            (ngModelChange)="updateDateFin()"
+                            required
+                          />
+                          <span class="input-group-append">
+                            <button type="button" class="btn btn-secondary" (click)="dateFinDp.toggle()">
+                              <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                            </button>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- <div class="form-group">
+                      <label class="form-control-label" for="field_typeBeneficiaireId">Type Bénéficiare</label>
+                      <span style="color: red">*</span>
+                      <select
+                        class="form-control"
+                        name="typeBeneficiaireId"
+                        id="field_typeBeneficiaireId"
+                        [(ngModel)]="factureGlobale.typeBeneficiaire"
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="
+                            typeBeneficiaireOption.id === factureGlobale.typeBeneficiaire?.id
+                              ? factureGlobale.typeBeneficiaire
+                              : typeBeneficiaireOption
+                          "
+                          *ngFor="let typeBeneficiaireOption of typeBeneficiaires; trackBy: trackTypeBeneficiaireById"
+                        >
+                          {{ typeBeneficiaireOption.libelle }}
+                        </option>
+                      </select>
+                    </div> -->
+
+                    <div class="form-group">
+                      <label class="form-control-label" for="field_montant">Montant</label> <span style="color: red">*</span>
+                      <input
+                        type="number"
+                        class="form-control"
+                        name="montant"
+                        id="field_montant"
+                        [(ngModel)]="factureGlobale.montant"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-control-label" for="field_nbrFacturesIndiv"
+                        >Nombre de factures individuelles / Attestation de soins <span style="color: red">*</span></label
+                      >
+                      <input
+                        type="number"
+                        class="form-control"
+                        name="nbrFacturesIndiv"
+                        id="field_nbrFacturesIndiv"
+                        [(ngModel)]="factureGlobale.nbrFacturesIndiv"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+          <div class="card">
+            <div class="card-header header-list"><strong>Informations</strong> Complémentaires</div>
+
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-10">
+                  <div>
+                    <br />
+
+                    <div class="form-group">
+                      <label class="form-control-label" for="field_region">Région</label> <span style="color: red">*</span>
+                      <select
+                        class="form-control"
+                        id="field_region"
+                        name="region"
+                        [(ngModel)]="v_region"
+                        (change)="getDepartementsByRegion(v_region?.id)"
+                        required
+                        readonly
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="regionOption.id === v_region?.id ? v_region : regionOption"
+                          *ngFor="let regionOption of regions; trackBy: trackRegionById"
+                        >
+                          {{ regionOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-control-label" for="field_departement">Département</label> <span style="color: red">*</span>
+                      <select class="form-control" id="field_departement" name="departement" [(ngModel)]="v_departement" readonly>
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="departementOption.id === v_departement?.id ? v_departement : departementOption"
+                          *ngFor="let departementOption of departements"
+                        >
+                          {{ departementOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-control-label" for="field_typeStructure">Type Structure</label> <span style="color: red">*</span>
+                      <select
+                        class="form-control"
+                        id="field_typeStructure"
+                        name="Structure"
+                        [(ngModel)]="typeStructure"
+                        required
+                        (change)="getPrestataireByTypeStructureAndRegion(typeStructure?.id, v_region?.id)"
+                      >
+                        <option
+                          [ngValue]="typeStructureOption.id === typeStructure?.id ? typeStructure : typeStructureOption"
+                          *ngFor="let typeStructureOption of typeStructuresPrestataire"
+                        >
+                          {{ typeStructureOption.libelle }}
+                        </option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-control-label" for="field_prestataireId">Prestataire</label> <span style="color: red">*</span>
+                      <select
+                        class="form-control"
+                        name="prestataireId"
+                        id="field_prestataireId"
+                        [(ngModel)]="factureGlobale.prestataire"
+                        required
+                      >
+                        <!-- <option [ngValue]="null"></option> -->
+                        <option
+                          [ngValue]="
+                            prestataireOption.id === factureGlobale.prestataire?.id ? factureGlobale.prestataire : prestataireOption
+                          "
+                          *ngFor="let prestataireOption of prestataires; trackBy: trackPrestataireById"
+                        >
+                          {{ prestataireOption.structure?.libelle }}
+                        </option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-control-label" for="field_nbrFacturesIndiv">Observations :</label>
+
+                      <textarea
+                        type="text"
+                        name="description"
+                        id="field_description"
+                        class="md-textarea form-control"
+                        [(ngModel)]="factureGlobale.description"
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <br />
+        </div>
+      </div>
+      <!--/.row-->
+
+      <br />
+      <hr />
+
+      <div class="row" style="border: 1px solid beige; padding-top: 2%; padding-bottom: 1%">
+        <div class="col-md-4">
+          <div class="float-left">
+            <a href="../../content/importation/Modele de fiche de suivi des factures des prestations.xlsx" class="btn btn-outline-success">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+                <path
+                  d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"
+                />
+                <path
+                  d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"
+                />
+              </svg>
+              Télécharger le modèle de fichier d'importation</a
+            >
+          </div>
+        </div>
+        <div class="col-md-1"></div>
+        <div class="col-md-7">
+          <div class="input-group flex-nowrap">
+            <span class="input-group-text" id="addon-wrapping">Charger la facture : </span>
+            <input
+              class="btn btn-primary"
+              type="file"
+              style="display: inline-block"
+              placeholder="Charger le fichier excel"
+              (change)="chargementFichier($event)"
+              accept=".xlsx"
+            />
+
+            &nbsp;&nbsp;
+            <button type="button" class="btn btn-outline-success" (click)="importData()" title="Importer la facture">
+              <fa-icon icon="plus"></fa-icon>
+
+              <span class="d-none d-md-inline">Importer la facture</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <div>
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+        </button>
+        <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+          <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

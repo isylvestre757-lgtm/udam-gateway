@@ -1,0 +1,188 @@
+<div class="row justify-content-center">
+  <div class="col-10">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+      <div class="float-right">
+        <button type="button" id="cancel-save" class="btn btn-info" (click)="previousState()">
+          <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span>Retour</span>
+        </button>
+      </div>
+      <br />
+      <!-- <h2 id="jhi-paiement-achat-heading">Paiement pour [<b>{{registreAchat.libelle}}</b>]</h2> -->
+      <div class="container">
+        <div class="panel panel-primary coin">
+          <div class="panel-body">
+            <h3 class="text-on-pannel text-primary">
+              <strong> Informations Facture [{{ registreAchat?.libelle }}]</strong>
+            </h3>
+            <div id="navcontainer" [ngClass]="{ 'list-group-item': true }">
+              <ul class="triplet">
+                <table>
+                  <tr width="100%">
+                    <td width="25%">
+                      <span class="lib"> Date Facture </span>
+                    </td>
+                    <td width="25%">
+                      <span class="lib"> Référence </span>
+                    </td>
+                    <td width="30%">
+                      <span class="lib"> Fournisseur </span>
+                    </td>
+                    <td width="20%">
+                      <span class="lib"> Montant </span>
+                    </td>
+                  </tr>
+                  <tr width="100%">
+                    <td width="25%">
+                      <span> {{ datePipe.transform(registreAchat?.dateEnregistrement?.toString(), 'dd-MM-yyyy') }} </span>
+                    </td>
+                    <td width="25%">
+                      <span> {{ registreAchat?.referenceFacture }} </span>
+                    </td>
+
+                    <!-- <td width='30%'>
+                                            <span> {{registreAchat.tiers.raisonSocial}} </span>
+                                        </td> -->
+                    <td width="20%">
+                      <span class="text-right"> {{ registreAchat?.montant }} </span>
+                    </td>
+                  </tr>
+                </table>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br />
+      <hr />
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+        <h2 id="jhi-paiement-achat-heading"><strong class="text-uppercase"> Règlement </strong></h2>
+        <!-- <div class="form-group" [hidden]="!paiementAchat.id">
+                    <label for="id">ID</label>
+                    <input type="text" class="form-control" id="id" name="id"
+                        [(ngModel)]="paiementAchat.id" readonly />
+                </div> -->
+        <table width="100%">
+          <tr width="100%">
+            <td width="25%">
+              <div class="form-group">
+                <label class="form-control-label" for="field_datePaiement">Date Paiement</label>
+                <div class="d-flex">
+                  <input
+                    id="field_datePaiement"
+                    type="text"
+                    class="form-control"
+                    name="field_datePaiement"
+                    ngbDatepicker
+                    #dateDebutDp="ngbDatepicker"
+                    [(ngModel)]="paiementAchat.datePaiement"
+                    required
+                  />
+                  <span class="input-group-append">
+                    <button type="button" class="btn btn-secondary" (click)="dateDebutDp.toggle()">
+                      <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                    </button>
+                  </span>
+                </div>
+              </div>
+            </td>
+            <td width="25%">
+              <div class="form-group">
+                <label class="form-control-label" for="field_type">Moyen de Paiement</label>
+                <select class="form-control" name="moyenPaiment" [(ngModel)]="paiementAchat.moyenPaiment" id="field_moyenPaiment">
+                  <option value="CAISSE">CAISSE</option>
+                  <option value="BANQUE">BANQUE</option>
+                  <option value="VIREMENT">VIREMENT</option>
+                </select>
+              </div>
+            </td>
+            <td width="30%">
+              <div class="form-group">
+                <label class="form-control-label" for="field_referencePaiement">Référence Paiement</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="referencePaiement"
+                  id="field_referencePaiement"
+                  [(ngModel)]="paiementAchat.referencePaiement"
+                />
+              </div>
+            </td>
+            <td width="20%">
+              <div class="form-group">
+                <label class="form-control-label" for="field_montant">Montant</label>
+                <input type="number" class="form-control" name="montant" id="field_montant" [(ngModel)]="paiementAchat.montant" />
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div>
+                <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+                  <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+              </div>
+            </td>
+            <td>
+              <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+              </button>
+            </td>
+          </tr>
+        </table>
+        <!-- <div class="form-group">
+                    <label class="form-control-label" for="field_registreAchat">Registre Achat</label>
+                    <select class="form-control" id="field_registreAchat" name="registreAchat" [(ngModel)]="paiementAchat.registreAchat" >
+                        <option [ngValue]="null"></option>
+                        <option [ngValue]="registreAchatOption.id === paiementAchat.registreAchat?.id ? paiementAchat.registreAchat : registreAchatOption" *ngFor="let registreAchatOption of registreachats; trackBy: trackRegistreAchatById">{{registreAchatOption.libelle}}</option>
+                    </select>
+                </div> -->
+      </div>
+      <br />
+      <hr />
+      <h2 id="jhi-paiement-achat-heading"><strong> Liste des règlements </strong></h2>
+      <br />
+      <div class="table-responsive" *ngIf="paiementachats && paiementachats.length > 0">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th><span>Date Paiement</span></th>
+              <th><span>Référence Paiement</span></th>
+              <th><span>Montant</span></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let paiementAchat of paiementachats">
+              <td>{{ datePipe.transform(paiementAchat?.datePaiement?.toString(), 'dd-MM-yyyy') }}</td>
+              <td>{{ paiementAchat?.referencePaiement }}</td>
+              <td>{{ paiementAchat?.montant }}</td>
+              <td class="text-right">
+                <div class="btn-group flex-btn-group-container">
+                  <!-- <button type="submit"
+                                        [routerLink]="['/paiement-achats', paiementAchat.id, 'view' ]"
+                                        class="btn btn-info btn-sm">
+                                    <fa-icon [icon]="'eye'"></fa-icon>
+                                    <span class="d-none d-md-inline">Détails</span>
+                                </button> -->
+                  <button type="button" class="btn btn-info btn-sm">
+                    <fa-icon [icon]="'eye'"></fa-icon>
+                    <span class="d-none d-md-inline">Détails</span>
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm">
+                    <fa-icon [icon]="'pencil-alt'"></fa-icon>
+                    <span class="d-none d-md-inline">Modifier</span>
+                  </button>
+                  <button type="button" replaceUrl="true" queryParamsHandling="merge" class="btn btn-danger btn-sm">
+                    <fa-icon [icon]="'times'"></fa-icon>
+                    <span class="d-none d-md-inline">Supprimer</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </form>
+  </div>
+</div>

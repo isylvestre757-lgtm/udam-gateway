@@ -1,0 +1,79 @@
+<div>
+  <h2 id="page-heading">
+    <span class="title-page"> Médicaments en rupture</span>
+  </h2>
+  <jhi-alert></jhi-alert>
+  <br />
+  <div id="navcontainer" [ngClass]="{ 'list-group-item': true }">
+    <ul>
+      <li class="col-sm-12 col-lg-4 col-md-6">
+        <label for="field_structure">Régime</label>
+        <select id="field_structure" name="structure" [(ngModel)]="structure" required (change)="choixTypeAssureur()" style="width: 20%">
+          <option [ngValue]="null"></option>
+          <option *ngFor="let ts of structures" [ngValue]="ts">{{ ts.structure?.libelle }}</option>
+        </select>
+        <span *ngIf="structures != null"
+          ><br />
+          Nombre de Médicaments en rupture : </span
+        ><span style="font-size: 14px; font-weight: bold; color: darkred" *ngIf="structure != null"
+          >[{{ medicamentRuptures?.length }} sur la page {{ page }} ] </span
+        ><span *ngIf="structure != null"> - Total des Médicaments {{ totalItems }}. </span>
+      </li>
+    </ul>
+  </div>
+  <div class="table-responsive" *ngIf="medicaments">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+          <!-- <th></th> -->
+          <th jhiSortBy="nomCommercial"><span>Nom commercial</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="dci"><span>DCI</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th jhiSortBy="formePharmaceutique"><span>Forme pharmaceutique</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let medicament of medicaments; let i = index">
+          <td>{{ medicament.nomCommercial }}</td>
+          <td>{{ medicament.dci }}</td>
+          <td>{{ medicament.formePharmaceutique }}</td>
+          <!-- <td>
+            <div *ngIf="medicament.typeService">
+              {{ medicament.typeService?.libelle }}
+            </div>
+          </td> -->
+          <td>
+            <div class="custom-control custom-switch">
+              <input
+                type="checkbox"
+                class="custom-control-input"
+                attr.id="customSwitches{{ i }}"
+                [disabled]="isSaving === true"
+                [(ngModel)]="medicament.isChecked"
+                (change)="add($event, medicament)"
+              />
+              <label *ngIf="medicament.isChecked" class="custom-control-label" attr.for="customSwitches{{ i }}">Rupture</label>
+              <label *ngIf="!medicament.isChecked" class="custom-control-label" attr.for="customSwitches{{ i }}">Disponoble</label>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="medicaments && medicaments.length">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="10"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

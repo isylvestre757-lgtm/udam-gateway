@@ -1,0 +1,135 @@
+<div id="TabBilan" #TabBilan>
+  <div id="navcontainer" [ngClass]="{ 'list-group-item': true }">
+    <br />
+    <ul>
+      <li class="col-sm-12 col-lg-4 col-md-6">
+        <label for="field_exercice">Exercice</label>
+        <select id="field_exercice" name="exercice" [(ngModel)]="exercice" required (change)="getExercice(exercice!)" style="width: 20%">
+          <option [ngValue]="null"></option>
+          <option
+            [ngValue]="exerciceOption.id === exercice?.id ? exercice : exerciceOption"
+            *ngFor="let exerciceOption of exercices; trackBy: trackExerciceById"
+          >
+            {{ exerciceOption.annee }}
+          </option>
+        </select>
+      </li>
+    </ul>
+  </div>
+  <div class="table">
+    <table id="bilan-ouverture" class="table table-striped" width="100%">
+      <thead>
+        <tr width="100%">
+          <th colspan="5">
+            <h4><a>BILAN D'OUVERTURE</a></h4>
+          </th>
+        </tr>
+      </thead>
+      <tr width="100%">
+        <td class="descriptif">
+          <div>
+            <div class="col-md-6 row">
+              <a> Dénomination de la Mutuelle de Santé:</a>
+              {{ lib_structure_connect }}
+            </div>
+            &nbsp;&nbsp;
+            <div class="col-md-6 row">
+              <a> Signe usuel :</a>
+              {{ code_structure_connect }}
+            </div>
+            &nbsp;&nbsp;
+            <div class="col-md-6 row">
+              <a> Adresse :</a>
+              {{ adr_structure_connect }}
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr width="100%">
+        <tbody style="text-align: center; vertical-align: middle; font-size: 18px; font-weight: bold" width="100%">
+          <td width="49%" style="border: 0px" [hidden]="!bilanOuverturesActif">
+            <div class="tableau1">
+              <table width="100%">
+                <tr id="content">
+                  <td><a>N°</a></td>
+                  <td>
+                    <h4><a>ACTIF</a></h4>
+                  </td>
+                  <td id="montant"><a>MONTANT</a></td>
+                </tr>
+                <tr *ngFor="let bilOuva of bilanOuverturesActif" style="border-bottom: hidden">
+                  <td style="text-align: center">{{ bilOuva?.compte?.numero }}</td>
+                  <td>{{ bilOuva?.compte?.libelle }}</td>
+                  <td class="text-right">{{ bilOuva?.montant?.toLocaleString('fr-FR') }}</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td><a>TOTAL GENERAL</a></td>
+                  <td id="montant" class="text-right">{{ montantActif?.toLocaleString('fr-FR') }}</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td width="1%" style="border: 0px"></td>
+          <td width="50%" style="border: 0px" [hidden]="!bilanOuverturesPassif">
+            <div class="tableau2">
+              <table width="100%">
+                <tr id="content">
+                  <td><a>N°</a></td>
+                  <td>
+                    <h4><a>PASSIF</a></h4>
+                  </td>
+                  <td id="montant"><a>MONTANT</a></td>
+                </tr>
+                <tr *ngFor="let bilOuvp of bilanOuverturesPassif" style="border-bottom: hidden">
+                  <td style="text-align: center">{{ bilOuvp?.compte?.numero }}</td>
+                  <td>{{ bilOuvp?.compte?.libelle }}</td>
+                  <td class="text-right">{{ bilOuvp?.montant?.toLocaleString('fr-FR') }}</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td><a>TOTAL GENERAL</a></td>
+                  <td id="montant" class="text-right">{{ montantPassif?.toLocaleString('fr-FR') }}</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tbody>
+      </tr>
+    </table>
+  </div>
+
+  <div>
+    <br />
+  </div>
+</div>
+<div>
+  <button
+    type="submit"
+    class="btn btn-primary"
+    data-cy="entityDetailsButton"
+    style="float: right; margin-right: 1em"
+    (click)="printDiv('bilan-ouverture')"
+  >
+    <span class="d-none d-md-inline">
+      <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
+      IMPRIMER</span
+    >
+  </button>
+
+  <button type="submit" class="btn btn-success" data-cy="entityDetailsButton" style="float: right; margin-right: 2em" (click)="fireEvent()">
+    <i class="fa fa-file-excel-o" aria-hidden="true"></i>
+    <span class="d-none d-md-inline">EXPORTER</span>
+  </button>
+  <br />
+</div>

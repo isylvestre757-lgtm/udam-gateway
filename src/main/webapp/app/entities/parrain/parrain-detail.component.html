@@ -1,0 +1,59 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="parrain">
+      <h2><span>Parrain</span> {{ parrain!.id }}</h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <dl class="row-md jh-entity-details">
+        <dt><span>Code</span></dt>
+        <dd>
+          <span>{{ parrain!.code }}</span>
+        </dd>
+        <dt><span>Prenom</span></dt>
+        <dd>
+          <span>{{ parrain!.prenom }}</span>
+        </dd>
+        <dt><span>Nom</span></dt>
+        <dd>
+          <span>{{ parrain!.nom }}</span>
+        </dd>
+        <dt><span>Type Personne</span></dt>
+        <dd>
+          <span>{{ parrain!.typePersonne }}</span>
+        </dd>
+        <dt><span>Telephone</span></dt>
+        <dd>
+          <span>{{ parrain!.telephone }}</span>
+        </dd>
+        <dt><span>Forme Juridique</span></dt>
+        <dd>
+          <span>{{ parrain!.formeJuridique }}</span>
+        </dd>
+        <dt><span>Secteur Activite</span></dt>
+        <dd>
+          <span>{{ parrain!.secteurActivite }}</span>
+        </dd>
+        <dt><span>Email</span></dt>
+        <dd>
+          <span>{{ parrain!.email }}</span>
+        </dd>
+        <dt><span>Adresse</span></dt>
+        <dd>
+          <span>{{ parrain!.adresse }}</span>
+        </dd>
+        <dt><span>Date Inscription</span></dt>
+        <dd>
+          <span>{{ parrain!.dateInscription }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/parrain', parrain!.id, 'edit']" class="btn btn-primary">
+        <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

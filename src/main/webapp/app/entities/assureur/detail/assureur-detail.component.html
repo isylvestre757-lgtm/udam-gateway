@@ -1,0 +1,72 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="structure">
+      <h2>
+        <span class="title-page"
+          >Visualisation de l'assureur [<b>{{ structure.libelle }}</b
+          >]
+        </span>
+      </h2>
+      <hr />
+      <jhi-alert-error></jhi-alert-error>
+      <dl class="row-md jh-entity-details">
+        <dt><span>Code Assureur</span></dt>
+        <dd>
+          <span>{{ structure.code }}</span>
+        </dd>
+        <dt><span>Libellé</span></dt>
+        <dd>
+          <span>{{ structure.libelle }}</span>
+        </dd>
+        <dt><span>Type</span></dt>
+        <dd>
+          <div *ngIf="structure.type">
+            <a [routerLink]="['/type-structure', structure.type?.id, 'view']">{{ structure.type?.libelle }}</a>
+          </div>
+        </dd>
+        <dt><span>Région</span></dt>
+        <dd>
+          <div *ngIf="structure.region">
+            {{ structure.region?.libelle }}
+          </div>
+        </dd>
+        <dt><span>Département</span></dt>
+        <dd>
+          <div *ngIf="structure.departement">
+            {{ structure.departement?.libelle }}
+          </div>
+        </dd>
+        <dt><span>Commune</span></dt>
+        <dd>
+          <div *ngIf="structure.commune">
+            {{ structure.commune?.libelle }}
+          </div>
+        </dd>
+        <dt><span>Champ d'intervention</span></dt>
+        <dd>
+          <div *ngIf="structure.champIntervention">
+            {{ structure.champIntervention?.libelle }}
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+
+      <!-- <button type="button"
+                    [routerLink]="['/assureur', structure.id, 'edit']"
+                    class="btn btn-primary">
+                <fa-icon [icon]="'pencil-alt'"></fa-icon>&nbsp;<span> Modifier</span>
+            </button> -->
+      <button type="submit" [routerLink]="['/assureur', structure.id, 'listUsers']" class="btn btn-primary bouton">
+        <fa-icon [icon]="'user-plus'"></fa-icon>
+        <span class="d-none d-md-inline">Utilisateurs</span>
+      </button>
+      <button type="submit" [routerLink]="['/assureur', structure.id, 'edit']" class="btn btn-primary bouton">
+        <fa-icon [icon]="'pencil-alt'"></fa-icon>
+        <span class="d-none d-md-inline">Modifier</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div>
+  <div class="modal-header">
+    <h4 class="modal-title">
+      <h2 id="jhi-personne-physique-heading" *ngIf="indice === 1">Enregistrement acompte</h2>
+      <h2 id="jhi-personne-physique-heading" *ngIf="indice === 2">Annulation acompte</h2>
+    </h4>
+    <button aria-label="Close" data-dismiss="modal" class="close" type="button" (click)="close()"><span aria-hidden="true">x</span></button>
+  </div>
+  <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+    <div class="container">
+      <div class="panel panel-primary coin">
+        <div class="panel-body">
+          <div id="navcontainer" [ngClass]="{ 'list-group-item': true }">
+            <div class="colonne2">
+              <!-- <div class="modal-header"><strong class="text-uppercase justify-content-center" style="text-align: center;"> Nouvelle Acompte</strong></div> -->
+              <div class="paction">
+                <ul class="triplet">
+                  <li class="first col-sm-12 col-lg-4 col-md-4">
+                    <span class="lib">Montant</span>
+                    <input
+                      type="text"
+                      name="montantAcompte"
+                      id="field_montantAcompte"
+                      [(ngModel)]="montantAcompte"
+                      required
+                      maxlength="50"
+                      [disabled]="indice === 2"
+                    />
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <br />
+            <br />
+            <div class="modal-footer">
+              <button type="button" id="cancel-save" class="btn btn-secondary" (click)="close()">
+                <fa-icon icon="ban"></fa-icon>
+                &nbsp;<span>Annuler</span>
+              </button>
+              <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br />
+  </form>
+</div>

@@ -1,0 +1,187 @@
+<div class="row justify-content-center">
+  <div class="col-12">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h4 id="jhi-intervalle-heading" class="custom-title title-page" [hidden]="!intervalle.id" style="text-align: left">
+        Modifier Cotisation
+      </h4>
+      <h4 id="jhi-intervalle-heading" class="custom-title title-page" [hidden]="intervalle.id" style="text-align: left">
+        Ajouter Cotisation
+      </h4>
+      <br />
+      <div>
+        <div class="col-12 card">
+          <div class="row justify-content-center" style="margin: 0 !important; padding: 5 !important">
+            <div class="col-md-6 infos-pers" style="border: 1px solid lightgray; padding: 2%">
+              <fieldset>
+                <div class="row" style="margin-top: 1%">
+                  <div class="col-md-12">
+                    <label> Type Cotisation<span style="color: red">*</span> </label>
+                    <select
+                      class="form-control"
+                      id="field_typeCotisation"
+                      data-cy="typeCotisation"
+                      name="typeCotisation"
+                      formControlName="typeCotisation"
+                      required
+                      (change)="getListIntervalle(editForm.get('typeCotisation')!.value?.id)"
+                    >
+                      <option [ngValue]="null"></option>
+                      <option
+                        [ngValue]="
+                          typeCotisationOption.id === editForm.get('typeCotisation')!.value?.id
+                            ? editForm.get('typeCotisation')!.value
+                            : typeCotisationOption
+                        "
+                        *ngFor="let typeCotisationOption of typeCotisationsSharedCollection; trackBy: trackTypeCotisationById"
+                      >
+                        {{ typeCotisationOption.code }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="row" style="margin-top: 1%">
+                  <div class="col-md-12">
+                    <label> Libellé <span style="color: red">*</span> </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="libelle"
+                      id="field_libelle"
+                      data-cy="libelle"
+                      formControlName="libelle"
+                      required
+                    />
+                  </div>
+                </div>
+                <!--     <div class="row" style="margin-top: 1%">
+                  <div class="col-md-12">
+                    <div class="row" style="margin-top: 1%">
+                      <div class="col-md-6">
+                        <label>Nbr Membre Min</label>
+                        <span style="color: red">*</span>
+                        <input
+                          type="number"
+                          class="form-control"
+                          name="nbrMembreMin"
+                          id="field_nbrMembreMin"
+                          data-cy="nbrMembreMin"
+                          formControlName="nbrMembreMin"
+                          required
+                          readonly
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label>Nbr Membre Max</label>
+                        <span style="color: red">*</span>
+                        <input
+                          type="number"
+                          class="form-control"
+                          name="nbrMembreMax"
+                          id="field_nbrMembreMax"
+                          data-cy="nbrMembreMax"
+                          formControlName="nbrMembreMax"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div> -->
+
+                <!--  <div class="row" style="margin-top: 1%">
+                  <div class="col-md-12">
+                    <div class="row" style="margin-top: 1%">
+                      <div class="col-md-12">
+                        <label>Montant</label>
+                        <span style="color: red">*</span>
+                        <input
+                          type="number"
+                          class="form-control"
+                          name="prixUnitraire"
+                          id="field_prixUnitraire"
+                          data-cy="prixUnitraire"
+                          formControlName="prixUnitraire"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div> -->
+              </fieldset>
+              <br />
+              <div style="float: right">
+                <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+                  <fa-icon icon="ban"></fa-icon>&nbsp;<span>Annuler</span>
+                </button>
+
+                <button
+                  type="submit"
+                  id="save-entity"
+                  data-cy="entityCreateSaveButton"
+                  [disabled]="editForm.invalid || isSaving"
+                  class="btn btn-primary"
+                >
+                  <fa-icon icon="save"></fa-icon>&nbsp;<span>Enregistrer</span>
+                </button>
+              </div>
+            </div>
+            <div class="col-md-6" style="border: 1px solid lightgray; padding: 2%">
+              <fieldset>
+                <div class="table-responsive" id="entities" *ngIf="listIntervalle && listIntervalle.length > 0">
+                  <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading">
+                    <thead>
+                      <tr>
+                        <th scope="col"><span>Type Cotisation</span> <fa-icon icon="sort"></fa-icon></th>
+                        <th scope="col"><span>Libellé</span> <fa-icon icon="sort"></fa-icon></th>
+                        <!--  <th scope="col"><span>Nbr Membre Min</span> <fa-icon icon="sort"></fa-icon></th>
+                        <th scope="col"><span>Nbr Membre Max</span> <fa-icon icon="sort"></fa-icon></th>
+                        <th scope="col"><span>Montant</span> <fa-icon icon="sort"></fa-icon></th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let intervalle of listIntervalle" data-cy="entityTable">
+                        <td>{{ intervalle.typeCotisation?.code }}</td>
+                        <td>{{ intervalle.libelle }}</td>
+                        <!--    <td class="text-center">{{ intervalle.nbrMembreMin }}</td>
+                        <td class="text-center">{{ intervalle.nbrMembreMax }}</td>
+                        <td class="text-center">{{ intervalle.prixUnitraire?.toLocaleString('fr-FR') }}</td>
+ -->
+                        <!--  <td class="text-right">
+                        <div class="btn-group">
+                          <button
+                            type="submit"
+                            [routerLink]="['/intervalle', intervalle.id, 'view']"
+                            class="btn btn-outline-info btn-sm"
+                            data-cy="entityDetailsButton"
+                            title="Details"
+                          >
+                            <fa-icon icon="list"></fa-icon>
+                            <span class="d-none d-md-inline"></span>
+                          </button>
+
+                          <button
+                            type="submit"
+                            [routerLink]="['/intervalle', intervalle.id, 'edit']"
+                            class="btn btn-outline-primary btn-sm"
+                            data-cy="entityEditButton"
+                            title="Modifier"
+                          >
+                            <fa-icon icon="pencil-alt"></fa-icon>
+                            <span class="d-none d-md-inline"></span>
+                          </button>
+
+
+                        </div>
+                      </td>-->
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

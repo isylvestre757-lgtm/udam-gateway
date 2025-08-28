@@ -1,0 +1,237 @@
+<div>
+  <div class="modal-header">
+    <h4 class="modal-title">
+      <h2 id="jhi-personne-physique-heading">Paiement Facture</h2>
+    </h4>
+    <button aria-label="Close" data-dismiss="modal" class="close" type="button" (click)="close()"><span aria-hidden="true">x</span></button>
+  </div>
+
+  <div class="container">
+    <div class="panel panel-primary coin">
+      <div class="panel-body">
+        <div id="navcontainer" [ngClass]="{ 'list-group-item': true }">
+          <div class="colonne2">
+            <div class="modal-header">
+              <strong class="text-uppercase justify-content-center" style="text-align: center">
+                Facture numéro: <b>{{ registreAchat?.referenceFacture }}</b>
+              </strong>
+            </div>
+            <div class="paction">
+              <!-- DEBUT -->
+              <form name="editForm" role="form" novalidate (ngSubmit)="save()" #editForm="ngForm">
+                <div>
+                  <jhi-alert-error></jhi-alert-error>
+                  <!-- Row Begin -->
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="card">
+                        <!-- <div class="card-header">
+                                                    <strong>Informations</strong> sur l'Opération
+                                                </div> -->
+                        <br />
+                        <div class="card-block">
+                          <div class="row justify-content-center">
+                            <div class="col-11">
+                              <div>
+                                <br />
+                                <table style="width: 100%">
+                                  <tr style="border-bottom: 1px dashed #5a6268">
+                                    <td style="width: 30%">
+                                      <div class="form-group">
+                                        <label class="form-control-label" for="field_dateOperation">Date Opération</label>
+                                        <div class="d-flex">
+                                          <input
+                                            id="field_dateOperation"
+                                            type="text"
+                                            class="form-control"
+                                            name="dateOperation"
+                                            ngbDatepicker
+                                            #dateOperationDp="ngbDatepicker"
+                                            [(ngModel)]="dateOperation"
+                                            required
+                                          />
+                                          <span class="input-group-append">
+                                            <button type="button" class="btn btn-secondary" (click)="dateOperationDp.toggle()">
+                                              <fa-icon [icon]="'calendar-alt'"></fa-icon>
+                                            </button>
+                                          </span>
+                                        </div>
+                                      </div>
+                                    </td>
+                                    <td>
+                                      <div class="form-group">
+                                        <label class="form-control-label" for="field_natureOperation">Nature Opération</label>
+                                        <select
+                                          class="form-control"
+                                          id="field_natureOperation"
+                                          name="natureOperation"
+                                          [(ngModel)]="operation.natureOperation"
+                                          (change)="getComptesByNatureOperation(operation?.natureOperation!)"
+                                        >
+                                          <option [ngValue]="null"></option>
+                                          <option
+                                            [ngValue]="
+                                              natureOperationOption.id === operation.natureOperation?.id
+                                                ? operation.natureOperation
+                                                : natureOperationOption
+                                            "
+                                            *ngFor="let natureOperationOption of natureoperations; trackBy: trackNatureOperationById"
+                                          >
+                                            {{ natureOperationOption.code }} - {{ natureOperationOption.libelle }}
+                                          </option>
+                                        </select>
+                                      </div>
+                                    </td>
+                                    <td>
+                                      <div class="form-group" [hidden]="operation.typeMoyenPaiement?.code !== 'BC'">
+                                        <label class="form-control-label" for="field_moyenPaiement_BC">Banque ou Caisse</label>
+                                        <select
+                                          class="form-control"
+                                          id="field_moyenPaiement_BC"
+                                          name="moyenPaiement_BC"
+                                          [(ngModel)]="caisseOrBank"
+                                          (change)="getJournal(caisseOrBank!)"
+                                        >
+                                          <option [ngValue]="null"></option>
+                                          <option
+                                            [ngValue]="caisseOrBankOption.id === caisseOrBank?.id ? caisseOrBank : caisseOrBankOption"
+                                            *ngFor="let caisseOrBankOption of caisseOrBanks"
+                                          >
+                                            {{ caisseOrBankOption.libelle }}
+                                          </option>
+                                        </select>
+                                      </div>
+                                      <div class="form-group" [hidden]="operation.typeMoyenPaiement?.code !== 'C'">
+                                        <label class="form-control-label" for="field_moyenPaiement_C">Caisse</label>
+                                        <select
+                                          class="form-control"
+                                          id="field_moyenPaiement_C"
+                                          name="moyenPaiement_C"
+                                          [(ngModel)]="operation.moyenPaiementId"
+                                        >
+                                          <option [ngValue]="null"></option>
+                                          <option
+                                            [ngValue]="
+                                              caisseOption.id === operation.moyenPaiementId ? operation.moyenPaiementId : caisseOption.id
+                                            "
+                                            *ngFor="let caisseOption of caisses; trackBy: trackCaisseById"
+                                          >
+                                            {{ caisseOption.denomination }}
+                                          </option>
+                                        </select>
+                                      </div>
+                                      <div class="form-group" [hidden]="operation.typeMoyenPaiement?.code !== 'B'">
+                                        <label class="form-control-label" for="field_moyenPaiement_B">Banque</label>
+                                        <select
+                                          class="form-control"
+                                          id="field_moyenPaiement_B"
+                                          name="moyenPaiement_B"
+                                          [(ngModel)]="operation.moyenPaiementId"
+                                        >
+                                          <option [ngValue]="null"></option>
+                                          <option
+                                            [ngValue]="
+                                              compteBancaireOption.id === operation.moyenPaiementId
+                                                ? operation.moyenPaiementId
+                                                : compteBancaireOption.id
+                                            "
+                                            *ngFor="let compteBancaireOption of comptesbancaire; trackBy: trackCompteBancaireById"
+                                          >
+                                            {{ compteBancaireOption.intituleCompte }}
+                                          </option>
+                                        </select>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                  <br />
+                                  <tr style="border-bottom: 1px dashed #5a6268">
+                                    <td colspan="3">
+                                      <div class="form-group">
+                                        <label class="form-control-label" for="field_observation">Observation</label>
+                                        <input
+                                          type="text"
+                                          class="form-control"
+                                          name="observation"
+                                          id="field_observation"
+                                          [(ngModel)]="operation.observation"
+                                        />
+                                      </div>
+                                    </td>
+                                  </tr>
+                                  <br />
+                                  <tr style="border-bottom: 1px dashed #5a6268">
+                                    <td>
+                                      <div class="form-group">
+                                        <label class="form-control-label" for="field_typePiece">Type Pièce</label>
+                                        <select
+                                          class="form-control"
+                                          id="field_typePiece"
+                                          name="typePiece"
+                                          [(ngModel)]="operation.typePiece"
+                                        >
+                                          <option [ngValue]="null"></option>
+                                          <option
+                                            [ngValue]="
+                                              typePieceOption.id === operation.typePiece?.id ? operation.typePiece : typePieceOption
+                                            "
+                                            *ngFor="let typePieceOption of typepieces; trackBy: trackTypePieceById"
+                                          >
+                                            {{ typePieceOption.libelle }}
+                                          </option>
+                                        </select>
+                                      </div>
+                                    </td>
+                                    <td>
+                                      <div class="form-group">
+                                        <label class="form-control-label" for="field_numeroPiece">Numéro Pièce</label>
+                                        <input
+                                          type="text"
+                                          class="form-control"
+                                          name="numeroPiece"
+                                          id="field_numeroPiece"
+                                          [(ngModel)]="operation.numeroPiece"
+                                        />
+                                      </div>
+                                    </td>
+                                    <td>
+                                      <div class="form-group">
+                                        <label class="form-control-label" for="field_montant">Montant</label>
+                                        <input
+                                          type="number"
+                                          class="form-control"
+                                          name="montant"
+                                          id="field_montant"
+                                          [(ngModel)]="operation.montant"
+                                        />
+                                      </div>
+                                    </td>
+                                  </tr>
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <br />
+                    </div>
+                    <!-- Row End -->
+                  </div>
+                  <br />
+                  <div class="modal-footer" style="text-align: right">
+                    <button type="button" id="cancel-save" class="btn btn-secondary" (click)="close()">
+                      <fa-icon [icon]="'ban'"></fa-icon>&nbsp;<span>Annuler</span>
+                    </button>
+                    <button type="submit" id="save-entity" [disabled]="editForm.form.invalid || isSaving" class="btn btn-primary">
+                      <fa-icon [icon]="'save'"></fa-icon>&nbsp;<span>Enregistrer</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+              <!-- FIN -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

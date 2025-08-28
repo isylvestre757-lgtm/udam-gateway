@@ -1,0 +1,248 @@
+<div class="row justify-content-center">
+  <div class="col-12">
+    <div *ngIf="operation">
+      <h2>
+        <span>Visualisation de l'Opération</span> [<b>{{ operation.libelle }}</b
+        >]
+      </h2>
+      <hr />
+      <jhi-alert></jhi-alert>
+      <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''">{{
+        successMessage
+      }}</ngb-alert>
+      <div class="row" style="margin-bottom: 20px">
+        <div class="col-md-4">
+          <div class="card min-height">
+            <div class="card-header header-list">
+              <strong>Infos Opération Financière</strong>
+            </div>
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-11">
+                  <br />
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Type Pièce</span> <span class="affichage">{{ operation.typePiece?.libelle }}</span>
+                      </dt>
+                      <!-- <dd>
+                        <span>{{ operation.typePiece?.libelle }}</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Numéro Pièce</span> <span class="affichage">{{ operation.numeroPiece }}</span>
+                      </dt>
+                      <!-- <dd>
+                        <span>{{ operation.numeroPiece }}</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Type Moyen Paiement</span> <span class="affichage">{{ operation.typeMoyenPaiement?.libelle }}</span>
+                      </dt>
+                      <!-- <dd>
+                        <span>{{ operation.typeMoyenPaiement?.libelle }}</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Compte Principal</span> <span class="affichage">{{ operation.sousComptePrinc?.libelle }}</span>
+                      </dt>
+                      <!-- <dd>
+                        <span>{{ operation.sousComptePrinc?.libelle }}</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Nature Opération</span> <span class="affichage">{{ operation.natureOperation?.libelle }}</span>
+                      </dt>
+                      <!-- <dd>
+                        <span>{{ operation.natureOperation?.libelle }}</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group" [hidden]="!operation.estAnnulee">
+                    <dl class="jh-entity-details">
+                      <dt><span>Date Annulation</span></dt>
+                      <dd>
+                        <span>{{ datepipe.transform(operation.dateAnnulation?.toString(), 'dd-MM-yyyy') }}</span>
+                      </dd>
+                    </dl>
+                  </div>
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Observation</span> <span class="affichage">{{ operation.observation }}</span>
+                      </dt>
+                      <!-- <dd>
+                        <span>{{ operation.observation }}</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card min-height">
+            <div class="card-header header-list">
+              <strong>Infos Opération Financière</strong>
+            </div>
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-11">
+                  <br />
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Libellé</span> <span class="affichage">{{ operation.libelle }}</span>
+                      </dt>
+                      <!-- <dd>
+                        <span>{{ operation.libelle }}</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Montant</span> <span class="affichage">{{ operation.montant?.toLocaleString('fr-FR') }}</span>
+                      </dt>
+                      <!-- <dd>
+                        <span>{{ operation.montant?.toLocaleString('fr-FR') }}</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Date Heure Insert</span>
+                        <span class="affichage">{{ datepipe.transform(operation.dateHeureInsert?.toString(), 'dd-MM-yyyy') }}</span>
+                      </dt>
+                      <!-- <dd>
+                        <span>{{ datepipe.transform(operation.dateHeureInsert?.toString(), 'dd-MM-yyyy') }}</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Moyen Paiement</span> <span class="affichage" *ngIf="typeMoyenPaiement?.code === 'B'">Banque</span>
+                        <span class="affichage" *ngIf="typeMoyenPaiement?.code === 'C'">Caisse</span>
+                      </dt>
+                      <!-- <dd>
+                        <span *ngIf="typeMoyenPaiement?.code === 'B'">Banque</span>
+                        <span *ngIf="typeMoyenPaiement?.code === 'C'">Caisse</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Compte Secondaire</span> <span class="affichage">{{ operation.sousCompteSecond?.libelle }}</span>
+                      </dt>
+                      <!-- <dd>
+                        <span>{{ operation.sousCompteSecond?.libelle }}</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Est Contre-passée</span> <span clas="affichage" *ngIf="operation?.estAnnulee">Oui</span>
+                        <span class="affichage" *ngIf="!operation?.estAnnulee">Non</span>
+                      </dt>
+                      <!-- <dd>
+                        <span *ngIf="operation?.estAnnulee">Oui</span>
+                        <span *ngIf="!operation?.estAnnulee">Non</span>
+                      </dd> -->
+                    </dl>
+                  </div>
+                  <div class="form-group" [hidden]="!operation?.estAnnulee">
+                    <dl class="jh-entity-details">
+                      <dt>
+                        <span>Motif de la contre-passation</span>
+                        <span class="affichage">{{ operation.motifAnnulationOperation?.libelle }}</span>
+                      </dt>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" [hidden]="operation?.estAnnulee">
+          <div class="card min-height">
+            <div class="card-header header-list">
+              <strong>Contre-passer Opération Financière</strong>
+            </div>
+            <div class="card-block">
+              <div class="row justify-content-center">
+                <div class="col-10">
+                  <br />
+                  <div class="form-group row">
+                    <dl class="row-md jh-entity-details">
+                      <dt><span style="color: brown">Voulez-vous contre-passer cette opération ?</span></dt>
+                    </dl>
+                  </div>
+
+                  <div class="form-group row">
+                    <div>
+                      <span>Motif de la contre-passation</span>
+                      <select
+                        class="form-control"
+                        name="motifAnnulation"
+                        id="field_motifAnnulation"
+                        [(ngModel)]="operation.motifAnnulationOperation"
+                        required
+                        (change)="open(operation)"
+                      >
+                        <option [ngValue]="null"></option>
+                        <option
+                          [ngValue]="
+                            motifAnnulationOperationOption.id === operation.motifAnnulationOperation?.id
+                              ? operation.motifAnnulationOperation
+                              : motifAnnulationOperationOption
+                          "
+                          *ngFor="let motifAnnulationOperationOption of motifAnnulationOperations"
+                        >
+                          {{ motifAnnulationOperationOption?.libelle }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <div class="custom-control custom-switch">
+                      <input
+                        type="checkbox"
+                        class="custom-control-input"
+                        name="estAnnulee"
+                        id="field_estAnnulee"
+                        [(ngModel)]="operation.estAnnulee"
+                        (change)="changeState(operation)"
+                      />
+                      <label class="custom-control-label" for="field_estAnnulee">Opération à Contre-passer</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+    </div>
+  </div>
+</div>

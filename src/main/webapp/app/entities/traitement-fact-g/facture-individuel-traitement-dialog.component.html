@@ -1,0 +1,74 @@
+<div class="modal-header">
+  <h4 class="modal-title">Historique des traitements</h4>
+  <button type="button" class="close" data-dismiss="modal" aria-hidden="true" (click)="clearPopup()">&times;</button>
+</div>
+<div class="modal-body">
+  <jhi-alert-error></jhi-alert-error>
+  <div>
+    <jhi-alert></jhi-alert>
+    <br />
+    <div class="table-responsive" *ngIf="traitementFactures">
+      <table class="table table-striped">
+        <thead>
+          <th><span>Etat</span></th>
+          <th><span>Date traitement</span></th>
+          <th><span>Commentaire</span></th>
+          <!-- <th><span>Numéro</span> </th>
+                    <th><span>Montant</span>  </th>
+                    <th><span>Ticket moderateur</span>  </th>
+                    <th><span>Tiers payant</span>  </th>
+                    <th><span>INA</span>  </th>
+                    <th><span>Assuré</span></th> -->
+        </thead>
+        <tbody>
+          <!--  <tr *ngFor="let traitementFacture of traitementFactures  " 
+                    [ngClass]="{ 'black': traitementFacture?.etatTraitement !== 'REJET FACTURE INDIVIDUELLE','red': traitementFacture?.etatTraitement === 'REJET FACTURE INDIVIDUELLE'}">
+                    -->
+          <tr
+            *ngFor="let traitementFacture of traitementFactures"
+            [ngStyle]="{ color: traitementFacture.etatTraitement !== 'REJET FACTURE INDIVIDUELLE' ? 'black' : 'red' }"
+          >
+            <td>{{ traitementFacture.etatTraitement }}</td>
+            <!--<td>
+                          <div *ngIf="traitementFacture.etatTraitement === 'GENERE' ; ">
+                                <span class="badge badge-warning">{{traitementFacture.etatTraitement}}
+                                </span>
+                            </div> 
+                            <div *ngIf="traitementFacture.etatTraitement === 'ENVOYE' ; ">
+                                <span class="badge badge-info">{{traitementFacture.etatTraitement}}
+                                </span>
+                            </div>                 
+                        
+                            <div *ngIf="traitementFacture.etatTraitement === 'RECEPTIONNE' ; ">
+                                    <span class="badge badge-secondary">{{traitementFacture.etatTraitement}}
+                                    </span>
+                            </div>
+
+                            <div *ngIf="traitementFacture.etatTraitement === 'ACCEPTE' ; ">
+                                    <span class="badge badge-primary">{{traitementFacture.etatTraitement}}
+                                    </span>
+                            </div>
+
+                            <div *ngIf="traitementFacture.etatTraitement === 'REGLE' ; ">
+                                    <span class="badge badge-success">{{traitementFacture.etatTraitement}}
+                                    </span>
+                            </div>
+
+                            <div *ngIf="traitementFacture.etatTraitement === 'REJETE' ; ">
+                                    <span class="badge badge-danger">{{traitementFacture.etatTraitement}}
+                                    </span>
+                            </div>
+                        </td>-->
+            <td>{{ traitementFacture.dateTraitement }}</td>
+            <td>{{ traitementFacture.commentaire }}</td>
+            <!-- <td class="text-right">{{traitementFacture.montant?.toLocaleString('fr-FR')}}</td>                          
+                        <td class="text-right">{{traitementFacture.ticketModerateur?.toLocaleString('fr-FR')}}</td>
+                        <td class="text-right">{{traitementFacture.tiersPayant?.toLocaleString('fr-FR')}}</td>
+                        <td>{{traitementFacture.factureIndividuel.ina}}</td>          
+                        <td>{{traitementFacture.adhesion?.assure?.prenom}}  {{traitementFacture.adhesion?.assure?.nom}}</td>  -->
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

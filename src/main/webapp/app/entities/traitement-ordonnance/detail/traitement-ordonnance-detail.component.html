@@ -1,0 +1,62 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="traitementOrdonnance">
+      <h2 data-cy="traitementOrdonnanceDetailsHeading">
+        <span jhiTranslate="udamgatewayApp.traitementOrdonnance.detail.title">Traitement Ordonnance</span>
+      </h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ traitementOrdonnance.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitementOrdonnance.structureId">Structure Id</span></dt>
+        <dd>
+          <span>{{ traitementOrdonnance.structureId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitementOrdonnance.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ traitementOrdonnance.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitementOrdonnance.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ traitementOrdonnance.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitementOrdonnance.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ traitementOrdonnance.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitementOrdonnance.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ traitementOrdonnance.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitementOrdonnance.traitement">Traitement</span></dt>
+        <dd>
+          <div *ngIf="traitementOrdonnance.traitement">
+            <a [routerLink]="['/traitement', traitementOrdonnance.traitement?.id, 'view']">{{ traitementOrdonnance.traitement?.id }}</a>
+          </div>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.traitementOrdonnance.ordonnance">Ordonnance</span></dt>
+        <dd>
+          <div *ngIf="traitementOrdonnance.ordonnance">
+            <a [routerLink]="['/ordonnance', traitementOrdonnance.ordonnance?.id, 'view']">{{ traitementOrdonnance.ordonnance?.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/traitement-ordonnance', traitementOrdonnance.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

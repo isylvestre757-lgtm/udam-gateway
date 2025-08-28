@@ -1,0 +1,37 @@
+<div>
+  <div class="modal-header">
+    <h6 class="modal-title" data-cy="rolesProfilDialogHeading">
+      Historiques : <b>{{ historique[0].beneficiaire }} </b>
+    </h6>
+    <button type="button" class="btn btn-sm btn-danger" (click)="cancel()">
+      <span>X</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <jhi-alert-error></jhi-alert-error>
+    <div style="overflow-y: scroll; height: 250px">
+      <div class="table-responsive" id="entities" *ngIf="historique">
+        <table class="table table-bordered table-condensed table-hover" aria-describedby="page-heading">
+          <thead>
+            <tr>
+              <th scope="col"><span>date Ajout</span> <fa-icon icon="sort"></fa-icon></th>
+              <th scope="col"><span>Groupe Adhésion</span> <fa-icon icon="sort"></fa-icon></th>
+              <th scope="col"><span>date Début Cotisation</span> <fa-icon icon="sort"></fa-icon></th>
+              <th scope="col"><span>date fin Cotisation</span> <fa-icon icon="sort"></fa-icon></th>
+              <th scope="col"><span>Statut</span> <fa-icon icon="sort"></fa-icon></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let historique of historique" data-cy="entityTable">
+              <td>{{ historique.dateAjout | date: 'dd/MM/YYYY HH:mm:ss' }}</td>
+              <td>{{ historique.groupeAdhesion }}</td>
+              <td>{{ historique.dateDebutC | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ historique.dateFinC | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ historique.statut }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

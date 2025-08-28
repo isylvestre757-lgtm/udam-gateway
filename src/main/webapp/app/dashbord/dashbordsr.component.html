@@ -1,0 +1,397 @@
+<link
+  rel="stylesheet"
+  href="https://use.fontawesome.com/releases/v5.15.1/css/all.css"
+  integrity="sha384-vp86vTRFVJgpjF9jiIGPEEqYqlDwgyBgEF109VFjmqGmIY/Y4HV4d3Gp2irVfcrp"
+  crossorigin="anonymous"
+/>
+
+<!-- <div class="table-responsive" id="entities" *ngIf="conventions && conventions.length > 0">
+  <a align="center" href="./conventionTerme" style="text-align: center; color: red">Liste des conventions bientôt à terme.</a>
+</div> -->
+
+<div class="col-12 justify-content-center">
+  <div class="row justify-content-center" style="border-radius: 5px; border: 2.5px solid rgb(167, 168, 172); margin-bottom: 2%">
+    <div class="col-12" style="padding: 1%">
+      <div class="row">
+        <div class="col-3">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <div class="row">
+                <div class="col-4 lib">
+                  <label for="field_region" class="form-control">Mois</label>
+                </div>
+                <div class="col-8">
+                  <input
+                    type="text"
+                    id="dp"
+                    placeholder="MM/AAAA"
+                    ngbDatepicker
+                    name="dp"
+                    [(ngModel)]="mois"
+                    #d="ngbDatepicker"
+                    (click)="d.toggle()"
+                    class="form-control"
+                  />
+                  <!--   <select class="form-control" id="field_region" name="region" [(ngModel)]="moisSearch">
+                    <option value="null"></option>
+                    <option value="01">Janvier</option>
+                    <option value="02">Fevrier</option>
+                    <option value="03">Mars</option>
+                    <option value="04">Avril</option>
+                    <option value="05">Mai</option>
+                    <option value="06">Juin</option>
+                    <option value="07">Juillet</option>
+                    <option value="08">Aout</option>
+                    <option value="09">Septembre</option>
+                    <option value="10">Octobre</option>
+                    <option value="11">Novembre</option>
+                    <option value="12">Decembre</option>
+                  </select> -->
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="row">
+                <div class="col-6 lib">
+                  <label for="field_region" class="form-control">Tranche d'âge</label>
+                </div>
+                <div class="col-6">
+                  <select class="form-control" name="tranche_age" id="field_tranche_age" [(ngModel)]="trancheAge">
+                    <option [ngValue]="null"></option>
+                    <option value="1">0-4</option>
+                    <option value="2">5-9</option>
+                    <option value="3">10-14</option>
+                    <option value="4">15-19</option>
+                    <option value="5">20-24</option>
+                    <option value="6">25-29</option>
+                    <option value="7">30-34</option>
+                    <option value="8">35-39</option>
+                    <option value="9">40-44</option>
+                    <option value="10">45-49</option>
+                    <option value="11">50-54</option>
+                    <option value="12">55-59</option>
+                    <option value="13">60-64</option>
+                    <option value="14">65-69</option>
+                    <option value="15">70-74</option>
+                    <option value="16">75-79</option>
+                    <option value="17">80-84</option>
+                    <option value="18">85-89</option>
+                    <option value="19">90-94</option>
+                    <option value="20">95+</option>
+                  </select>
+                  <!--  <select class="form-control" id="field_region" name="region" [(ngModel)]="trancheAgeSearch">
+                    <option value="null"></option>
+                    <option value="1">0-4</option>
+                    <option value="2">5-9</option>
+                    <option value="3">10-14</option>
+                    <option value="4">15-19</option>
+                    <option value="5">20-24</option>
+                    <option value="6">25-29</option>
+                    <option value="7">30-34</option>
+                    <option value="8">35-39</option>
+                    <option value="9">40-44</option>
+                    <option value="10">45-49</option>
+                    <option value="11">50-54</option>
+                    <option value="12">55-59</option>
+                    <option value="13">60-64</option>
+                    <option value="14">65-69</option>
+                    <option value="15">70-74</option>
+                    <option value="16">75-79</option>
+                    <option value="17">80-84</option>
+                    <option value="18">85-89</option>
+                    <option value="19">90-94</option>
+                    <option value="20">95+</option>
+                  </select> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="row justify-content-center">
+            <!--   <div class="col-12">
+              <div class="row">
+                <div class="col-4 lib">
+                  <label for="field_region" class="form-control">Régime</label>
+                </div>
+                <div class="col-8">
+                  <select id="field_region" name="region" class="form-control" [(ngModel)]="regimeSearch">
+                    <option value="null"></option>
+                    <option [value]="regime.id" *ngFor="let regime of regimes">
+                      <p *ngIf="regime.code !== 'SRMSD'">{{ regime.libelle }}</p>
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div> -->
+            <div class="col-12">
+              <div class="row">
+                <label class="col-sm-4 col-form-label" for="field_departement">Departement</label>
+                <div class="col-sm-8">
+                  <select class="form-control" id="field_departement" name="departement" [(ngModel)]="departement">
+                    <option [ngValue]="null"></option>
+                    <option [ngValue]="departementOption" *ngFor="let departementOption of departements">
+                      {{ departementOption.libelle | uppercase }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row">
+                <label class="col-sm-4 col-form-label" for="field_typeBeneficiaire">Type bénéficiaire</label>
+                <div class="col-sm-8">
+                  <select class="form-control" id="field_typeBeneficiaire" name="typeBeneficiaire" [(ngModel)]="typeBeneficiaire">
+                    <option [ngValue]="null"></option>
+                    <option [ngValue]="typeBeneficiaireOption" *ngFor="let typeBeneficiaireOption of typeBeneficiaires">
+                      {{ typeBeneficiaireOption.libelle | uppercase }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <div class="row">
+                <label class="col-sm-4 col-form-label" for="field_dateDebut">Date Début</label>
+                <div class="col-sm-8">
+                  <input type="date" class="form-control" name="start" [(ngModel)]="fromDate" />
+                </div>
+              </div>
+
+              <div class="row">
+                <label class="col-sm-4 col-form-label" for="field_dateDebut">Date Fin</label>
+                <div class="col-sm-8">
+                  <input type="date" class="form-control" name="end" [(ngModel)]="toDate" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <div class="row">
+                <label class="col-sm-4 col-form-label" for="field_district">District</label>
+                <div class="col-sm-8">
+                  <select class="form-control" id="field_district" name="codeDistrict" [(ngModel)]="codeDistrict">
+                    <option [ngValue]="null"></option>
+                    <option [ngValue]="districtOption.code" *ngFor="let districtOption of districts">
+                      {{ districtOption.libelle | uppercase }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="row">
+                  <div class="col-6" style="padding: 1%"></div>
+                  <div class="col-6" style="padding: 1%">
+                    <button type="button" id="jh-create-entity" class="btn btn-secondary" (click)="recherche()">
+                      <fa-icon [icon]="'search'"></fa-icon>
+                      <!-- <span>Rechercher </span> -->
+                    </button>
+
+                    <button type="button" id="jh-create-entity" class="btn btn-danger" (click)="clear()">
+                      <fa-icon [icon]="'times'"></fa-icon>
+                      <!-- <span>Effacer</span> -->
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="fw-bold mb-3">Factures</span>
+
+  <div class="row">
+    <div class="col-sm-6 col-md-4">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-primary bubble-shadow-small">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="text-muted">Nombre de factures globales</p>
+                <h4 class="card-title">{{ infosDashboard?.nbreFacture }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-info bubble-shadow-small">
+                <i class="fas fa-user-check"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="text-muted">Montant total des factures</p>
+                <h4 class="card-title">{{ infosDashboard?.montantTotal?.toLocaleString('fr-FR') }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-success bubble-shadow-small">
+                <i class="fas fa-luggage-cart"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="text-muted">Montant moyen des factures</p>
+                <h4 class="card-title">{{ infosDashboard?.montantMoyen?.toLocaleString('fr-FR') }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card -->
+  <span class="fw-bold mb-3">Patients</span>
+  <!-- Card With Icon States Background -->
+  <div class="row">
+    <div class="col-sm-6 col-md-4">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-primary bubble-shadow-small">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Nombre total patients</p>
+                <h4 class="card-title">{{ infosDashboard?.nbrePatient?.toLocaleString('fr-FR') }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-info bubble-shadow-small">
+                <i class="fas fa-user-check"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Nombre patients moyen</p>
+                <h4 class="card-title">{{ infosDashboard?.nbreMoyenPatient?.toLocaleString('fr-FR') }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-success bubble-shadow-small">
+                <i class="fas fa-luggage-cart"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Moyenne factures par patient</p>
+                <h4 class="card-title">{{ infosDashboard?.moyenneFactureParPatient }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card -->
+  <span class="fw-bold mb-3">Finances</span>
+  <!-- Card With Icon States Background -->
+
+  <div class="row">
+    <div class="col-sm-6 col-md-4">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-primary bubble-shadow-small">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Factures envoyées</p>
+                <h4 class="card-title">{{ infosDashboard?.nbreFactureEnvoyee }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-info bubble-shadow-small">
+                <i class="fas fa-user-check"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Factures en traitement</p>
+                <h4 class="card-title">{{ infosDashboard?.nbreFactureEnTraitement }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4">
+      <div class="card card-stats card-round">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-icon">
+              <div class="icon-big text-center icon-success bubble-shadow-small">
+                <i class="fas fa-luggage-cart"></i>
+              </div>
+            </div>
+            <div class="col col-stats ms-3 ms-sm-0">
+              <div class="numbers">
+                <p class="card-category">Factures réglées</p>
+                <h4 class="card-title">{{ infosDashboard?.nbreFactureReglee }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

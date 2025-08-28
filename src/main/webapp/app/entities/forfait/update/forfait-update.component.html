@@ -1,0 +1,323 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <h2 id="page-heading">
+      <span class="title-page"
+        >{{ this.title }} <strong>{{ infosForfait.libelle }}</strong>
+      </span>
+      <div class="float-right">
+        <button type="button" id="cancel-save" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span>Retour</span>
+        </button>
+      </div>
+    </h2>
+    <jhi-alert></jhi-alert>
+    <jhi-alert-error></jhi-alert-error>
+    <ngb-alert #selfClosingAlert *ngIf="successMessage" type="{{ typeMessage }}" (closed)="successMessage = ''">{{
+      successMessage
+    }}</ngb-alert>
+    <hr />
+    <lu ngbNav #nav="ngbNav" [(activeId)]="active" (navChange)="onNavChange($event)" class="nav-tabs">
+      <li [ngbNavItem]="1">
+        <a ngbNavLink id="infos-forf">Information du Forfait</a>
+        <ng-template ngbNavContent>
+          <div>
+            <div class="col-12 card">
+              <div class="row">
+                <div class="col">
+                  <div class="form-group">
+                    <label class="form-control-label" for="field_code">Code</label> <span style="color: red">*</span>
+                    <input type="text" class="form-control" name="code" id="field_code" required [(ngModel)]="infosForfait.code" />
+                  </div>
+                </div>
+                <hr />
+                <div class="col">
+                  <div class="form-group">
+                    <label class="form-control-label" for="field_libelle">Libelle</label> <span style="color: red">*</span>
+                    <input type="text" class="form-control" name="libelle" id="field_libelle" required [(ngModel)]="infosForfait.libelle" />
+                  </div>
+                </div>
+
+                <br />
+              </div>
+
+              <div class="row">
+                <div class="col">
+                  <div class="form-group">
+                    <label class="form-control-label" for="field_montant"> Montant</label> <span style="color: red">*</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="montant"
+                      min="0"
+                      id="field_montant"
+                      required
+                      [(ngModel)]="infosForfait.montant"
+                    />
+                  </div>
+                </div>
+                <hr />
+                <div class="col">
+                  <div class="form-group">
+                    <label class="form-control-label" for="field_taux">Taux</label> <span style="color: red">*</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="taux"
+                      min="0"
+                      max="100"
+                      id="field_taux"
+                      required
+                      [(ngModel)]="infosForfait.taux"
+                    />
+                  </div>
+                </div>
+                <!-- <div class="col">
+                  <div class="form-group">
+                    <label class="form-control-label" for="field_ticketModerateur">Ticket Moderateur</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="ticketModerateur"
+                      min="0"
+                      id="field_ticketModerateur"
+                      required
+                      [(ngModel)]="infosForfait.ticketModerateur"
+                    />
+                  </div>
+                </div>
+                <hr />
+                <div class="col">
+                  <div class="form-group">
+                    <label class="form-control-label" for="field_tiersPayant">Tiers Payant</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="tiersPayant"
+                      min="0"
+                      id="field_tiersPayant"
+                      required
+                      [(ngModel)]="infosForfait.tiersPayant"
+                    />
+                  </div>
+                </div>
+-->
+
+                <hr />
+              </div>
+
+              <div class="row">
+                <div class="col">
+                  <div class="custom-control custom-switch">
+                    <input
+                      type="checkbox"
+                      class="custom-control-input"
+                      name="statut"
+                      id="field_statut"
+                      required
+                      [(ngModel)]="infosForfait.statut"
+                    />
+                    <label class="custom-control-label" for="field_statut">
+                      [cliquez sur ce bouton pour Changer le statut du forfait]</label
+                    >
+                  </div>
+                </div>
+                <hr />
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 id="page-heading">
+              <div class="float-right float">
+                <button type="button" id="jh-create-entity" class="btn btn-info" (click)="nav.select(2)">
+                  <span>Suivant </span>
+                  <!--  <fa-icon [icon]="'arrow-right'"></fa-icon> -->
+                </button>
+              </div>
+            </h2>
+          </div>
+        </ng-template>
+      </li>
+      <li [ngbNavItem]="2">
+        <a ngbNavLink id="infos-forfait">Ajout des Prestations</a>
+        <ng-template ngbNavContent>
+          <div class="row">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header header-list">
+                  <strong>Liste des Prestations disponibles</strong>
+                </div>
+                <div class="card-block">
+                  <div class="row justify-content-center">
+                    <div class="col-12">
+                      <br />
+                      <div class="table-responsive" *ngIf="infosForfait?.infosForfaitPrestation">
+                        <table class="table table-striped">
+                          <thead>
+                            <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPagePrestation.bind(this)">
+                              <!-- <th jhiSortBy="id"><span>ID</span> <fa-icon [icon]="'sort'"></fa-icon></th> -->
+
+                              <th jhiSortBy="libelle">
+                                <span>Nom Prestation</span>
+                                <fa-icon [icon]="'sort'"></fa-icon>
+                              </th>
+                              <th>Cocher</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr align="center">
+                              <td colspan="100%">
+                                <input
+                                  class="col-md-12 w-100"
+                                  [(ngModel)]="libelleP"
+                                  type="text"
+                                  (ngModelChange)="onPrestationInputChange(libelleP)"
+                                  placeholder="Rechercher une prestation"
+                                />
+                              </td>
+                            </tr>
+
+                            <tr *ngFor="let prestation of filterForfaitsP">
+                              <td>{{ prestation.libelle }}</td>
+                              <td>
+                                <input type="checkbox" [(ngModel)]="prestation.isChecked" (change)="addPrestations($event, prestation)" />
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+
+                        <div *ngIf="infosForfait?.infosForfaitPrestation">
+                          <div class="row justify-content-center">
+                            <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+                          </div>
+                          <div class="row justify-content-center">
+                            <ngb-pagination
+                              [collectionSize]="totalItems"
+                              [(page)]="ngbPaginationPage2"
+                              [pageSize]="itemsPerPage"
+                              [maxSize]="itemsPerPage"
+                              [rotate]="true"
+                              [boundaryLinks]="true"
+                              (pageChange)="loadPagePrestation($event)"
+                            ></ngb-pagination>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 id="page-heading">
+              <div class="float-right float">
+                <button type="button" id="jh-create-entity" class="btn btn-info" (click)="nav.select(1)">
+                  <span>Precedent </span>
+                  <!--  <fa-icon [icon]="'arrow-right'"></fa-icon> -->
+                </button>
+                <button type="button" id="jh-create-entity" class="btn btn-info" (click)="nav.select(3)">
+                  <span>Suivant </span>
+                  <!--  <fa-icon [icon]="'arrow-right'"></fa-icon> -->
+                </button>
+              </div>
+            </h2>
+          </div>
+        </ng-template>
+      </li>
+      <li [ngbNavItem]="3">
+        <a ngbNavLink>Ajout des Médicaments</a>
+        <ng-template ngbNavContent>
+          <div class="row">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header header-list">
+                  <strong>Liste des Médicaments disponibles</strong>
+                </div>
+                <div class="card-block">
+                  <div class="row justify-content-center">
+                    <div class="col-12">
+                      <br />
+                      <div class="table-responsive" *ngIf="infosForfait?.infosForfaitMedicament">
+                        <table class="table table-striped">
+                          <thead>
+                            <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+                              <th jhiSortBy="nomCommercial">
+                                <span>Nom Commercial</span>
+                                <fa-icon [icon]="'sort'"></fa-icon>
+                              </th>
+                              <th jhiSortBy="formePharmaceutique">
+                                <span>Forme Pharmaceutique</span>
+                                <fa-icon [icon]="'sort'"></fa-icon>
+                              </th>
+
+                              <th>Cocher</th>
+
+                              <th></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr align="center">
+                              <td colspan="100%">
+                                <input
+                                  class="col-md-12 w-100"
+                                  [(ngModel)]="libelleM"
+                                  type="text"
+                                  (ngModelChange)="onMedicamentInputChange(libelleM)"
+                                  placeholder="Rechercher un médicament"
+                                />
+                              </td>
+                            </tr>
+
+                            <tr *ngFor="let medicaments of filterForfaitsM">
+                              <td>{{ medicaments.dci }}</td>
+
+                              <td>{{ medicaments.formePharmaceutique }}</td>
+
+                              <td>
+                                <input type="checkbox" [(ngModel)]="medicaments.isChecked" (change)="addMedicaments($event, medicaments)" />
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <div *ngIf="infosForfait?.infosForfaitMedicament">
+                          <div class="row justify-content-center">
+                            <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+                          </div>
+                          <div class="row justify-content-center">
+                            <ngb-pagination
+                              [collectionSize]="totalItems"
+                              [(page)]="ngbPaginationPage"
+                              [pageSize]="itemsPerPage"
+                              [maxSize]="itemsPerPage"
+                              [rotate]="true"
+                              [boundaryLinks]="true"
+                              (pageChange)="loadPage($event)"
+                            ></ngb-pagination>
+                          </div>
+                        </div>
+                        <div>
+                          <div class="float-right float">
+                            <button type="button" id="jh-create-entity" class="btn btn-info" (click)="nav.select(2)">
+                              <span>Precedent </span>
+                              <!--  <fa-icon [icon]="'arrow-right'"></fa-icon> -->
+                            </button>
+
+                            <button type="submit" id="save-entity" class="btn btn-primary" (click)="save3()">
+                              <span>Enregistrer </span>
+                              <!--  <fa-icon [icon]="'arrow-right'"></fa-icon> -->
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </li>
+    </lu>
+    <div [ngbNavOutlet]="nav" class="mt-2"></div>
+  </div>
+</div>

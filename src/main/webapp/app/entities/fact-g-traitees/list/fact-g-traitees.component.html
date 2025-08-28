@@ -1,0 +1,456 @@
+<div>
+  <div class="col-md-11">
+    <span class="title-page">Factures traitées </span>
+  </div>
+  <div class="row justify-content-end">
+    <div class="col-7"></div>
+    <div class="col-3">
+      <div class="d-flex justify-content-end">
+        <button
+          id="jh-create-entity"
+          data-cy="entityCreateButton"
+          class="btn btn-primary jh-create-entity create-saisie-fact-g"
+          [routerLink]="['/saisie-fact-g/new']"
+          *ngIf="userInfo?.codeRoleMetier === 'ROLE_ASSUREUR_UDAM'"
+        >
+          <fa-icon icon="plus"></fa-icon>
+          <span>Saisir facture</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <hr />
+  <div class="paction" *ngIf="userInfo!.codeRoleMetier === 'SR'">
+    <ul class="triplet">
+      <li class="col-sm-12 col-lg-4 col-md-4">
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_region">Departement</label>
+          </div>
+          <div class="col-60">
+            <select
+              id="field_region"
+              name="region"
+              [(ngModel)]="departementId"
+              (change)="getPrestataireByRegionAndTypeStructure(typeStructureId, regionId)"
+            >
+              <option [ngValue]="null"></option>
+              <option [ngValue]="departement.id" *ngFor="let departement of departements">{{ departement.libelle }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_typeStructure">Type Structure</label>
+          </div>
+          <div class="col-60">
+            <select
+              id="field_typeStructure"
+              name="typeStructure"
+              [(ngModel)]="typeStructureId"
+              (change)="getPrestataireByRegionAndTypeStructure(typeStructureId, regionId)"
+            >
+              <option [ngValue]="null"></option>
+              <option [ngValue]="typeStructure.id" *ngFor="let typeStructure of typeStructures">{{ typeStructure.libelle }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_prestataire">Prestataire</label>
+          </div>
+          <div class="col-60">
+            <select id="field_prestataire" name="prestataire" [(ngModel)]="prestataireId">
+              <option [ngValue]="null"></option>
+              <option [ngValue]="prestataire.id" *ngFor="let prestataire of prestataires">{{ prestataire.structure?.libelle }}</option>
+            </select>
+          </div>
+        </div>
+      </li>
+
+      <li class="col-sm-12 col-lg-4 col-md-4">
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_dateDebut">Date Début</label>
+          </div>
+          <div class="col-60">
+            <input type="date" class="form-control" name="start" [(ngModel)]="fromDate" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_dateDebut">Date Fin</label>
+          </div>
+          <div class="col-60">
+            <input type="date" class="form-control" name="end" [(ngModel)]="toDate" />
+          </div>
+        </div>
+      </li>
+      <li class="col-sm-12 col-lg-4 col-md-4">
+        <div class="row">
+          <div class="col-30 lib">
+            <label for="field_prestataire">Montant inférieur</label>
+          </div>
+          <div class="col-60">
+            <input type="number" name="montantInferieur" id="field_montantInferieur" maxlength="15" [(ngModel)]="montantInferieur" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-30 lib">
+            <label for="field_prestataire">Montant supérieur</label>
+          </div>
+          <div class="col-60">
+            <input type="number" name="montantSuperieur" id="field_montantSuperieur" maxlength="15" [(ngModel)]="montantSuperieur" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-30">
+            <button type="button" id="jh-create-entity" class="btn btn-danger" (click)="clear()">
+              <fa-icon [icon]="'times'"></fa-icon>
+              <span> Effacer</span>
+            </button>
+          </div>
+          <div class="col-60" style="text-align: right; padding-right: 15px">
+            <button type="button" id="jh-create-entity" class="btn btn-secondary" (click)="searchFactureGlobale()">
+              <fa-icon [icon]="'search'"></fa-icon>
+              <span> Lancer la recherche </span>
+            </button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="paction" *ngIf="userInfo!.codeRoleMetier === 'ASSUREURCSU'">
+    <ul class="triplet">
+      <li class="col-sm-12 col-lg-4 col-md-4">
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_region">Région</label>
+          </div>
+          <div class="col-60">
+            <select
+              id="field_region"
+              name="region"
+              [(ngModel)]="regionId"
+              (change)="getPrestataireByRegionAndTypeStructure(typeStructureId, regionId)"
+            >
+              <option [ngValue]="null"></option>
+              <option [ngValue]="region.id" *ngFor="let region of regions">{{ region.libelle }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_typeStructure">Type Structure</label>
+          </div>
+          <div class="col-60">
+            <select
+              id="field_typeStructure"
+              name="typeStructure"
+              [(ngModel)]="typeStructureId"
+              (change)="getPrestataireByRegionAndTypeStructure(typeStructureId, regionId)"
+            >
+              <option [ngValue]="null"></option>
+              <option [ngValue]="typeStructure.id" *ngFor="let typeStructure of typeStructures">{{ typeStructure.libelle }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_prestataire">Prestataire</label>
+          </div>
+          <div class="col-60">
+            <select id="field_prestataire" name="prestataire" [(ngModel)]="prestataireId">
+              <option [ngValue]="null"></option>
+              <option [ngValue]="prestataire.id" *ngFor="let prestataire of prestataires">{{ prestataire.structure?.libelle }}</option>
+            </select>
+          </div>
+        </div>
+      </li>
+
+      <li class="col-sm-12 col-lg-4 col-md-4">
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_dateDebut">Date Début</label>
+          </div>
+          <div class="col-60">
+            <input type="date" class="form-control" name="start" [(ngModel)]="fromDate" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_dateDebut">Date Fin</label>
+          </div>
+          <div class="col-60">
+            <input type="date" class="form-control" name="end" [(ngModel)]="toDate" />
+          </div>
+        </div>
+      </li>
+      <li class="col-sm-12 col-lg-4 col-md-4">
+        <div class="row">
+          <div class="col-30 lib">
+            <label for="field_prestataire">Montant inférieur</label>
+          </div>
+          <div class="col-60">
+            <input type="number" name="montantInferieur" id="field_montantInferieur" maxlength="15" [(ngModel)]="montantInferieur" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-30 lib">
+            <label for="field_prestataire">Montant supérieur</label>
+          </div>
+          <div class="col-60">
+            <input type="number" name="montantSuperieur" id="field_montantSuperieur" maxlength="15" [(ngModel)]="montantSuperieur" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-30">
+            <button type="button" id="jh-create-entity" class="btn btn-danger" (click)="clear()">
+              <fa-icon [icon]="'times'"></fa-icon>
+              <span>Effacer</span>
+            </button>
+          </div>
+          <div class="col-60" style="text-align: right; padding-right: 15px">
+            <button type="button" id="jh-create-entity" class="btn btn-secondary" (click)="searchFactureGlobale()">
+              <fa-icon [icon]="'search'"></fa-icon>
+              <span> Lancer la recherche </span>
+            </button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="paction" *ngIf="userInfo!.codeRoleMetier !== 'SR' && userInfo!.codeRoleMetier !== 'ASSUREURCSU'">
+    <ul class="triplet">
+      <li class="col-sm-12 col-lg-4 col-md-4">
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_region">Région</label>
+          </div>
+          <div class="col-60">
+            <select
+              id="field_region"
+              name="region"
+              [(ngModel)]="regionId"
+              (change)="getPrestataireByRegionAndTypeStructure(typeStructureId, regionId)"
+            >
+              <option [ngValue]="null"></option>
+              <option [ngValue]="region.id" *ngFor="let region of regions">{{ region.libelle }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_typeStructure">Type Structure</label>
+          </div>
+          <div class="col-60">
+            <select
+              id="field_typeStructure"
+              name="typeStructure"
+              [(ngModel)]="typeStructureId"
+              (change)="getPrestataireByRegionAndTypeStructure(typeStructureId, regionId)"
+            >
+              <option [ngValue]="null"></option>
+              <option [ngValue]="typeStructure.id" *ngFor="let typeStructure of typeStructures">{{ typeStructure.libelle }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_prestataire">Prestataire</label>
+          </div>
+          <div class="col-60">
+            <select id="field_prestataire" name="prestataire" [(ngModel)]="prestataireId">
+              <option [ngValue]="null"></option>
+              <option [ngValue]="prestataire.id" *ngFor="let prestataire of prestataires">{{ prestataire.structure?.libelle }}</option>
+            </select>
+          </div>
+        </div>
+      </li>
+
+      <li class="col-sm-12 col-lg-4 col-md-4">
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_dateDebut">Date Début</label>
+          </div>
+          <div class="col-60">
+            <input type="date" class="form-control" name="start" [(ngModel)]="fromDate" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-25 lib">
+            <label for="field_dateDebut">Date Fin</label>
+          </div>
+          <div class="col-60">
+            <input type="date" class="form-control" name="end" [(ngModel)]="toDate" />
+          </div>
+        </div>
+      </li>
+      <li class="col-sm-12 col-lg-4 col-md-4">
+        <div class="row">
+          <div class="col-30 lib">
+            <label for="field_prestataire">Montant inférieur</label>
+          </div>
+          <div class="col-60">
+            <input type="number" name="montantInferieur" id="field_montantInferieur" maxlength="15" [(ngModel)]="montantInferieur" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-30 lib">
+            <label for="field_prestataire">Montant supérieur</label>
+          </div>
+          <div class="col-60">
+            <input type="number" name="montantSuperieur" id="field_montantSuperieur" maxlength="15" [(ngModel)]="montantSuperieur" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-30">
+            <button type="button" id="jh-create-entity" class="btn btn-danger" (click)="clear()">
+              <fa-icon [icon]="'times'"></fa-icon>
+              <span> Effacer</span>
+            </button>
+          </div>
+          <div class="col-60" style="text-align: right; padding-right: 15px">
+            <button type="button" id="jh-create-entity" class="btn btn-secondary" (click)="searchFactureGlobale()">
+              <fa-icon [icon]="'search'"></fa-icon>
+              <span> Lancer la recherche </span>
+            </button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <jhi-alert></jhi-alert>
+  <br /><br /><br /><br /><br /><br /><br />
+
+  <!-- <ngx-spinner  bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-scale-multiple">
+<p style="font-size: 20px; color: white">Chargement...</p>
+</ngx-spinner> -->
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="factureGlobales?.length === 0">
+    <span>Veuillez faire une recherche</span>
+  </div>
+
+  <div class="table-responsive" *ngIf="factureGlobales?.length !== 0">
+    <table class="table table-striped">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" [callback]="loadPage.bind(this)">
+          <th><span>Point de prestation</span></th>
+          <th><span>Numéro facture</span></th>
+          <!-- <th><span>Type de facture</span></th> -->
+          <th><span>Période</span></th>
+          <th><span>Nombre acte</span></th>
+          <th><span>Nombre patient</span></th>
+          <th><span>Montant total</span></th>
+          <th><span>Tiers-payant</span></th>
+          <th><span>Ticket-modérateur</span></th>
+          <th jhiSortBy="etat"><span>Etat</span> <fa-icon [icon]="'sort'"></fa-icon></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let factureGlobale of factureGlobales; trackBy: trackId" data-cy="entityTable">
+          <td>{{ factureGlobale.prestataire?.structure?.libelle }}</td>
+          <td>{{ factureGlobale.numero }}</td>
+          <!-- <td>{{ factureGlobale.typeBeneficiaire?.libelle }}</td> -->
+          <td>{{ factureGlobale.dateDebut | date: 'dd/MM/yyyy' }} - {{ factureGlobale.dateFin | date: 'dd/MM/yyyy' }}</td>
+          <td class="text-center">{{ factureGlobale.nbrFacturesIndiv?.toLocaleString('fr-FR') }}</td>
+          <td class="text-center">{{ factureGlobale.nbrPatient?.toLocaleString('fr-FR') }}</td>
+          <td class="text-center">{{ factureGlobale.montant?.toLocaleString('fr-FR') }}</td>
+          <td class="text-center">{{ factureGlobale.tiersPayant?.toLocaleString('fr-FR') }}</td>
+          <td class="text-center">{{ factureGlobale.ticketModerateur?.toLocaleString('fr-FR') }}</td>
+          <td>
+            <div *ngIf="factureGlobale.etat === 'GENERE'">
+              <span class="badge badge-warning">{{ factureGlobale.etat }} </span>
+            </div>
+            <div *ngIf="factureGlobale.etat === 'ENVOYE'">
+              <span class="badge badge-info">{{ factureGlobale.etat }} </span>
+            </div>
+
+            <div *ngIf="factureGlobale.etat === 'RECEPTIONNE'">
+              <span class="badge badge-secondary">{{ factureGlobale.etat }} </span>
+            </div>
+
+            <div *ngIf="factureGlobale.etat === 'ACCEPTE'">
+              <span class="badge badge-primary">{{ factureGlobale.etat }} </span>
+            </div>
+
+            <div *ngIf="factureGlobale.etat === 'REJETE'">
+              <span class="badge badge-danger">{{ factureGlobale.etat }} </span>
+            </div>
+
+            <div *ngIf="factureGlobale.etat === 'REGLE'">
+              <span class="badge badge-success">{{ factureGlobale.etat }} </span>
+            </div>
+            <div *ngIf="factureGlobale.etat === 'SAISIE'">
+              <span class="badge badge-success">{{ factureGlobale.etat }} </span>
+            </div>
+          </td>
+
+          <td class="text-right">
+            <div class="btn-group" *ngIf="factureGlobale.etat?.toUpperCase() !== 'SAISIE'">
+              <button
+                type="submit"
+                [routerLink]="['/fact-g-traitees', factureGlobale.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Afficher Facture Globale"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+
+              <button type="button" (click)="export(factureGlobale)" class="btn btn-outline-primary" title="exporter">
+                <img src="../../../../content/images/xlsx.png" alt="logo excel" />
+              </button>
+            </div>
+            <div class="btn-group" *ngIf="factureGlobale.etat?.toUpperCase() === 'SAISIE'">
+              <button
+                [routerLink]="['/saisie-fact-g', factureGlobale.id, 'view']"
+                class="btn btn-outline-info btn-sm"
+                data-cy="entityDetailsButton"
+                title="Details"
+              >
+                <fa-icon icon="list"></fa-icon>
+                <span class="d-none d-md-inline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="factureGlobales && factureGlobales.length">
+    <div class="row justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+    <div class="row justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="ngbPaginationPage"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="loadPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

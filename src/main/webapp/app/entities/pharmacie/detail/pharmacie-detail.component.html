@@ -1,0 +1,56 @@
+<div class="row justify-content-center">
+  <div class="col-8">
+    <div *ngIf="pharmacie">
+      <h2 data-cy="pharmacieDetailsHeading"><span jhiTranslate="udamgatewayApp.pharmacie.detail.title">Pharmacie</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ pharmacie.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.pharmacie.denomination">Denomination</span></dt>
+        <dd>
+          <span>{{ pharmacie.denomination }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.pharmacie.adresse">Adresse</span></dt>
+        <dd>
+          <span>{{ pharmacie.adresse }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.pharmacie.telephone">Telephone</span></dt>
+        <dd>
+          <span>{{ pharmacie.telephone }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.pharmacie.userInsertId">User Insert Id</span></dt>
+        <dd>
+          <span>{{ pharmacie.userInsertId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.pharmacie.userUpdateId">User Update Id</span></dt>
+        <dd>
+          <span>{{ pharmacie.userUpdateId }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.pharmacie.dateInsert">Date Insert</span></dt>
+        <dd>
+          <span>{{ pharmacie.dateInsert | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="udamgatewayApp.pharmacie.dateUpdate">Date Update</span></dt>
+        <dd>
+          <span>{{ pharmacie.dateUpdate | formatMediumDatetime }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/pharmacie', pharmacie.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

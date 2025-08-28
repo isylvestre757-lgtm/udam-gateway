@@ -1,0 +1,153 @@
+<div class="row justify-content-center">
+  <div class="col-11">
+    <div *ngIf="factureGlobale">
+      <h3>
+        <span class="title-page">Réception de la Facture Globale</span> [<b>{{ factureGlobale.numero }}</b
+        >]
+      </h3>
+      <br />
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <table style="border-bottom: 1px dashed grey; width: 100%; margin-bottom: 20px">
+          <tr>
+            <td>
+              <dt><span>Prestataire</span></dt>
+              <dd>
+                <span>{{ factureGlobale.prestataire?.structure?.libelle }}</span>
+              </dd>
+            </td>
+
+            <td>
+              <dt><span>Type Bénéficiaire</span></dt>
+              <dd>
+                <span>{{ factureGlobale.typeBeneficiaire?.libelle }}</span>
+              </dd>
+            </td>
+            <td>
+              <dt><span>Numéro Facture</span></dt>
+              <dd>
+                <span>{{ factureGlobale.numero }}</span>
+              </dd>
+            </td>
+
+            <td>
+              <dt><span>Période</span></dt>
+              <dd>
+                <span> {{ factureGlobale.dateDebut | date: 'dd/MM/yyyy' }} - {{ factureGlobale.dateFin | date: 'dd/MM/yyyy' }}</span>
+              </dd>
+            </td>
+          </tr>
+        </table>
+      </dl>
+      <div class="paction" style="padding-bottom: 1%">
+        <ul class="triplet">
+          <li class="first col-sm-12 col-lg-4 col-md-6 R">
+            <span class="libMnt"
+              >Montant total &raquo;<span id="total_mntTotal" class="mtotal">
+                {{ factureGlobale.montant?.toLocaleString('fr-FR') }} CFA
+              </span></span
+            >
+          </li>
+          <li class="snd col-sm-12 col-lg-4 col-md-6 R">
+            <span class="libMnt"
+              >Montant total ticket modérateur &raquo;<span id="total_mntTotal">
+                {{ factureGlobale.ticketModerateur?.toLocaleString('fr-FR') }} CFA
+              </span></span
+            >
+          </li>
+          <li class="last col-sm-12 col-lg-4 col-md-6 R">
+            <span class="libMnt"
+              >Montant total tiers payant &raquo;<span id="total_mntTotal">
+                {{ factureGlobale.tiersPayant?.toLocaleString('fr-FR') }} CFA</span
+              ></span
+            >
+          </li>
+        </ul>
+      </div>
+      <br />
+      <div class="table-responsive" *ngIf="factureIndividuels">
+        <table class="table table-bordered table-striped">
+          <thead style="font-size: 14px">
+            <!-- <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse" [callback]="transition.bind(this)">
+            -->
+            <tr jhiSort [(predicate)]="predicate" [(ascending)]="reverse">
+              <th><span>Nom</span></th>
+              <th><span>Prénom</span></th>
+              <th><span>Code assuré</span></th>
+              <th><span>Type assuré</span></th>
+              <!--  <th><span>Code Bénéficiaire</span></th> -->
+              <th><span>Date prise en charge</span></th>
+              <th><span>Nature prestations</span></th>
+              <th><span>Ticket modérateur</span></th>
+              <th><span>Tiers payant</span></th>
+              <th><span>Montant prestation</span></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let fd of factureIndividuels">
+              <td class="text-right">{{ fd?.personnePhysique?.nom }}</td>
+              <td class="text-right">{{ fd?.personnePhysique?.prenom }}</td>
+              <td class="text-right">{{ fd.personnePhysique?.code }}</td>
+              <!-- <td>{{ beneficiaire?.code }}</td> -->
+              <td>{{ fd?.personnePhysique?.typeBeneficiaire }}</td>
+              <td>{{ fd.datePrestation }}</td>
+              <td>{{ fd.natureFacture }}</td>
+              <td>{{ fd.ticketModerateur?.toLocaleString('fr-FR') }} CFA</td>
+              <td>{{ fd.tiersPayant?.toLocaleString('fr-FR') }} CFA</td>
+              <td>{{ fd.montant?.toLocaleString('fr-FR') }} CFA</td>
+              <td>
+                <button
+                  type="submit"
+                  [routerLink]="['/fact-indiv-gen', fd.id, 'view']"
+                  class="btn btn-outline-info btn-sm"
+                  data-cy="entityDetailsButton"
+                  title="Détail Facture Individuelle générée"
+                >
+                  <fa-icon icon="list"></fa-icon>
+                  <span class="d-none d-md-inline"></span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button type="submit" (click)="previousState()" class="btn btn-info">
+        <fa-icon [icon]="'arrow-left'"></fa-icon>&nbsp;<span> Retour</span>
+      </button>
+      <button
+        *ngIf="codeRoleMetier?.toUpperCase() === 'ROLE_ASSUREUR_UDAM' && !factureGlobale.estGratuit"
+        type="button"
+        (click)="confirmationReceptionFactureGlobale(factureGlobale.id)"
+        class="btn btn-primary"
+        [disabled]="isSaving"
+      >
+        <span> Réceptionner cette facture</span>
+      </button>
+      <button
+        *ngIf="codeRoleMetier?.toUpperCase() === 'SR' && factureGlobale.estGratuit"
+        type="button"
+        (click)="confirmationReceptionFactureGlobale(factureGlobale.id)"
+        class="btn btn-primary"
+        [disabled]="isSaving"
+      >
+        <span> Réceptionner cette facture</span>
+      </button>
+
+      <button
+        *ngIf="codeRoleMetier?.toUpperCase() === 'ASSUREURCSU' && factureGlobale.estGratuit && factureGlobale.etat === 'SAISIE'"
+        type="button"
+        (click)="confirmationReceptionFactureGlobale(factureGlobale.id)"
+        class="btn btn-primary"
+        [disabled]="isSaving"
+      >
+        <span> Réceptionner cette facture</span>
+      </button>
+    </div>
+  </div>
+</div>
